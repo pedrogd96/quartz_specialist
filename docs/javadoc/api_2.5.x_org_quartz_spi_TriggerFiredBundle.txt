@@ -1,0 +1,59 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/TriggerFiredBundle.html
+TÍTULO: TriggerFiredBundle (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.spi.TriggerFiredBundle
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class TriggerFiredBundle extends java.lang.Object implements java.io.SerializableA simple class (structure) used for returning execution-time data from the JobStore to the QuartzSchedulerThread.- Author:
+- James House
+- See Also:
+- QuartzSchedulerThread, Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description TriggerFiredBundle(JobDetail job, OperableTrigger trigger, Calendar cal, boolean jobIsRecovering, java.util.Date fireTime, java.util.Date scheduledFireTime, java.util.Date prevFireTime, java.util.Date nextFireTime)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description CalendargetCalendar()java.util.DategetFireTime()JobDetailgetJobDetail()java.util.DategetNextFireTime()java.util.DategetPrevFireTime()java.util.DategetScheduledFireTime()OperableTriggergetTrigger()booleanisRecovering()
+ 
+- 
+- 
+- 
+Constructor Detail- 
+TriggerFiredBundlepublic TriggerFiredBundle(JobDetail job, OperableTrigger trigger, Calendar cal, boolean jobIsRecovering, java.util.Date fireTime, java.util.Date scheduledFireTime, java.util.Date prevFireTime, java.util.Date nextFireTime) 
+ 
+- 
+ - 
+Method Detail- 
+getJobDetailpublic JobDetail getJobDetail() 
+ - 
+getTriggerpublic OperableTrigger getTrigger() 
+ - 
+getCalendarpublic Calendar getCalendar() 
+ - 
+isRecoveringpublic boolean isRecovering() 
+ - 
+getFireTimepublic java.util.Date getFireTime() - Returns:
+- Returns the fireTime.
+ 
+ - 
+getNextFireTimepublic java.util.Date getNextFireTime() - Returns:
+- Returns the nextFireTime.
+ 
+ - 
+getPrevFireTimepublic java.util.Date getPrevFireTime() - Returns:
+- Returns the prevFireTime.
+ 
+ - 
+getScheduledFireTimepublic java.util.Date getScheduledFireTime() - Returns:
+- Returns the scheduledFireTime.
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,374 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Scheduler.html
+TÍTULO: Scheduler (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- JBoss4RMIRemoteMBeanScheduler,- RemoteMBeanScheduler,- RemoteScheduler,- StdScheduler
+ 
+ public interface SchedulerThis is the main interface of a Quartz Scheduler.A Schedulermaintains a registry ofJobDetailTriggerScheduleris responsible for executingJobs when their associatedTriggers fire (when their scheduled time arrives).Schedulerinstances are produced by aSchedulerFactorySchedulerhas been created, it is in "stand-by" mode, and must have itsstart()method called before it will fire anyJobs.Jobs are to be created by the 'client program', by defining a class that implements theJobJobDetailJob.JobDetailinstances can then be registered with theSchedulervia thescheduleJob(JobDetail, Trigger)oraddJob(JobDetail, boolean)method.Triggers can then be defined to fire individualJobinstances based on given schedules.SimpleTriggers are most useful for one-time firings, or firing at an exact moment in time, with N repeats with a given delay between them.CronTriggers allow scheduling based on time of day, day of week, day of month, and month of year.Jobs andTriggers have a name and group associated with them, which should uniquely identify them within a singleSchedulerJobss andTriggerss. If you don't have need for assigning a group to a givenJobsofTriggers, then you can use theDEFAULT_GROUPconstant defined on this interface.Stored Jobs can also be 'manually' triggered through the use of thetriggerJob(String jobName, String jobGroup)function.Client programs may also be interested in the 'listener' interfaces that are available from Quartz. The JobListenerJobexecutions. TheTriggerListenerTriggerfirings. TheSchedulerListenerSchedulerevents and errors. Listeners can be associated with local schedulers through theListenerManagerinterface.The setup/configuration of a Schedulerinstance is very customizable. Please consult the documentation distributed with Quartz.- Author:
+- James House, Sharada Jambula
+- See Also:
+- Job,- JobDetail,- JobBuilder,- Trigger,- TriggerBuilder,- JobListener,- TriggerListener,- SchedulerListener
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringDEFAULT_FAIL_OVER_GROUPA constantTriggergroup name used internally by the scheduler - clients should not use the value of this constant ("FAILED_OVER_JOBS") for the name of aTrigger's group.static java.lang.StringDEFAULT_GROUPA (possibly) useful constant that can be used for specifying the group thatJobandTriggerinstances belong to.static java.lang.StringDEFAULT_RECOVERY_GROUPA constantTriggergroup name used internally by the scheduler - clients should not use the value of this constant ("RECOVERING_JOBS") for the name of aTrigger's group.static java.lang.StringFAILED_JOB_ORIGINAL_TRIGGER_FIRETIME_IN_MILLISECONDSA constantJobDataMapkey that can be used to retrieve the fire time of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.static java.lang.StringFAILED_JOB_ORIGINAL_TRIGGER_GROUPA constantJobDataMapkey that can be used to retrieve the group of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.static java.lang.StringFAILED_JOB_ORIGINAL_TRIGGER_NAMEA constantJobDataMapkey that can be used to retrieve the name of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.static java.lang.StringFAILED_JOB_ORIGINAL_TRIGGER_SCHEDULED_FIRETIME_IN_MILLISECONDSA constantJobDataMapkey that can be used to retrieve the scheduled fire time of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidaddCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers)Add (register) the givenCalendarto the Scheduler.voidaddJob(JobDetail jobDetail, boolean replace)Add the givenJobto the Scheduler - with no associatedTrigger.voidaddJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling)Add the givenJobto the Scheduler - with no associatedTrigger.booleancheckExists(JobKey jobKey)booleancheckExists(TriggerKey triggerKey)voidclear()booleandeleteCalendar(java.lang.String calName)Delete the identifiedCalendarfrom the Scheduler.booleandeleteJob(JobKey jobKey)Delete the identifiedJobfrom the Scheduler - and any associatedTriggers.booleandeleteJobs(java.util.List<JobKey> jobKeys)Delete the identifiedJobs from the Scheduler - and any associatedTriggers.CalendargetCalendar(java.lang.String calName)java.util.List<java.lang.String>getCalendarNames()SchedulerContextgetContext()Returns theSchedulerContextof theScheduler.java.util.List<JobExecutionContext>getCurrentlyExecutingJobs()Return a list ofJobExecutionContextobjects that represent all currently executing Jobs in this Scheduler instance.JobDetailgetJobDetail(JobKey jobKey)java.util.List<java.lang.String>getJobGroupNames()java.util.Set<JobKey>getJobKeys(GroupMatcher<JobKey> matcher)ListenerManagergetListenerManager()Get a reference to the scheduler'sListenerManager, through which listeners may be registered.SchedulerMetaDatagetMetaData()Get aSchedulerMetaDataobject describing the settings and capabilities of the scheduler instance.java.util.Set<java.lang.String>getPausedTriggerGroups()java.lang.StringgetSchedulerInstanceId()Returns the instance Id of theScheduler.java.lang.StringgetSchedulerName()Returns the name of theScheduler.TriggergetTrigger(TriggerKey triggerKey)java.util.List<java.lang.String>getTriggerGroupNames()java.util.Set<TriggerKey>getTriggerKeys(GroupMatcher<TriggerKey> matcher)java.util.List<? extends Trigger>getTriggersOfJob(JobKey jobKey)Trigger.TriggerStategetTriggerState(TriggerKey triggerKey)booleaninterrupt(java.lang.String fireInstanceId)Request the interruption, within this Scheduler instance, of the identified executingJobinstance, which must be an implementor of theInterruptableJobinterface.booleaninterrupt(JobKey jobKey)Request the interruption, within this Scheduler instance, of all currently executing instances of the identifiedJob, which must be an implementor of theInterruptableJobinterface.booleanisInStandbyMode()Reports whether theScheduleris in stand-by mode.booleanisShutdown()Reports whether theSchedulerhas been shutdown.booleanisStarted()Whether the scheduler has been started.voidpauseAll()Pause all triggers - similar to callingpauseTriggerGroup(group)on every group, however, after using this methodresumeAll()must be called to clear the scheduler's state of 'remembering' that all new triggers will be paused as they are added.voidpauseJob(JobKey jobKey)voidpauseJobs(GroupMatcher<JobKey> matcher)voidpauseTrigger(TriggerKey triggerKey)voidpauseTriggers(GroupMatcher<TriggerKey> matcher)java.util.DaterescheduleJob(TriggerKey triggerKey, Trigger newTrigger)Remove (delete) theTriggervoidresetTriggerFromErrorState(TriggerKey triggerKey)voidresumeAll()Resume (un-pause) all triggers - similar to callingresumeTriggerGroup(group)on every group.voidresumeJob(JobKey jobKey)voidresumeJobs(GroupMatcher<JobKey> matcher)voidresumeTrigger(TriggerKey triggerKey)voidresumeTriggers(GroupMatcher<TriggerKey> matcher)voidscheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace)Schedule the given job with the related set of triggers.java.util.DatescheduleJob(JobDetail jobDetail, Trigger trigger)java.util.DatescheduleJob(Trigger trigger)voidscheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace)Schedule all of the given jobs with the related set of triggers.voidsetJobFactory(JobFactory factory)Set theJobFactorythat will be responsible for producing instances ofJobclasses.voidshutdown()voidshutdown(boolean waitForJobsToComplete)voidstandby()voidstart()voidstartDelayed(int seconds)Calls {#start()} after the indicated number of seconds.voidtriggerJob(JobKey jobKey)voidtriggerJob(JobKey jobKey, JobDataMap data)booleanunscheduleJob(TriggerKey triggerKey)booleanunscheduleJobs(java.util.List<TriggerKey> triggerKeys)
+ 
+- 
+- 
+- 
+Field Detail- 
+DEFAULT_GROUPstatic final java.lang.String DEFAULT_GROUP A (possibly) useful constant that can be used for specifying the group thatJobandTriggerinstances belong to.- See Also:
+- Constant Field Values
+ 
+ - 
+DEFAULT_RECOVERY_GROUPstatic final java.lang.String DEFAULT_RECOVERY_GROUP A constantTriggergroup name used internally by the scheduler - clients should not use the value of this constant ("RECOVERING_JOBS") for the name of aTrigger's group.
+ - 
+DEFAULT_FAIL_OVER_GROUPstatic final java.lang.String DEFAULT_FAIL_OVER_GROUP A constantTriggergroup name used internally by the scheduler - clients should not use the value of this constant ("FAILED_OVER_JOBS") for the name of aTrigger's group.
+ - 
+FAILED_JOB_ORIGINAL_TRIGGER_NAMEstatic final java.lang.String FAILED_JOB_ORIGINAL_TRIGGER_NAME A constantJobDataMapkey that can be used to retrieve the name of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.
+ - 
+FAILED_JOB_ORIGINAL_TRIGGER_GROUPstatic final java.lang.String FAILED_JOB_ORIGINAL_TRIGGER_GROUP A constantJobDataMapkey that can be used to retrieve the group of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.
+ - 
+FAILED_JOB_ORIGINAL_TRIGGER_FIRETIME_IN_MILLISECONDSstatic final java.lang.String FAILED_JOB_ORIGINAL_TRIGGER_FIRETIME_IN_MILLISECONDS A constantJobDataMapkey that can be used to retrieve the fire time of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.Note that this is the time the original firing actually occurred, which may be different from the scheduled fire time - as a trigger doesn't always fire exactly on time. 
+ - 
+FAILED_JOB_ORIGINAL_TRIGGER_SCHEDULED_FIRETIME_IN_MILLISECONDSstatic final java.lang.String FAILED_JOB_ORIGINAL_TRIGGER_SCHEDULED_FIRETIME_IN_MILLISECONDS A constantJobDataMapkey that can be used to retrieve the scheduled fire time of the originalTriggerfrom a recovery trigger's data map in the case of a job recovering after a failed scheduler instance.Note that this is the time the original firing was scheduled for, which may be different from the actual firing time - as a trigger doesn't always fire exactly on time. 
+ 
+- 
+ - 
+Method Detail- 
+getSchedulerNamejava.lang.String getSchedulerName() throws SchedulerExceptionReturns the name of theScheduler.- Throws:
+- SchedulerException
+ 
+ - 
+getSchedulerInstanceIdjava.lang.String getSchedulerInstanceId() throws SchedulerExceptionReturns the instance Id of theScheduler.- Throws:
+- SchedulerException
+ 
+ - 
+getContextSchedulerContext getContext() throws SchedulerException Returns theSchedulerContextof theScheduler.- Throws:
+- SchedulerException
+ 
+ - 
+startvoid start() throws SchedulerExceptionStarts theScheduler's threads that fireTriggersstandby()method.The misfire/recovery process will be started, if it is the initial call to this method on this scheduler instance. - Throws:
+- SchedulerException- if- shutdown()has been called, or there is an error within the- Scheduler.
+- See Also:
+- startDelayed(int),- standby(),- shutdown()
+ 
+ - 
+startDelayedvoid startDelayed(int seconds) throws SchedulerExceptionCalls {#start()} after the indicated number of seconds. (This call does not block). This can be useful within applications that have initializers that create the scheduler immediately, before the resources needed by the executing jobs have been fully initialized.- Throws:
+- SchedulerException- if- shutdown()has been called, or there is an error within the- Scheduler.
+- See Also:
+- start(),- standby(),- shutdown()
+ 
+ - 
+isStartedboolean isStarted() throws SchedulerExceptionWhether the scheduler has been started.Note: This only reflects whether start()trueeven if theScheduleris currently in standby mode or has been since shutdown.- Throws:
+- SchedulerException
+- See Also:
+- start(),- isShutdown(),- isInStandbyMode()
+ 
+ - 
+standbyvoid standby() throws SchedulerExceptionTemporarily halts theScheduler's firing ofTriggersWhen start()is called (to bring the scheduler out of stand-by mode), trigger misfire instructions will NOT be applied during the execution of thestart()method - any misfires will be detected immediately afterward (by theJobStore's normal process).The scheduler is not destroyed, and can be re-started at any time. - Throws:
+- SchedulerException
+- See Also:
+- start(),- pauseAll()
+ 
+ - 
+isInStandbyModeboolean isInStandbyMode() throws SchedulerExceptionReports whether theScheduleris in stand-by mode.- Throws:
+- SchedulerException
+- See Also:
+- standby(),- start()
+ 
+ - 
+shutdownvoid shutdown() throws SchedulerExceptionHalts theScheduler's firing ofTriggersshutdown(false).The scheduler cannot be re-started. - Throws:
+- SchedulerException
+- See Also:
+- shutdown(boolean)
+ 
+ - 
+shutdownvoid shutdown(boolean waitForJobsToComplete) throws SchedulerExceptionHalts theScheduler's firing ofTriggersThe scheduler cannot be re-started. - Parameters:
+- waitForJobsToComplete- if- truethe scheduler will not allow this method to return until all currently executing jobs have completed.
+- Throws:
+- SchedulerException
+- See Also:
+- shutdown()
+ 
+ - 
+isShutdownboolean isShutdown() throws SchedulerExceptionReports whether theSchedulerhas been shutdown.- Throws:
+- SchedulerException
+ 
+ - 
+getMetaDataSchedulerMetaData getMetaData() throws SchedulerException Get aSchedulerMetaDataobject describing the settings and capabilities of the scheduler instance.Note that the data returned is an 'instantaneous' snap-shot, and that as soon as it's returned, the meta data values may be different. - Throws:
+- SchedulerException
+ 
+ - 
+getCurrentlyExecutingJobsjava.util.List<JobExecutionContext> getCurrentlyExecutingJobs() throws SchedulerException Return a list ofJobExecutionContextobjects that represent all currently executing Jobs in this Scheduler instance.This method is not cluster aware. That is, it will only return Jobs currently executing in this Scheduler instance, not across the entire cluster. Note that the list returned is an 'instantaneous' snap-shot, and that as soon as it's returned, the true list of executing jobs may be different. Also please read the doc associated with JobExecutionContext- especially if you're using RMI.- Throws:
+- SchedulerException
+- See Also:
+- JobExecutionContext
+ 
+ - 
+setJobFactoryvoid setJobFactory(JobFactory factory) throws SchedulerException Set theJobFactorythat will be responsible for producing instances ofJobclasses.JobFactories may be of use to those wishing to have their application produce Jobinstances via some special mechanism, such as to give the opportunity for dependency injection.- Throws:
+- SchedulerException
+- See Also:
+- JobFactory
+ 
+ - 
+getListenerManagerListenerManager getListenerManager() throws SchedulerException Get a reference to the scheduler'sListenerManager, through which listeners may be registered.- Returns:
+- the scheduler's ListenerManager
+- Throws:
+- SchedulerException- if the scheduler is not local
+- See Also:
+- ListenerManager,- JobListener,- TriggerListener,- SchedulerListener
+ 
+ - 
+scheduleJobjava.util.Date scheduleJob(JobDetail jobDetail, Trigger trigger) throws SchedulerException Add the givenJobDetailTriggerIf the given Trigger does not reference any Job, then it will be set to reference the Job passed with it into this method.- Throws:
+- SchedulerException- if the Job or Trigger cannot be added to the Scheduler, or there is an internal Scheduler error.
+ 
+ - 
+scheduleJobjava.util.Date scheduleJob(Trigger trigger) throws SchedulerException - Throws:
+- SchedulerException- if the indicated Job does not exist, or the Trigger cannot be added to the Scheduler, or there is an internal Scheduler error.
+ 
+ - 
+scheduleJobsvoid scheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace) throws SchedulerException Schedule all of the given jobs with the related set of triggers.If any of the given jobs or triggers already exist (or more specifically, if the keys are not unique) and the replace parameter is not set to true then an exception will be thrown. - Throws:
+- ObjectAlreadyExistsException- if the job/trigger keys are not unique and the replace flag is not set to true.
+- SchedulerException
+ 
+ - 
+scheduleJobvoid scheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace) throws SchedulerException Schedule the given job with the related set of triggers.If any of the given job or triggers already exist (or more specifically, if the keys are not unique) and the replace parameter is not set to true then an exception will be thrown. - Throws:
+- ObjectAlreadyExistsException- if the job/trigger keys are not unique and the replace flag is not set to true.
+- SchedulerException
+ 
+ - 
+unscheduleJobboolean unscheduleJob(TriggerKey triggerKey) throws SchedulerException Remove the indicatedTriggerIf the related job does not have any other triggers, and the job is not durable, then the job will also be deleted. - Throws:
+- SchedulerException
+ 
+ - 
+unscheduleJobsboolean unscheduleJobs(java.util.List<TriggerKey> triggerKeys) throws SchedulerException Remove all of the indicatedTriggerIf the related job does not have any other triggers, and the job is not durable, then the job will also be deleted. Note that while this bulk operation is likely more efficient than invoking unscheduleJob(TriggerKey triggerKey)several times, it may have the adverse affect of holding data locks for a single long duration of time (rather than lots of small durations of time).- Throws:
+- SchedulerException
+ 
+ - 
+rescheduleJobjava.util.Date rescheduleJob(TriggerKey triggerKey, Trigger newTrigger) throws SchedulerException Remove (delete) theTrigger- Parameters:
+- triggerKey- identity of the trigger to replace
+- newTrigger- The new- Triggerto be stored.
+- Returns:
+- nullif a- Triggerwith the given name and group was not found and removed from the store (and the new trigger is therefore not stored), otherwise the first fire time of the newly scheduled trigger is returned.
+- Throws:
+- SchedulerException
+ 
+ - 
+addJobvoid addJob(JobDetail jobDetail, boolean replace) throws SchedulerException Add the givenJobto the Scheduler - with no associatedTrigger. TheJobwill be 'dormant' until it is scheduled with aTrigger, orScheduler.triggerJob()is called for it.The Jobmust by definition be 'durable', if it is not, SchedulerException will be thrown.- Throws:
+- SchedulerException- if there is an internal Scheduler error, or if the Job is not durable, or a Job with the same name already exists, and- replaceis- false.
+- See Also:
+- addJob(JobDetail, boolean, boolean)
+ 
+ - 
+addJobvoid addJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling) throws SchedulerException Add the givenJobto the Scheduler - with no associatedTrigger. TheJobwill be 'dormant' until it is scheduled with aTrigger, orScheduler.triggerJob()is called for it.With the storeNonDurableWhileAwaitingSchedulingparameter set totrue, a non-durable job can be stored. Once it is scheduled, it will resume normal non-durable behavior (i.e. be deleted once there are no remaining associated triggers).- Throws:
+- SchedulerException- if there is an internal Scheduler error, or if the Job is not durable, or a Job with the same name already exists, and- replaceis- false.
+ 
+ - 
+deleteJobboolean deleteJob(JobKey jobKey) throws SchedulerException Delete the identifiedJobfrom the Scheduler - and any associatedTriggers.- Returns:
+- true if the Job was found and deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error.
+ 
+ - 
+deleteJobsboolean deleteJobs(java.util.List<JobKey> jobKeys) throws SchedulerException Delete the identifiedJobs from the Scheduler - and any associatedTriggers.Note that while this bulk operation is likely more efficient than invoking deleteJob(JobKey jobKey)several times, it may have the adverse affect of holding data locks for a single long duration of time (rather than lots of small durations of time).- Returns:
+- true if all of the Jobs were found and deleted, false if one or more were not deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error.
+ 
+ - 
+triggerJobvoid triggerJob(JobKey jobKey) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+triggerJobvoid triggerJob(JobKey jobKey, JobDataMap data) throws SchedulerException - Parameters:
+- data- the (possibly- null) JobDataMap to be associated with the trigger that fires the job immediately.
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseJobvoid pauseJob(JobKey jobKey) throws SchedulerException - Throws:
+- SchedulerException
+- See Also:
+- resumeJob(JobKey)
+ 
+ - 
+pauseJobsvoid pauseJobs(GroupMatcher<JobKey> matcher) throws SchedulerException Pause all of theJobDetailsTriggers.The Scheduler will "remember" the groups paused, and impose the pause on any new jobs that are added to any of those groups until it is resumed. NOTE: There is a limitation that only exactly matched groups can be remembered as paused. For example, if there are preexisting job in groups "aaa" and "bbb" and a matcher is given to pause groups that start with "a" then the group "aaa" will be remembered as paused and any subsequently added jobs in group "aaa" will be paused, however if a job is added to group "axx" it will not be paused, as "axx" wasn't known at the time the "group starts with a" matcher was applied. HOWEVER, if there are preexisting groups "aaa" and "bbb" and a matcher is given to pause the group "axx" (with a group equals matcher) then no jobs will be paused, but it will be remembered that group "axx" is paused and later when a job is added in that group, it will become paused. - Parameters:
+- matcher- The matcher to evaluate against know groups
+- Throws:
+- SchedulerException- On error
+- See Also:
+- resumeJobs(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseTriggervoid pauseTrigger(TriggerKey triggerKey) throws SchedulerException - Throws:
+- SchedulerException
+- See Also:
+- resumeTrigger(TriggerKey)
+ 
+ - 
+pauseTriggersvoid pauseTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException Pause all of theTriggersThe Scheduler will "remember" all the groups paused, and impose the pause on any new triggers that are added to any of those groups until it is resumed. NOTE: There is a limitation that only exactly matched groups can be remembered as paused. For example, if there are preexisting triggers in groups "aaa" and "bbb" and a matcher is given to pause groups that start with "a" then the group "aaa" will be remembered as paused and any subsequently added triggers in that group be paused, however if a trigger is added to group "axx" it will not be paused, as "axx" wasn't known at the time the "group starts with a" matcher was applied. HOWEVER, if there are preexisting groups "aaa" and "bbb" and a matcher is given to pause the group "axx" (with a group equals matcher) then no triggers will be paused, but it will be remembered that group "axx" is paused and later when a trigger is added in that group, it will become paused. - Parameters:
+- matcher- The matcher to evaluate against know groups
+- Throws:
+- SchedulerException
+- See Also:
+- resumeTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+resumeJobvoid resumeJob(JobKey jobKey) throws SchedulerException Resume (un-pause) theJobDetailIf any of the Job'sTriggers missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Throws:
+- SchedulerException
+- See Also:
+- pauseJob(JobKey)
+ 
+ - 
+resumeJobsvoid resumeJobs(GroupMatcher<JobKey> matcher) throws SchedulerException Resume (un-pause) all of theJobDetailsIf any of the Jobs hadTriggers that missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Parameters:
+- matcher- The matcher to evaluate against known paused groups
+- Throws:
+- SchedulerException- On error
+- See Also:
+- pauseJobs(GroupMatcher)
+ 
+ - 
+resumeTriggervoid resumeTrigger(TriggerKey triggerKey) throws SchedulerException Resume (un-pause) theTriggerIf the Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Throws:
+- SchedulerException
+- See Also:
+- pauseTrigger(TriggerKey)
+ 
+ - 
+resumeTriggersvoid resumeTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException Resume (un-pause) all of theTriggersIf any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Parameters:
+- matcher- The matcher to evaluate against know paused groups
+- Throws:
+- SchedulerException- On error
+- See Also:
+- pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseAllvoid pauseAll() throws SchedulerExceptionPause all triggers - similar to callingpauseTriggerGroup(group)on every group, however, after using this methodresumeAll()must be called to clear the scheduler's state of 'remembering' that all new triggers will be paused as they are added.When resumeAll()is called (to un-pause), trigger misfire instructions WILL be applied.- Throws:
+- SchedulerException
+- See Also:
+- resumeAll(),- pauseTriggers(org.quartz.impl.matchers.GroupMatcher),- standby()
+ 
+ - 
+resumeAllvoid resumeAll() throws SchedulerExceptionResume (un-pause) all triggers - similar to callingresumeTriggerGroup(group)on every group.If any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Throws:
+- SchedulerException
+- See Also:
+- pauseAll()
+ 
+ - 
+getJobGroupNamesjava.util.List<java.lang.String> getJobGroupNames() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+getJobKeysjava.util.Set<JobKey> getJobKeys(GroupMatcher<JobKey> matcher) throws SchedulerException - Parameters:
+- matcher- Matcher to evaluate against known groups
+- Returns:
+- Set of all keys matching
+- Throws:
+- SchedulerException- On error
+ 
+ - 
+getTriggersOfJobjava.util.List<? extends Trigger> getTriggersOfJob(JobKey jobKey) throws SchedulerException Get allTriggerJobDetailThe returned Trigger objects will be snap-shots of the actual stored triggers. If you wish to modify a trigger, you must re-store the trigger afterward (e.g. see rescheduleJob(TriggerKey, Trigger)).- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerGroupNamesjava.util.List<java.lang.String> getTriggerGroupNames() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerKeysjava.util.Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) throws SchedulerException - Parameters:
+- matcher- Matcher to evaluate against known groups
+- Returns:
+- List of all keys matching
+- Throws:
+- SchedulerException- On error
+ 
+ - 
+getPausedTriggerGroupsjava.util.Set<java.lang.String> getPausedTriggerGroups() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+getJobDetailJobDetail getJobDetail(JobKey jobKey) throws SchedulerException Get theJobDetailJobinstance with the given key.The returned JobDetail object will be a snap-shot of the actual stored JobDetail. If you wish to modify the JobDetail, you must re-store the JobDetail afterward (e.g. see addJob(JobDetail, boolean)).- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerTrigger getTrigger(TriggerKey triggerKey) throws SchedulerException Get theTriggerThe returned Trigger object will be a snap-shot of the actual stored trigger. If you wish to modify the trigger, you must re-store the trigger afterward (e.g. see rescheduleJob(TriggerKey, Trigger)).- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerStateTrigger.TriggerState getTriggerState(TriggerKey triggerKey) throws SchedulerException - Throws:
+- SchedulerException
+- See Also:
+- Trigger.TriggerState
+ 
+ - 
+resetTriggerFromErrorStatevoid resetTriggerFromErrorState(TriggerKey triggerKey) throws SchedulerException Reset the current state of the identifiedTriggerTrigger.TriggerState.ERRORtoTrigger.TriggerState.NORMALorTrigger.TriggerState.PAUSEDas appropriate.Only affects triggers that are in ERROR state - if identified trigger is not in that state then the result is a no-op. The result will be the trigger returning to the normal, waiting to be fired state, unless the trigger's group has been paused, in which case it will go into the PAUSED state. - Throws:
+- SchedulerException
+- See Also:
+- Trigger.TriggerState
+ 
+ - 
+addCalendarvoid addCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers) throws SchedulerExceptionAdd (register) the givenCalendarto the Scheduler.- Parameters:
+- updateTriggers- whether or not to update existing triggers that referenced the already existing calendar so that they are 'correct' based on the new trigger.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or a Calendar with the same name already exists, and- replaceis- false.
+ 
+ - 
+deleteCalendarboolean deleteCalendar(java.lang.String calName) throws SchedulerExceptionDelete the identifiedCalendarfrom the Scheduler.If removal of the Calendarwould result inTriggers pointing to nonexistent calendars, then aSchedulerExceptionwill be thrown.- Returns:
+- true if the Calendar was found and deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or one or more triggers reference the calendar
+ 
+ - 
+getCalendarCalendar getCalendar(java.lang.String calName) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+getCalendarNamesjava.util.List<java.lang.String> getCalendarNames() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+interruptboolean interrupt(JobKey jobKey) throws UnableToInterruptJobException Request the interruption, within this Scheduler instance, of all currently executing instances of the identifiedJob, which must be an implementor of theInterruptableJobinterface.If more than one instance of the identified job is currently executing, the InterruptableJob#interrupt()method will be called on each instance. However, there is a limitation that in the case thatinterrupt()on one instances throws an exception, all remaining instances (that have not yet been interrupted) will not have theirinterrupt()method called.This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster. - Returns:
+- true if at least one instance of the identified job was found and interrupted.
+- Throws:
+- UnableToInterruptJobException- if the job does not implement- InterruptableJob, or there is an exception while interrupting the job.
+- See Also:
+- InterruptableJob.interrupt(),- getCurrentlyExecutingJobs(),- interrupt(String)
+ 
+ - 
+interruptboolean interrupt(java.lang.String fireInstanceId) throws UnableToInterruptJobExceptionRequest the interruption, within this Scheduler instance, of the identified executingJobinstance, which must be an implementor of theInterruptableJobinterface.This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster. - Parameters:
+- fireInstanceId- the unique identifier of the job instance to be interrupted (see- JobExecutionContext.getFireInstanceId()
+- Returns:
+- true if the identified job instance was found and interrupted.
+- Throws:
+- UnableToInterruptJobException- if the job does not implement- InterruptableJob, or there is an exception while interrupting the job.
+- See Also:
+- InterruptableJob.interrupt(),- getCurrentlyExecutingJobs(),- JobExecutionContext.getFireInstanceId(),- interrupt(JobKey)
+ 
+ - 
+checkExistsboolean checkExists(JobKey jobKey) throws SchedulerException - Parameters:
+- jobKey- the identifier to check for
+- Returns:
+- true if a Job exists with the given identifier
+- Throws:
+- SchedulerException
+ 
+ - 
+checkExistsboolean checkExists(TriggerKey triggerKey) throws SchedulerException - Parameters:
+- triggerKey- the identifier to check for
+- Returns:
+- true if a Trigger exists with the given identifier
+- Throws:
+- SchedulerException
+ 
+ - 
+clearvoid clear() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

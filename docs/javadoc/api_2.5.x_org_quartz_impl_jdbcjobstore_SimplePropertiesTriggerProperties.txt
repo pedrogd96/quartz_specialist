@@ -1,0 +1,67 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/SimplePropertiesTriggerProperties.html
+TÍTULO: SimplePropertiesTriggerProperties (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.SimplePropertiesTriggerProperties
+ 
+- 
+ public class SimplePropertiesTriggerProperties extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description SimplePropertiesTriggerProperties()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.math.BigDecimalgetDecimal1()java.math.BigDecimalgetDecimal2()intgetInt1()intgetInt2()longgetLong1()longgetLong2()java.lang.StringgetString1()java.lang.StringgetString2()java.lang.StringgetString3()booleanisBoolean1()booleanisBoolean2()voidsetBoolean1(boolean boolean1)voidsetBoolean2(boolean boolean2)voidsetDecimal1(java.math.BigDecimal decimal1)voidsetDecimal2(java.math.BigDecimal decimal2)voidsetInt1(int int1)voidsetInt2(int int2)voidsetLong1(long long1)voidsetLong2(long long2)voidsetString1(java.lang.String string1)voidsetString2(java.lang.String string2)voidsetString3(java.lang.String string3)
+ 
+- 
+- 
+- 
+Method Detail- 
+getString1public java.lang.String getString1() 
+ - 
+setString1public void setString1(java.lang.String string1) 
+ - 
+getString2public java.lang.String getString2() 
+ - 
+setString2public void setString2(java.lang.String string2) 
+ - 
+getString3public java.lang.String getString3() 
+ - 
+setString3public void setString3(java.lang.String string3) 
+ - 
+getInt1public int getInt1() 
+ - 
+setInt1public void setInt1(int int1) 
+ - 
+getInt2public int getInt2() 
+ - 
+setInt2public void setInt2(int int2) 
+ - 
+getLong1public long getLong1() 
+ - 
+setLong1public void setLong1(long long1) 
+ - 
+getLong2public long getLong2() 
+ - 
+setLong2public void setLong2(long long2) 
+ - 
+getDecimal1public java.math.BigDecimal getDecimal1() 
+ - 
+setDecimal1public void setDecimal1(java.math.BigDecimal decimal1) 
+ - 
+getDecimal2public java.math.BigDecimal getDecimal2() 
+ - 
+setDecimal2public void setDecimal2(java.math.BigDecimal decimal2) 
+ - 
+isBoolean1public boolean isBoolean1() 
+ - 
+setBoolean1public void setBoolean1(boolean boolean1) 
+ - 
+isBoolean2public boolean isBoolean2() 
+ - 
+setBoolean2public void setBoolean2(boolean boolean2) 
+ 
+- 
+ 
+-

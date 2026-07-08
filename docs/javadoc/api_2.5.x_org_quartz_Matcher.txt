@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Matcher.html
+TÍTULO: Matcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- java.io.Serializable
+ - All Known Implementing Classes:
+- AndMatcher,- EverythingMatcher,- GroupMatcher,- KeyMatcher,- NameMatcher,- NotMatcher,- OrMatcher,- StringMatcher
+ 
+ public interface Matcher<T extends Key<?>> extends java.io.SerializableMatchers can be used in variousSchedulerAPI methods to select the entities that should be operated upon.- Since:
+- 2.0
+- Author:
+- jhouse
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description booleanequals(java.lang.Object obj)inthashCode()booleanisMatch(T key)
+ 
+- 
+- 
+- 
+Method Detail- 
+isMatchboolean isMatch(T key) 
+ - 
+hashCodeint hashCode() - Overrides:
+- hashCodein class- java.lang.Object
+ 
+ - 
+equalsboolean equals(java.lang.Object obj) - Overrides:
+- equalsin class- java.lang.Object
+ 
+ 
+- 
+ 
+-

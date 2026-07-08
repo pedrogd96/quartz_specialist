@@ -1,0 +1,74 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/calendar/WeeklyCalendar.html
+TÍTULO: WeeklyCalendar (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.calendar.BaseCalendar
+- 
+- org.quartz.impl.calendar.WeeklyCalendar
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Cloneable,- Calendar
+ 
+ public class WeeklyCalendar extends BaseCalendar implements Calendar, java.io.Serializable This implementation of the Calendar excludes a set of days of the week. You may use it to exclude weekends for example. But you may define any day of the week. By default it excludes SATURDAY and SUNDAY. - Author:
+- Juergen Donnerstag
+- See Also:
+- Calendar,- BaseCalendar, Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description WeeklyCalendar()WeeklyCalendar(java.util.TimeZone timeZone)WeeklyCalendar(Calendar baseCalendar)WeeklyCalendar(Calendar baseCalendar, java.util.TimeZone timeZone)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description booleanareAllDaysExcluded()Check if all week days are excluded.java.lang.Objectclone()boolean[]getDaysExcluded()Get the array with the week dayslonggetNextIncludedTime(long timeStamp)Determine the next time (in milliseconds) that is 'included' by the Calendar after the given time.booleanisDayExcluded(int wday)Return true, if wday (see Calendar.get()) is defined to be excluded.booleanisTimeIncluded(long timeStamp)Determine whether the given time (in milliseconds) is 'included' by the Calendar.voidsetDayExcluded(int wday, boolean exclude)Redefine a certain day of the week to be excluded (true) or included (false).voidsetDaysExcluded(boolean[] weekDays)Redefine the array of days excluded.- 
+Methods inherited from class org.quartz.impl.calendar.BaseCalendarcreateJavaCalendar, createJavaCalendar, getBaseCalendar, getDescription, getEndOfDayJavaCalendar, getStartOfDayJavaCalendar, getTimeZone, setBaseCalendar, setDescription, setTimeZone
+ - 
+Methods inherited from class java.lang.Objectequals, finalize, getClass, hashCode, notify, notifyAll, toString, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.CalendargetBaseCalendar, getDescription, setBaseCalendar, setDescription
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+clonepublic java.lang.Object clone() - Specified by:
+- clonein interface- Calendar
+- Overrides:
+- clonein class- BaseCalendar
+ 
+ - 
+getDaysExcludedpublic boolean[] getDaysExcluded() Get the array with the week days 
+ - 
+isDayExcludedpublic boolean isDayExcluded(int wday) Return true, if wday (see Calendar.get()) is defined to be excluded. E. g. saturday and sunday. 
+ - 
+setDaysExcludedpublic void setDaysExcluded(boolean[] weekDays) Redefine the array of days excluded. The array must of size greater or equal 8. java.util.Calendar's constants like MONDAY should be used as index. A value of true is regarded as: exclude it. 
+ - 
+setDayExcludedpublic void setDayExcluded(int wday, boolean exclude)Redefine a certain day of the week to be excluded (true) or included (false). Use java.util.Calendar's constants like MONDAY to determine the wday. 
+ - 
+areAllDaysExcludedpublic boolean areAllDaysExcluded() Check if all week days are excluded. That is no day is included. - Returns:
+- boolean
+ 
+ - 
+isTimeIncludedpublic boolean isTimeIncluded(long timeStamp) Determine whether the given time (in milliseconds) is 'included' by the Calendar. Note that this Calendar is only has full-day precision. - Specified by:
+- isTimeIncludedin interface- Calendar
+- Overrides:
+- isTimeIncludedin class- BaseCalendar
+- See Also:
+- Calendar.isTimeIncluded(long)
+ 
+ - 
+getNextIncludedTimepublic long getNextIncludedTime(long timeStamp) Determine the next time (in milliseconds) that is 'included' by the Calendar after the given time. Return the original value if timeStamp is included. Return 0 if all days are excluded. Note that this Calendar is only has full-day precision. - Specified by:
+- getNextIncludedTimein interface- Calendar
+- Overrides:
+- getNextIncludedTimein class- BaseCalendar
+- See Also:
+- Calendar.getNextIncludedTime(long)
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,54 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/JobExecutionProcessException.html
+TÍTULO: JobExecutionProcessException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.core.JobExecutionProcessException
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class JobExecutionProcessException extends SchedulerException This exception is thrown when an error occurs during execution:- Job execution
+- JobListenermethods
+- TriggerListenermethods
+ SchedulerListener.schedulerError(String, SchedulerException)- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobExecutionProcessException(JobExecutionContext jobExecutionContext, java.lang.Throwable cause)JobExecutionProcessException(JobListener listener, JobExecutionContext jobExecutionContext, java.lang.Throwable cause)JobExecutionProcessException(TriggerListener listener, JobExecutionContext jobExecutionContext, java.lang.Throwable cause)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description JobExecutionContextgetJobExecutionContext()- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JobExecutionProcessExceptionpublic JobExecutionProcessException(JobExecutionContext jobExecutionContext, java.lang.Throwable cause) 
+ - 
+JobExecutionProcessExceptionpublic JobExecutionProcessException(JobListener listener, JobExecutionContext jobExecutionContext, java.lang.Throwable cause) 
+ - 
+JobExecutionProcessExceptionpublic JobExecutionProcessException(TriggerListener listener, JobExecutionContext jobExecutionContext, java.lang.Throwable cause) 
+ 
+- 
+ - 
+Method Detail- 
+getJobExecutionContextpublic JobExecutionContext getJobExecutionContext() 
+ 
+- 
+ 
+-

@@ -1,0 +1,64 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/xml/ValidationException.html
+TÍTULO: ValidationException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.xml.ValidationException
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class ValidationException extends java.lang.ExceptionReports JobSchedulingDataLoader validation exceptions.- Author:
+- Chris Bonham
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description ValidationException()Constructor for ValidationException.ValidationException(java.lang.String message)Constructor for ValidationException.ValidationException(java.lang.String message, java.util.Collection<java.lang.Exception> errors)Constructor for ValidationException.ValidationException(java.util.Collection<java.lang.Exception> errors)Constructor for ValidationException.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.StringgetMessage()Returns the detail message string.java.util.Collection<java.lang.Exception>getValidationExceptions()Returns collection of errors.
+ 
+- 
+- 
+- 
+Constructor Detail- 
+ValidationExceptionpublic ValidationException() Constructor for ValidationException.
+ - 
+ValidationExceptionpublic ValidationException(java.lang.String message) Constructor for ValidationException.- Parameters:
+- message- exception message.
+ 
+ - 
+ValidationExceptionpublic ValidationException(java.util.Collection<java.lang.Exception> errors) Constructor for ValidationException.- Parameters:
+- errors- collection of validation exceptions.
+ 
+ - 
+ValidationExceptionpublic ValidationException(java.lang.String message, java.util.Collection<java.lang.Exception> errors)Constructor for ValidationException.- Parameters:
+- message- exception message.
+- errors- collection of validation exceptions.
+ 
+ 
+- 
+ - 
+Method Detail- 
+getValidationExceptionspublic java.util.Collection<java.lang.Exception> getValidationExceptions() Returns collection of errors.- Returns:
+- collection of errors.
+ 
+ - 
+getMessagepublic java.lang.String getMessage() Returns the detail message string.- Overrides:
+- getMessagein class- java.lang.Throwable
+- Returns:
+- the detail message string.
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,227 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/CronExpression.html
+TÍTULO: CronExpression (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.CronExpression
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Cloneable
+ 
+ public final class CronExpression extends java.lang.Object implements java.io.Serializable, java.lang.CloneableProvides a parser and evaluator for unix-like cron expressions. Cron expressions provide the ability to specify complex time combinations such as "At 8:00am every Monday through Friday" or "At 1:30am every last Friday of the month".Cron expressions are comprised of 6 required fields and one optional field separated by white space. The fields respectively are described as follows: Examples of cron expressions and their meanings. Field Name Allowed Values Allowed Special Characters Seconds0-59, - * /Minutes0-59, - * /Hours0-23, - * /Day-of-month1-31, - * ? / L WMonth0-11 or JAN-DEC, - * /Day-of-Week1-7 or SUN-SAT, - * ? / L #Year (Optional)empty, 1970-2199, - * /The '*' character is used to specify all values. For example, "*" in the minute field means "every minute". The '?' character is allowed for the day-of-month and day-of-week fields. It is used to specify 'no specific value'. This is useful when you need to specify something in one of the two fields, but not the other. The '-' character is used to specify ranges For example "10-12" in the hour field means "the hours 10, 11 and 12". The ',' character is used to specify additional values. For example "MON,WED,FRI" in the day-of-week field means "the days Monday, Wednesday, and Friday". The '/' character is used to specify increments. For example "0/15" in the seconds field means "the seconds 0, 15, 30, and 45". And "5/15" in the seconds field means "the seconds 5, 20, 35, and 50". Specifying '*' before the '/' is equivalent to specifying 0 is the value to start with. Essentially, for each field in the expression, there is a set of numbers that can be turned on or off. For seconds and minutes, the numbers range from 0 to 59. For hours 0 to 23, for days of the month 0 to 31, and for months 0 to 11 (JAN to DEC). The "/" character simply helps you turn on every "nth" value in the given set. Thus "7/6" in the month field only turns on month "7", it does NOT mean every 6th month, please note that subtlety. The 'L' character is allowed for the day-of-month and day-of-week fields. This character is short-hand for "last", but it has different meaning in each of the two fields. For example, the value "L" in the day-of-month field means "the last day of the month" - day 31 for January, day 28 for February on non-leap years. If used in the day-of-week field by itself, it simply means "7" or "SAT". But if used in the day-of-week field after another value, it means "the last xxx day of the month" - for example "6L" means "the last friday of the month". You can also specify an offset from the last day of the month, such as "L-3" which would mean the third-to-last day of the calendar month. When using the 'L' option, it is important not to specify lists, or ranges of values, as you'll get confusing/unexpected results. The 'W' character is allowed for the day-of-month field. This character is used to specify the weekday (Monday-Friday) nearest the given day. As an example, if you were to specify "15W" as the value for the day-of-month field, the meaning is: "the nearest weekday to the 15th of the month". So if the 15th is a Saturday, the trigger will fire on Friday the 14th. If the 15th is a Sunday, the trigger will fire on Monday the 16th. If the 15th is a Tuesday, then it will fire on Tuesday the 15th. However if you specify "1W" as the value for day-of-month, and the 1st is a Saturday, the trigger will fire on Monday the 3rd, as it will not 'jump' over the boundary of a month's days. The 'W' character can only be specified when the day-of-month is a single day, not a range or list of days. The 'L' and 'W' characters can also be combined for the day-of-month expression to yield 'LW', which translates to "last weekday of the month". The '#' character is allowed for the day-of-week field. This character is used to specify "the nth" XXX day of the month. For example, the value of "6#3" in the day-of-week field means the third Friday of the month (day 6 = Friday and "#3" = the 3rd one in the month). Other examples: "2#1" = the first Monday of the month and "4#5" = the fifth Wednesday of the month. Note that if you specify "#5" and there is not 5 of the given day-of-week in the month, then no firing will occur that month. If the '#' character is used, there can only be one expression in the day-of-week field ("3#1,6#3" is not valid, since there are two expressions). The legal characters and the names of months and days of the week are not case sensitive. NOTES: - Support for specifying both a day-of-week and a day-of-month value is not complete (you'll need to use the '?' character in one of these fields).
+- Overflowing ranges is supported - that is, having a larger number on the left hand side than the right. You might do 22-2 to catch 10 o'clock at night until 2 o'clock in the morning, or you might have NOV-FEB. It is very important to note that overuse of overflowing ranges creates ranges that don't make sense and no effort has been made to determine which interpretation CronExpression chooses. An example would be "0 0 14-6 ? * FRI-MON".
+ - Author:
+- Sharada Jambula, James House, Contributions from Mads Henderson, Refactoring from CronTrigger to CronExpression by Aaron Craven
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected static java.lang.IntegerALL_SPECprotected static intALL_SPEC_INTprotected static intDAY_OF_MONTHprotected static intDAY_OF_WEEKprotected static java.util.Map<java.lang.String,java.lang.Integer>dayMapprotected java.util.TreeSet<java.lang.Integer>daysOfMonthprotected java.util.TreeSet<java.lang.Integer>daysOfWeekprotected booleanexpressionParsedprotected static intHOURprotected java.util.TreeSet<java.lang.Integer>hoursprotected static intLAST_DAY_OFFSET_ENDprotected static intLAST_DAY_OFFSET_STARTprotected booleanlastDayOfWeekprotected static intMAX_LAST_DAY_OFFSETstatic intMAX_YEARprotected static intMINUTEprotected java.util.TreeSet<java.lang.Integer>minutesprotected static intMONTHprotected static java.util.Map<java.lang.String,java.lang.Integer>monthMapprotected java.util.TreeSet<java.lang.Integer>monthsprotected java.util.TreeSet<java.lang.Integer>nearestWeekdaysprotected static java.lang.IntegerNO_SPECprotected static intNO_SPEC_INTprotected intnthDayOfWeekprotected static intSECONDprotected java.util.TreeSet<java.lang.Integer>secondsprotected static intYEARprotected java.util.TreeSet<java.lang.Integer>years
+ - 
+Constructor SummaryConstructors Constructor Description CronExpression(java.lang.String cronExpression)Constructs a newCronExpressionbased on the specified parameter.CronExpression(CronExpression expression)Constructs a newCronExpressionas a copy of an existing instance.
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Deprecated Methods Modifier and Type Method Description protected voidaddToSet(int val, int end, int incr, int type)protected voidbuildExpression(java.lang.String expression)protected intcheckNext(int pos, java.lang.String s, int val, int type)java.lang.Objectclone()Deprecated.protected intfindNextWhiteSpace(int i, java.lang.String s)java.lang.StringgetCronExpression()protected intgetDayOfWeekNumber(java.lang.String s)protected java.lang.StringgetExpressionSetSummary(java.util.ArrayList<java.lang.Integer> list)protected java.lang.StringgetExpressionSetSummary(java.util.Set<java.lang.Integer> set)java.lang.StringgetExpressionSummary()java.util.DategetFinalFireTime()NOT YET IMPLEMENTED: Returns the final time that theCronExpressionwill match.protected intgetLastDayOfMonth(int monthNum, int year)protected intgetMonthNumber(java.lang.String s)java.util.DategetNextInvalidTimeAfter(java.util.Date date)Returns the next date/time after the given date/time which does not satisfy the expressionjava.util.DategetNextValidTimeAfter(java.util.Date date)Returns the next date/time after the given date/time which satisfies the cron expression.protected intgetNumericValue(java.lang.String s, int i)java.util.DategetTimeAfter(java.util.Date afterTime)java.util.DategetTimeBefore(java.util.Date endTime)Returns the time before the given time that theCronExpressionmatches.java.util.TimeZonegetTimeZone()Returns the time zone for which thisCronExpressionwill be resolved.protected org.quartz.ValueSetgetValue(int v, java.lang.String s, int i)protected booleanisLeapYear(int year)booleanisSatisfiedBy(java.util.Date date)Indicates whether the given date satisfies the cron expression.static booleanisValidExpression(java.lang.String cronExpression)Indicates whether the specified cron expression can be parsed into a valid cron expressionprotected voidsetCalendarHour(java.util.Calendar cal, int hour)Advance the calendar to the particular hour paying particular attention to daylight saving problems.voidsetTimeZone(java.util.TimeZone timeZone)Sets the time zone for which thisCronExpressionwill be resolved.protected intskipWhiteSpace(int i, java.lang.String s)protected intstoreExpressionVals(int pos, java.lang.String s, int type)java.lang.StringtoString()Returns the string representation of theCronExpressionstatic voidvalidateExpression(java.lang.String cronExpression)
+ 
+- 
+- 
+- 
+Field Detail- 
+SECONDprotected static final int SECOND - See Also:
+- Constant Field Values
+ 
+ - 
+MINUTEprotected static final int MINUTE - See Also:
+- Constant Field Values
+ 
+ - 
+HOURprotected static final int HOUR - See Also:
+- Constant Field Values
+ 
+ - 
+DAY_OF_MONTHprotected static final int DAY_OF_MONTH - See Also:
+- Constant Field Values
+ 
+ - 
+MONTHprotected static final int MONTH - See Also:
+- Constant Field Values
+ 
+ - 
+DAY_OF_WEEKprotected static final int DAY_OF_WEEK - See Also:
+- Constant Field Values
+ 
+ - 
+YEARprotected static final int YEAR - See Also:
+- Constant Field Values
+ 
+ - 
+ALL_SPEC_INTprotected static final int ALL_SPEC_INT - See Also:
+- Constant Field Values
+ 
+ - 
+NO_SPEC_INTprotected static final int NO_SPEC_INT - See Also:
+- Constant Field Values
+ 
+ - 
+MAX_LAST_DAY_OFFSETprotected static final int MAX_LAST_DAY_OFFSET - See Also:
+- Constant Field Values
+ 
+ - 
+LAST_DAY_OFFSET_STARTprotected static final int LAST_DAY_OFFSET_START - See Also:
+- Constant Field Values
+ 
+ - 
+LAST_DAY_OFFSET_ENDprotected static final int LAST_DAY_OFFSET_END - See Also:
+- Constant Field Values
+ 
+ - 
+ALL_SPECprotected static final java.lang.Integer ALL_SPEC 
+ - 
+NO_SPECprotected static final java.lang.Integer NO_SPEC 
+ - 
+monthMapprotected static final java.util.Map<java.lang.String,java.lang.Integer> monthMap 
+ - 
+dayMapprotected static final java.util.Map<java.lang.String,java.lang.Integer> dayMap 
+ - 
+secondsprotected transient java.util.TreeSet<java.lang.Integer> seconds 
+ - 
+minutesprotected transient java.util.TreeSet<java.lang.Integer> minutes 
+ - 
+hoursprotected transient java.util.TreeSet<java.lang.Integer> hours 
+ - 
+daysOfMonthprotected transient java.util.TreeSet<java.lang.Integer> daysOfMonth 
+ - 
+nearestWeekdaysprotected transient java.util.TreeSet<java.lang.Integer> nearestWeekdays 
+ - 
+monthsprotected transient java.util.TreeSet<java.lang.Integer> months 
+ - 
+daysOfWeekprotected transient java.util.TreeSet<java.lang.Integer> daysOfWeek 
+ - 
+yearsprotected transient java.util.TreeSet<java.lang.Integer> years 
+ - 
+lastDayOfWeekprotected transient boolean lastDayOfWeek 
+ - 
+nthDayOfWeekprotected transient int nthDayOfWeek 
+ - 
+expressionParsedprotected transient boolean expressionParsed 
+ - 
+MAX_YEARpublic static final int MAX_YEAR 
+ 
+- 
+ - 
+Constructor Detail- 
+CronExpressionpublic CronExpression(java.lang.String cronExpression) throws java.text.ParseExceptionConstructs a newCronExpressionbased on the specified parameter.- Parameters:
+- cronExpression- String representation of the cron expression the new object should represent
+- Throws:
+- java.text.ParseException- if the string expression cannot be parsed into a valid- CronExpression
+ 
+ - 
+CronExpressionpublic CronExpression(CronExpression expression) Constructs a newCronExpressionas a copy of an existing instance.- Parameters:
+- expression- The existing cron expression to be copied
+ 
+ 
+- 
+ - 
+Method Detail- 
+isSatisfiedBypublic boolean isSatisfiedBy(java.util.Date date) Indicates whether the given date satisfies the cron expression. Note that milliseconds are ignored, so two Dates falling on different milliseconds of the same second will always have the same result here.- Parameters:
+- date- the date to evaluate
+- Returns:
+- a boolean indicating whether the given date satisfies the cron expression
+ 
+ - 
+getNextValidTimeAfterpublic java.util.Date getNextValidTimeAfter(java.util.Date date) Returns the next date/time after the given date/time which satisfies the cron expression.- Parameters:
+- date- the date/time at which to begin the search for the next valid date/time
+- Returns:
+- the next valid date/time
+ 
+ - 
+getNextInvalidTimeAfterpublic java.util.Date getNextInvalidTimeAfter(java.util.Date date) Returns the next date/time after the given date/time which does not satisfy the expression- Parameters:
+- date- the date/time at which to begin the search for the next invalid date/time
+- Returns:
+- the next valid date/time
+ 
+ - 
+getTimeZonepublic java.util.TimeZone getTimeZone() Returns the time zone for which thisCronExpressionwill be resolved.
+ - 
+setTimeZonepublic void setTimeZone(java.util.TimeZone timeZone) Sets the time zone for which thisCronExpressionwill be resolved.
+ - 
+toStringpublic java.lang.String toString() Returns the string representation of theCronExpression- Overrides:
+- toStringin class- java.lang.Object
+- Returns:
+- a string representation of the CronExpression
+ 
+ - 
+isValidExpressionpublic static boolean isValidExpression(java.lang.String cronExpression) Indicates whether the specified cron expression can be parsed into a valid cron expression- Parameters:
+- cronExpression- the expression to evaluate
+- Returns:
+- a boolean indicating whether the given expression is a valid cron expression
+ 
+ - 
+validateExpressionpublic static void validateExpression(java.lang.String cronExpression) throws java.text.ParseException- Throws:
+- java.text.ParseException
+ 
+ - 
+buildExpressionprotected void buildExpression(java.lang.String expression) throws java.text.ParseException- Throws:
+- java.text.ParseException
+ 
+ - 
+storeExpressionValsprotected int storeExpressionVals(int pos, java.lang.String s, int type) throws java.text.ParseException- Throws:
+- java.text.ParseException
+ 
+ - 
+checkNextprotected int checkNext(int pos, java.lang.String s, int val, int type) throws java.text.ParseException- Throws:
+- java.text.ParseException
+ 
+ - 
+getCronExpressionpublic java.lang.String getCronExpression() 
+ - 
+getExpressionSummarypublic java.lang.String getExpressionSummary() 
+ - 
+getExpressionSetSummaryprotected java.lang.String getExpressionSetSummary(java.util.Set<java.lang.Integer> set) 
+ - 
+getExpressionSetSummaryprotected java.lang.String getExpressionSetSummary(java.util.ArrayList<java.lang.Integer> list) 
+ - 
+skipWhiteSpaceprotected int skipWhiteSpace(int i, java.lang.String s)
+ - 
+findNextWhiteSpaceprotected int findNextWhiteSpace(int i, java.lang.String s)
+ - 
+addToSetprotected void addToSet(int val, int end, int incr, int type) throws java.text.ParseException- Throws:
+- java.text.ParseException
+ 
+ - 
+getValueprotected org.quartz.ValueSet getValue(int v, java.lang.String s, int i)
+ - 
+getNumericValueprotected int getNumericValue(java.lang.String s, int i)
+ - 
+getMonthNumberprotected int getMonthNumber(java.lang.String s) 
+ - 
+getDayOfWeekNumberprotected int getDayOfWeekNumber(java.lang.String s) 
+ - 
+getTimeAfterpublic java.util.Date getTimeAfter(java.util.Date afterTime) 
+ - 
+setCalendarHourprotected void setCalendarHour(java.util.Calendar cal, int hour)Advance the calendar to the particular hour paying particular attention to daylight saving problems.- Parameters:
+- cal- the calendar to operate on
+- hour- the hour to set
+ 
+ - 
+getTimeBeforepublic java.util.Date getTimeBefore(java.util.Date endTime) Returns the time before the given time that theCronExpressionmatches.- Parameters:
+- endTime- a time for which the previous matching time is returned
+- Returns:
+- the previous matching time before the given end time, or null if there are no previous matching times
+ 
+ - 
+getFinalFireTimepublic java.util.Date getFinalFireTime() NOT YET IMPLEMENTED: Returns the final time that theCronExpressionwill match.
+ - 
+isLeapYearprotected boolean isLeapYear(int year) 
+ - 
+getLastDayOfMonthprotected int getLastDayOfMonth(int monthNum, int year)
+ - 
+clone@Deprecated public java.lang.Object clone() Deprecated.- Overrides:
+- clonein class- java.lang.Object
+ 
+ 
+- 
+ 
+-

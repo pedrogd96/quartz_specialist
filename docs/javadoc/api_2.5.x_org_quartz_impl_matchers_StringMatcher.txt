@@ -1,0 +1,58 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/StringMatcher.html
+TÍTULO: StringMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.StringMatcher<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ - Direct Known Subclasses:
+- GroupMatcher,- NameMatcher
+ 
+ public abstract class StringMatcher<T extends Key<?>> extends java.lang.Object implements Matcher<T> An abstract base class for some types of matchers.- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Nested Class SummaryNested Classes Modifier and Type Class Description static classStringMatcher.StringOperatorName
+ - 
+Field SummaryFields Modifier and Type Field Description protected java.lang.StringcompareToprotected StringMatcher.StringOperatorNamecompareWith
+ - 
+Constructor SummaryConstructors Modifier Constructor Description protectedStringMatcher(java.lang.String compareTo, StringMatcher.StringOperatorName compareWith)
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Concrete Methods Modifier and Type Method Description booleanequals(java.lang.Object obj)java.lang.StringgetCompareToValue()StringMatcher.StringOperatorNamegetCompareWithOperator()protected abstract java.lang.StringgetValue(T key)inthashCode()booleanisMatch(T key)
+ 
+- 
+- 
+- 
+Field Detail- 
+compareToprotected java.lang.String compareTo 
+ - 
+compareWithprotected StringMatcher.StringOperatorName compareWith 
+ 
+- 
+ - 
+Constructor Detail- 
+StringMatcherprotected StringMatcher(java.lang.String compareTo, StringMatcher.StringOperatorName compareWith)
+ 
+- 
+ - 
+Method Detail- 
+getValueprotected abstract java.lang.String getValue(T key) 
+ - 
+hashCodepublic int hashCode() 
+ - 
+equalspublic boolean equals(java.lang.Object obj) 
+ - 
+getCompareToValuepublic java.lang.String getCompareToValue() 
+ - 
+getCompareWithOperatorpublic StringMatcher.StringOperatorName getCompareWithOperator() 
+ 
+- 
+ 
+-

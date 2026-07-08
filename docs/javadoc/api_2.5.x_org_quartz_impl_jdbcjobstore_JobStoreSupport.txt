@@ -1,0 +1,849 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/JobStoreSupport.html
+TÍTULO: JobStoreSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.JobStoreSupport
+ 
+- 
+- Direct Known Subclasses:
+- JobStoreCMT,- JobStoreTX
+ 
+ Contains base functionality for JDBC-based JobStore implementations. - Author:
+- Jeffrey Wescott, James House
+ 
+- 
+- 
+Nested Class SummaryNested Classes Modifier and Type Class Description protected static classJobStoreSupport.RecoverMisfiredJobsResultHelper class for returning the composite result of trying to recover misfired jobs.protected static interfaceJobStoreSupport.TransactionCallback<T>Implement this interface to provide the code to execute within the a transaction template.protected static interfaceJobStoreSupport.TransactionValidator<T>protected classJobStoreSupport.VoidTransactionCallbackImplement this interface to provide the code to execute within the a transaction template that has no return value.
+ - 
+Field SummaryFields Modifier and Type Field Description protected java.util.HashMap<java.lang.String,Calendar>calendarCacheprotected java.lang.Class<? extends DriverDelegate>delegateClassprotected java.lang.StringdelegateClassNameprotected java.lang.StringdelegateInitStringprotected java.lang.StringdsNameprotected booleanfirstCheckInprotected java.lang.StringinstanceIdprotected java.lang.StringinstanceNameprotected longlastCheckinprotected static java.lang.StringLOCK_STATE_ACCESSprotected static java.lang.StringLOCK_TRIGGER_ACCESSprotected intmaxToRecoverAtATimeprotected java.lang.ThreadLocal<java.lang.Long>sigChangeForTxCompletionprotected java.lang.StringtablePrefixprotected booleanuseProperties- 
+Fields inherited from interface org.quartz.impl.jdbcjobstore.ConstantsALIAS_COL_NEXT_FIRE_TIME, ALL_GROUPS_PAUSED, COL_BLOB, COL_CALENDAR, COL_CALENDAR_NAME, COL_CHECKIN_INTERVAL, COL_CRON_EXPRESSION, COL_DESCRIPTION, COL_END_TIME, COL_ENTRY_ID, COL_ENTRY_STATE, COL_FIRED_TIME, COL_INSTANCE_NAME, COL_IS_DURABLE, COL_IS_NONCONCURRENT, COL_IS_UPDATE_DATA, COL_IS_VOLATILE, COL_JOB_CLASS, COL_JOB_DATAMAP, COL_JOB_GROUP, COL_JOB_NAME, COL_LAST_CHECKIN_TIME, COL_LOCK_NAME, COL_MISFIRE_INSTRUCTION, COL_NEXT_FIRE_TIME, COL_PREV_FIRE_TIME, COL_PRIORITY, COL_REPEAT_COUNT, COL_REPEAT_INTERVAL, COL_REQUESTS_RECOVERY, COL_SCHED_TIME, COL_SCHEDULER_NAME, COL_START_TIME, COL_TIME_ZONE_ID, COL_TIMES_TRIGGERED, COL_TRIGGER_GROUP, COL_TRIGGER_NAME, COL_TRIGGER_STATE, COL_TRIGGER_TYPE, DEFAULT_TABLE_PREFIX, STATE_ACQUIRED, STATE_BLOCKED, STATE_COMPLETE, STATE_DELETED, STATE_ERROR, STATE_EXECUTING, STATE_MISFIRED, STATE_PAUSED, STATE_PAUSED_BLOCKED, STATE_WAITING, TABLE_BLOB_TRIGGERS, TABLE_CALENDARS, TABLE_CRON_TRIGGERS, TABLE_FIRED_TRIGGERS, TABLE_JOB_DETAILS, TABLE_LOCKS, TABLE_PAUSED_TRIGGERS, TABLE_SCHEDULER_STATE, TABLE_SIMPLE_TRIGGERS, TABLE_TRIGGERS, TTYPE_BLOB, TTYPE_CAL_INT, TTYPE_CRON, TTYPE_DAILY_TIME_INT, TTYPE_SIMPLE
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description JobStoreSupport()
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Concrete Methods Modifier and Type Method Description protected java.util.List<OperableTrigger>acquireNextTrigger(java.sql.Connection conn, long noLaterThan, int maxCount, long timeWindow)java.util.List<OperableTrigger>acquireNextTriggers(long noLaterThan, int maxCount, long timeWindow)Get a handle to the next N triggers to be fired, and mark them as 'reserved' by the calling scheduler.protected longcalcFailedIfAfter(SchedulerStateRecord rec)protected booleancalendarExists(java.sql.Connection conn, java.lang.String calName)booleancanUseProperties()Get whether String-only properties will be handled in JobDataMaps.protected java.lang.StringcheckBlockedState(java.sql.Connection conn, JobKey jobKey, java.lang.String currentState)Determines if a Trigger for the given job should be blocked.protected booleancheckExists(java.sql.Connection conn, JobKey jobKey)protected booleancheckExists(java.sql.Connection conn, TriggerKey triggerKey)booleancheckExists(JobKey jobKey)booleancheckExists(TriggerKey triggerKey)protected voidcleanupConnection(java.sql.Connection conn)Cleanup the given database connection.voidclearAllSchedulingData()protected voidclearAllSchedulingData(java.sql.Connection conn)protected java.lang.LongclearAndGetSignalSchedulingChangeOnTxCompletion()protected voidcloseConnection(java.sql.Connection conn)Closes the suppliedConnection.protected java.util.List<SchedulerStateRecord>clusterCheckIn(java.sql.Connection conn)protected voidclusterRecover(java.sql.Connection conn, java.util.List<SchedulerStateRecord> failedInstances)protected voidcommitConnection(java.sql.Connection conn)Commit the supplied connectionprotected booleandoCheckin()protected JobStoreSupport.RecoverMisfiredJobsResultdoRecoverMisfires()protected abstract <T> TexecuteInLock(java.lang.String lockName, JobStoreSupport.TransactionCallback<T> txCallback)Execute the given callback having acquired the given lock.protected <T> TexecuteInNonManagedTXLock(java.lang.String lockName, JobStoreSupport.TransactionCallback<T> txCallback, JobStoreSupport.TransactionValidator<T> txValidator)Execute the given callback having optionally acquired the given lock.<T> TexecuteWithoutLock(JobStoreSupport.TransactionCallback<T> txCallback)Execute the given callback in a transaction.protected java.util.List<SchedulerStateRecord>findFailedInstances(java.sql.Connection conn)Get a list of all scheduler instances in the cluster that may have failed.longgetAcquireRetryDelay(int failureCount)Get the amount of time (in ms) to wait when accessing this job store repeatedly fails.protected java.sql.ConnectiongetAttributeRestoringConnection(java.sql.Connection conn)Wrap the givenConnectionin a Proxy such that attributes that might be set will be restored before the connection is closed (and potentially restored to a pool).java.util.List<java.lang.String>getCalendarNames()protected java.util.List<java.lang.String>getCalendarNames(java.sql.Connection conn)protected ClassLoadHelpergetClassLoadHelper()longgetClusterCheckinInterval()Get the frequency (in milliseconds) at which this instance "checks-in" with the other instances of the cluster.protected java.sql.ConnectiongetConnection()java.lang.StringgetDataSource()Get the name of theDataSourcethat should be used for performing database functions.longgetDbRetryInterval()protected DriverDelegategetDelegate()Get the driver delegate for DB operations.booleangetDoubleCheckLockMisfireHandler()Get whether to check to see if there are Triggers that have misfired before actually acquiring the lock to recover them.java.lang.StringgetDriverDelegateClass()Get the JDBC driver delegate class name.java.lang.StringgetDriverDelegateInitString()Get the JDBC driver delegate's initialization string.longgetEstimatedTimeToReleaseAndAcquireTrigger()How long (in milliseconds) theJobStoreimplementation estimates that it will take to release a trigger and acquire a new one.protected java.lang.StringgetFiredTriggerRecordId()java.lang.StringgetInstanceId()Get the instance Id of the Scheduler (must be unique within a cluster).java.lang.StringgetInstanceName()Get the instance name of the Scheduler (must be unique within this server instance).java.util.List<java.lang.String>getJobGroupNames()protected java.util.List<java.lang.String>getJobGroupNames(java.sql.Connection conn)java.util.Set<JobKey>getJobKeys(GroupMatcher<JobKey> matcher)protected java.util.Set<JobKey>getJobNames(java.sql.Connection conn, GroupMatcher<JobKey> matcher)protected SemaphoregetLockHandler()protected org.slf4j.LoggergetLog()booleangetMakeThreadsDaemons()Get whether the threads spawned by this JobStore should be marked as daemon.intgetMaxMisfiresToHandleAtATime()Get the maximum number of misfired triggers that the misfire handling thread will try to recover at one time (within one transaction).longgetMisfireThreshold()protected longgetMisfireTime()protected abstract java.sql.ConnectiongetNonManagedTXConnection()intgetNumberOfCalendars()protected intgetNumberOfCalendars(java.sql.Connection conn)intgetNumberOfJobs()protected intgetNumberOfJobs(java.sql.Connection conn)intgetNumberOfTriggers()protected intgetNumberOfTriggers(java.sql.Connection conn)java.util.Set<java.lang.String>getPausedTriggerGroups()java.util.Set<java.lang.String>getPausedTriggerGroups(java.sql.Connection conn)java.lang.StringgetSelectWithLockSQL()java.lang.StringgetTablePrefix()Get the prefix that should be pre-pended to all table names.ThreadExecutorgetThreadExecutor()java.util.List<java.lang.String>getTriggerGroupNames()protected java.util.List<java.lang.String>getTriggerGroupNames(java.sql.Connection conn)java.util.Set<TriggerKey>getTriggerKeys(GroupMatcher<TriggerKey> matcher)protected java.util.Set<TriggerKey>getTriggerNames(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher)protected java.util.List<OperableTrigger>getTriggersForJob(java.sql.Connection conn, JobKey key)java.util.List<OperableTrigger>getTriggersForJob(JobKey jobKey)Get all of the Triggers that are associated to the given Job.Trigger.TriggerStategetTriggerState(java.sql.Connection conn, TriggerKey key)Trigger.TriggerStategetTriggerState(TriggerKey triggerKey)booleangetUseDBLocks()Get whether this instance should use database-based thread synchronization.voidinitialize(ClassLoadHelper loadHelper, SchedulerSignaler signaler)Called by the QuartzScheduler before theJobStoreis used, in order to give it a chance to initialize.booleanisAcquireTriggersWithinLock()Whether or not the query and update to acquire a Trigger for firing should be performed after obtaining an explicit DB lock (to avoid possible race conditions on the trigger's db row).booleanisClustered()Get whether this instance is part of a cluster.booleanisDontSetAutoCommitFalse()booleanisLockOnInsert()booleanisThreadsInheritInitializersClassLoadContext()Get whether to set the class load context of spawned threads to that of the initializing thread.booleanisTxIsolationLevelSerializable()protected booleanjobExists(java.sql.Connection conn, JobKey jobKey)Check existence of a given job.protected voidlogWarnIfNonZero(int val, java.lang.String warning)voidpauseAll()Pause all triggers - equivalent of callingpauseTriggerGroup(group)on every group.voidpauseAll(java.sql.Connection conn)Pause all triggers - equivalent of callingpauseTriggerGroup(group)on every group.voidpauseJob(JobKey jobKey)java.util.Set<java.lang.String>pauseJobs(GroupMatcher<JobKey> matcher)voidpauseTrigger(java.sql.Connection conn, TriggerKey triggerKey)voidpauseTrigger(TriggerKey triggerKey)java.util.Set<java.lang.String>pauseTriggerGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher)java.util.Set<java.lang.String>pauseTriggers(GroupMatcher<TriggerKey> matcher)protected voidrecoverJobs()Recover any failed or misfired jobs and clean up the data store as appropriate.protected voidrecoverJobs(java.sql.Connection conn)Will recover any failed or misfired jobs and clean up the data store as appropriate.protected JobStoreSupport.RecoverMisfiredJobsResultrecoverMisfiredJobs(java.sql.Connection conn, boolean recovering)protected voidreleaseAcquiredTrigger(java.sql.Connection conn, OperableTrigger trigger)voidreleaseAcquiredTrigger(OperableTrigger trigger)Inform theJobStorethat the scheduler no longer plans to fire the givenTrigger, that it had previously acquired (reserved).protected voidreleaseLock(java.lang.String lockName, boolean doIt)booleanremoveCalendar(java.lang.String calName)protected booleanremoveCalendar(java.sql.Connection conn, java.lang.String calName)protected booleanremoveJob(java.sql.Connection conn, JobKey jobKey)booleanremoveJob(JobKey jobKey)booleanremoveJobs(java.util.List<JobKey> jobKeys)protected booleanremoveTrigger(java.sql.Connection conn, TriggerKey key)booleanremoveTrigger(TriggerKey triggerKey)booleanremoveTriggers(java.util.List<TriggerKey> triggerKeys)protected booleanreplaceTrigger(java.sql.Connection conn, TriggerKey key, OperableTrigger newTrigger)booleanreplaceTrigger(TriggerKey triggerKey, OperableTrigger newTrigger)voidresetTriggerFromErrorState(TriggerKey triggerKey)voidresumeAll()Resume (un-pause) all triggers - equivalent of callingresumeTriggerGroup(group)on every group.voidresumeAll(java.sql.Connection conn)protectedvoidresumeJob(JobKey jobKey)java.util.Set<java.lang.String>resumeJobs(GroupMatcher<JobKey> matcher)voidresumeTrigger(java.sql.Connection conn, TriggerKey key)voidresumeTrigger(TriggerKey triggerKey)java.util.Set<java.lang.String>resumeTriggerGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher)java.util.Set<java.lang.String>resumeTriggers(GroupMatcher<TriggerKey> matcher)CalendarretrieveCalendar(java.lang.String calName)protected CalendarretrieveCalendar(java.sql.Connection conn, java.lang.String calName)protected JobDetailretrieveJob(java.sql.Connection conn, JobKey key)JobDetailretrieveJob(JobKey jobKey)protected OperableTriggerretrieveTrigger(java.sql.Connection conn, TriggerKey key)OperableTriggerretrieveTrigger(TriggerKey triggerKey)protected <T> TretryExecuteInNonManagedTXLock(java.lang.String lockName, JobStoreSupport.TransactionCallback<T> txCallback)protected voidrollbackConnection(java.sql.Connection conn)Rollback the supplied connection.voidschedulerPaused()Called by the QuartzScheduler to inform theJobStorethat the scheduler has been paused.voidschedulerResumed()Called by the QuartzScheduler to inform theJobStorethat the scheduler has resumed after being paused.voidschedulerStarted()Called by the QuartzScheduler to inform theJobStorethat the scheduler has started.voidsetAcquireTriggersWithinLock(boolean acquireTriggersWithinLock)Whether or not the query and update to acquire a Trigger for firing should be performed after obtaining an explicit DB lock.voidsetClusterCheckinInterval(long l)Set the frequency (in milliseconds) at which this instance "checks-in" with the other instances of the cluster.voidsetDataSource(java.lang.String dsName)Set the name of theDataSourcethat should be used for performing database functions.voidsetDbRetryInterval(long dbRetryInterval)voidsetDontSetAutoCommitFalse(boolean b)Don't call set autocommit(false) on connections obtained from the DataSource.voidsetDoubleCheckLockMisfireHandler(boolean doubleCheckLockMisfireHandler)Set whether to check to see if there are Triggers that have misfired before actually acquiring the lock to recover them.voidsetDriverDelegateClass(java.lang.String delegateClassName)Set the JDBC driver delegate class.voidsetDriverDelegateInitString(java.lang.String delegateInitString)Set the JDBC driver delegate's initialization string.voidsetInstanceId(java.lang.String instanceId)Set the instance Id of the Scheduler (must be unique within a cluster).voidsetInstanceName(java.lang.String instanceName)Set the instance name of the Scheduler (must be unique within this server instance).voidsetIsClustered(boolean isClustered)Set whether this instance is part of a cluster.voidsetLockHandler(Semaphore lockHandler)voidsetLockOnInsert(boolean lockOnInsert)Whether or not to obtain locks when inserting new jobs/triggers.voidsetMakeThreadsDaemons(boolean makeThreadsDaemons)Set whether the threads spawned by this JobStore should be marked as daemon.voidsetMaxMisfiresToHandleAtATime(int maxToRecoverAtATime)Set the maximum number of misfired triggers that the misfire handling thread will try to recover at one time (within one transaction).voidsetMisfireThreshold(long misfireThreshold)The the number of milliseconds by which a trigger must have missed its next-fire-time, in order for it to be considered "misfired" and thus have its misfire instruction applied.voidsetSelectWithLockSQL(java.lang.String string)set the SQL statement to use to select and lock a row in the "locks" table.voidsetTablePrefix(java.lang.String prefix)Set the prefix that should be pre-pended to all table names.voidsetThreadExecutor(ThreadExecutor threadExecutor)voidsetThreadPoolSize(int poolSize)Tells the JobStore the pool size used to execute jobsvoidsetThreadsInheritInitializersClassLoadContext(boolean threadsInheritInitializersClassLoadContext)Set whether to set the class load context of spawned threads to that of the initializing thread.voidsetTxIsolationLevelSerializable(boolean b)Set the transaction isolation level of DB connections to sequential.voidsetUseDBLocks(boolean useDBLocks)Set whether this instance should use database-based thread synchronization.voidsetUseProperties(java.lang.String useProp)Set whether String-only properties will be handled in JobDataMaps.voidshutdown()Called by the QuartzScheduler to inform theJobStorethat it should free up all of it's resources because the scheduler is shutting down.protected voidsignalSchedulingChangeImmediately(long candidateNewNextFireTime)protected voidsignalSchedulingChangeOnTxCompletion(long candidateNewNextFireTime)voidstoreCalendar(java.lang.String calName, Calendar calendar, boolean replaceExisting, boolean updateTriggers)protected voidstoreCalendar(java.sql.Connection conn, java.lang.String calName, Calendar calendar, boolean replaceExisting, boolean updateTriggers)protected voidstoreJob(java.sql.Connection conn, JobDetail newJob, boolean replaceExisting)Insert or update a job.voidstoreJob(JobDetail newJob, boolean replaceExisting)voidstoreJobAndTrigger(JobDetail newJob, OperableTrigger newTrigger)voidstoreJobsAndTriggers(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace)protected voidstoreTrigger(java.sql.Connection conn, OperableTrigger newTrigger, JobDetail job, boolean replaceExisting, java.lang.String state, boolean forceState, boolean recovering)Insert or update a trigger.voidstoreTrigger(OperableTrigger newTrigger, boolean replaceExisting)booleansupportsPersistence()protected voidtriggeredJobComplete(java.sql.Connection conn, OperableTrigger trigger, JobDetail jobDetail, Trigger.CompletedExecutionInstruction triggerInstCode)voidtriggeredJobComplete(OperableTrigger trigger, JobDetail jobDetail, Trigger.CompletedExecutionInstruction triggerInstCode)Inform theJobStorethat the scheduler has completed the firing of the givenTrigger(and the execution its associatedJob), and that theJobDataMapJobDetailshould be updated if theJobis stateful.protected booleantriggerExists(java.sql.Connection conn, TriggerKey key)Check existence of a given trigger.protected TriggerFiredBundletriggerFired(java.sql.Connection conn, OperableTrigger trigger)java.util.List<TriggerFiredResult>triggersFired(java.util.List<OperableTrigger> triggers)Inform theJobStorethat the scheduler is now firing the givenTrigger(executing its associatedJob), that it had previously acquired (reserved).protected booleanupdateMisfiredTrigger(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String newStateIfNotComplete, boolean forceState)
+ 
+- 
+- 
+- 
+Field Detail- 
+LOCK_TRIGGER_ACCESSprotected static final java.lang.String LOCK_TRIGGER_ACCESS - See Also:
+- Constant Field Values
+ 
+ - 
+LOCK_STATE_ACCESSprotected static final java.lang.String LOCK_STATE_ACCESS - See Also:
+- Constant Field Values
+ 
+ - 
+dsNameprotected java.lang.String dsName 
+ - 
+tablePrefixprotected java.lang.String tablePrefix 
+ - 
+usePropertiesprotected boolean useProperties 
+ - 
+instanceIdprotected java.lang.String instanceId 
+ - 
+instanceNameprotected java.lang.String instanceName 
+ - 
+delegateClassNameprotected java.lang.String delegateClassName 
+ - 
+delegateInitStringprotected java.lang.String delegateInitString 
+ - 
+delegateClassprotected java.lang.Class<? extends DriverDelegate> delegateClass 
+ - 
+calendarCacheprotected final java.util.HashMap<java.lang.String,Calendar> calendarCache 
+ - 
+maxToRecoverAtATimeprotected int maxToRecoverAtATime 
+ - 
+sigChangeForTxCompletionprotected final java.lang.ThreadLocal<java.lang.Long> sigChangeForTxCompletion 
+ - 
+firstCheckInprotected boolean firstCheckIn 
+ - 
+lastCheckinprotected long lastCheckin 
+ 
+- 
+ - 
+Method Detail- 
+setDataSourcepublic void setDataSource(java.lang.String dsName) Set the name of the DataSourcethat should be used for performing database functions.
+ - 
+getDataSourcepublic java.lang.String getDataSource() Get the name of the DataSourcethat should be used for performing database functions.
+ - 
+setTablePrefixpublic void setTablePrefix(java.lang.String prefix) Set the prefix that should be pre-pended to all table names. 
+ - 
+getTablePrefixpublic java.lang.String getTablePrefix() Get the prefix that should be pre-pended to all table names. 
+ - 
+setUsePropertiespublic void setUseProperties(java.lang.String useProp) Set whether String-only properties will be handled in JobDataMaps. 
+ - 
+canUsePropertiespublic boolean canUseProperties() Get whether String-only properties will be handled in JobDataMaps. 
+ - 
+setInstanceIdpublic void setInstanceId(java.lang.String instanceId) Set the instance Id of the Scheduler (must be unique within a cluster). - Specified by:
+- setInstanceIdin interface- JobStore
+ 
+ - 
+getInstanceIdpublic java.lang.String getInstanceId() Get the instance Id of the Scheduler (must be unique within a cluster). 
+ - 
+setInstanceNamepublic void setInstanceName(java.lang.String instanceName) Set the instance name of the Scheduler (must be unique within this server instance).- Specified by:
+- setInstanceNamein interface- JobStore
+ 
+ - 
+setThreadPoolSizepublic void setThreadPoolSize(int poolSize) Tells the JobStore the pool size used to execute jobs- Specified by:
+- setThreadPoolSizein interface- JobStore
+- Parameters:
+- poolSize- amount of threads allocated for job execution
+ 
+ - 
+setThreadExecutorpublic void setThreadExecutor(ThreadExecutor threadExecutor) 
+ - 
+getThreadExecutorpublic ThreadExecutor getThreadExecutor() 
+ - 
+getInstanceNamepublic java.lang.String getInstanceName() Get the instance name of the Scheduler (must be unique within this server instance).
+ - 
+getEstimatedTimeToReleaseAndAcquireTriggerpublic long getEstimatedTimeToReleaseAndAcquireTrigger() How long (in milliseconds) theJobStoreimplementation estimates that it will take to release a trigger and acquire a new one.- Specified by:
+- getEstimatedTimeToReleaseAndAcquireTriggerin interface- JobStore
+ 
+ - 
+setIsClusteredpublic void setIsClustered(boolean isClustered) Set whether this instance is part of a cluster. 
+ - 
+isClusteredpublic boolean isClustered() Get whether this instance is part of a cluster. - Specified by:
+- isClusteredin interface- JobStore
+ 
+ - 
+getClusterCheckinIntervalpublic long getClusterCheckinInterval() Get the frequency (in milliseconds) at which this instance "checks-in" with the other instances of the cluster. -- Affects the rate of detecting failed instances. 
+ - 
+setClusterCheckinIntervalpublic void setClusterCheckinInterval(long l) Set the frequency (in milliseconds) at which this instance "checks-in" with the other instances of the cluster. -- Affects the rate of detecting failed instances. 
+ - 
+getMaxMisfiresToHandleAtATimepublic int getMaxMisfiresToHandleAtATime() Get the maximum number of misfired triggers that the misfire handling thread will try to recover at one time (within one transaction). The default is 20. 
+ - 
+setMaxMisfiresToHandleAtATimepublic void setMaxMisfiresToHandleAtATime(int maxToRecoverAtATime) Set the maximum number of misfired triggers that the misfire handling thread will try to recover at one time (within one transaction). The default is 20. 
+ - 
+getDbRetryIntervalpublic long getDbRetryInterval() - Returns:
+- Returns the dbRetryInterval.
+ 
+ - 
+setDbRetryIntervalpublic void setDbRetryInterval(long dbRetryInterval) - Parameters:
+- dbRetryInterval- The dbRetryInterval to set.
+ 
+ - 
+setUseDBLockspublic void setUseDBLocks(boolean useDBLocks) Set whether this instance should use database-based thread synchronization. 
+ - 
+getUseDBLockspublic boolean getUseDBLocks() Get whether this instance should use database-based thread synchronization. 
+ - 
+isLockOnInsertpublic boolean isLockOnInsert() 
+ - 
+setLockOnInsertpublic void setLockOnInsert(boolean lockOnInsert) Whether or not to obtain locks when inserting new jobs/triggers.Defaults to true, which is safest. Some databases (such as MS SQLServer) seem to require this to avoid deadlocks under high load, while others seem to do fine without. Settings this to false means isolation guarantees between job scheduling and trigger acquisition are entirely enforced by the database. Depending on the database and it's configuration this may cause unusual scheduling behaviors.Setting this property to falsewill provide a significant performance increase during the addition of new jobs and triggers.- Parameters:
+- lockOnInsert- whether locking should be used when inserting new jobs/triggers
+ 
+ - 
+getMisfireThresholdpublic long getMisfireThreshold() 
+ - 
+setMisfireThresholdpublic void setMisfireThreshold(long misfireThreshold) The the number of milliseconds by which a trigger must have missed its next-fire-time, in order for it to be considered "misfired" and thus have its misfire instruction applied.- Parameters:
+- misfireThreshold- the misfire threshold to use, in millis
+ 
+ - 
+isDontSetAutoCommitFalsepublic boolean isDontSetAutoCommitFalse() 
+ - 
+setDontSetAutoCommitFalsepublic void setDontSetAutoCommitFalse(boolean b) Don't call set autocommit(false) on connections obtained from the DataSource. This can be helpful in a few situations, such as if you have a driver that complains if it is called when it is already off.- Parameters:
+- b- whether or not autocommit should be set to false on db connections
+ 
+ - 
+isTxIsolationLevelSerializablepublic boolean isTxIsolationLevelSerializable() 
+ - 
+setTxIsolationLevelSerializablepublic void setTxIsolationLevelSerializable(boolean b) Set the transaction isolation level of DB connections to sequential.- Parameters:
+- b- whether isolation level should be set to sequential.
+ 
+ - 
+isAcquireTriggersWithinLockpublic boolean isAcquireTriggersWithinLock() Whether or not the query and update to acquire a Trigger for firing should be performed after obtaining an explicit DB lock (to avoid possible race conditions on the trigger's db row). This is the behavior prior to Quartz 1.6.3, but is considered unnecessary for most databases (due to the nature of the SQL update that is performed), and therefore a superfluous performance hit.
+ - 
+setAcquireTriggersWithinLockpublic void setAcquireTriggersWithinLock(boolean acquireTriggersWithinLock) Whether or not the query and update to acquire a Trigger for firing should be performed after obtaining an explicit DB lock. This is the behavior prior to Quartz 1.6.3, but is considered unnecessary for most databases, and therefore a superfluous performance hit. However, if batch acquisition is used, it is important for this behavior to be used for all dbs.
+ - 
+setDriverDelegateClasspublic void setDriverDelegateClass(java.lang.String delegateClassName) throws InvalidConfigurationExceptionSet the JDBC driver delegate class. - Parameters:
+- delegateClassName- the delegate class name
+- Throws:
+- InvalidConfigurationException
+ 
+ - 
+getDriverDelegateClasspublic java.lang.String getDriverDelegateClass() Get the JDBC driver delegate class name. - Returns:
+- the delegate class name
+ 
+ - 
+setDriverDelegateInitStringpublic void setDriverDelegateInitString(java.lang.String delegateInitString) throws InvalidConfigurationExceptionSet the JDBC driver delegate's initialization string. - Parameters:
+- delegateInitString- the delegate init string
+- Throws:
+- InvalidConfigurationException
+ 
+ - 
+getDriverDelegateInitStringpublic java.lang.String getDriverDelegateInitString() Get the JDBC driver delegate's initialization string. - Returns:
+- the delegate init string
+ 
+ - 
+getSelectWithLockSQLpublic java.lang.String getSelectWithLockSQL() 
+ - 
+setSelectWithLockSQLpublic void setSelectWithLockSQL(java.lang.String string) set the SQL statement to use to select and lock a row in the "locks" table. - See Also:
+- StdRowLockSemaphore
+ 
+ - 
+getClassLoadHelperprotected ClassLoadHelper getClassLoadHelper() 
+ - 
+getMakeThreadsDaemonspublic boolean getMakeThreadsDaemons() Get whether the threads spawned by this JobStore should be marked as daemon. Possible threads include theMisfireHandlerand theClusterManager.- See Also:
+- Thread.setDaemon(boolean)
+ 
+ - 
+setMakeThreadsDaemonspublic void setMakeThreadsDaemons(boolean makeThreadsDaemons) Set whether the threads spawned by this JobStore should be marked as daemon. Possible threads include theMisfireHandlerand theClusterManager.- See Also:
+- Thread.setDaemon(boolean)
+ 
+ - 
+isThreadsInheritInitializersClassLoadContextpublic boolean isThreadsInheritInitializersClassLoadContext() Get whether to set the class load context of spawned threads to that of the initializing thread.
+ - 
+setThreadsInheritInitializersClassLoadContextpublic void setThreadsInheritInitializersClassLoadContext(boolean threadsInheritInitializersClassLoadContext) Set whether to set the class load context of spawned threads to that of the initializing thread.
+ - 
+getDoubleCheckLockMisfireHandlerpublic boolean getDoubleCheckLockMisfireHandler() Get whether to check to see if there are Triggers that have misfired before actually acquiring the lock to recover them. This should be set to false if the majority of the time, there are misfired Triggers.
+ - 
+setDoubleCheckLockMisfireHandlerpublic void setDoubleCheckLockMisfireHandler(boolean doubleCheckLockMisfireHandler) Set whether to check to see if there are Triggers that have misfired before actually acquiring the lock to recover them. This should be set to false if the majority of the time, there are misfired Triggers.
+ - 
+getAcquireRetryDelaypublic long getAcquireRetryDelay(int failureCount) Get the amount of time (in ms) to wait when accessing this job store repeatedly fails. Called by the executor thread(s) when calls toJobStore.acquireNextTriggers(long, int, long)fail more than once in succession, and the thread thus wants to wait a bit before trying again, to not consume 100% CPU, write huge amounts of errors into logs, etc. in cases like the DB being offline/restarting. The delay returned by implementations should be between 20 and 600000 milliseconds.- Specified by:
+- getAcquireRetryDelayin interface- JobStore
+- Parameters:
+- failureCount- the number of successive failures seen so far
+- Returns:
+- the time (in milliseconds) to wait before trying again
+ 
+ - 
+getLogprotected org.slf4j.Logger getLog() 
+ - 
+initializepublic void initialize(ClassLoadHelper loadHelper, SchedulerSignaler signaler) throws SchedulerConfigException Called by the QuartzScheduler before the JobStoreis used, in order to give it a chance to initialize.- Specified by:
+- initializein interface- JobStore
+- Throws:
+- SchedulerConfigException
+ 
+ - 
+schedulerStartedpublic void schedulerStarted() throws SchedulerExceptionCalled by the QuartzScheduler to inform theJobStorethat the scheduler has started.- Specified by:
+- schedulerStartedin interface- JobStore
+- Throws:
+- SchedulerException
+- See Also:
+- JobStore.schedulerStarted()
+ 
+ - 
+schedulerPausedpublic void schedulerPaused() Called by the QuartzScheduler to inform theJobStorethat the scheduler has been paused.- Specified by:
+- schedulerPausedin interface- JobStore
+ 
+ - 
+schedulerResumedpublic void schedulerResumed() Called by the QuartzScheduler to inform theJobStorethat the scheduler has resumed after being paused.- Specified by:
+- schedulerResumedin interface- JobStore
+ 
+ - 
+shutdownpublic void shutdown() Called by the QuartzScheduler to inform the JobStorethat it should free up all of it's resources because the scheduler is shutting down.
+ - 
+supportsPersistencepublic boolean supportsPersistence() - Specified by:
+- supportsPersistencein interface- JobStore
+ 
+ - 
+getNonManagedTXConnectionprotected abstract java.sql.Connection getNonManagedTXConnection() throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getAttributeRestoringConnectionprotected java.sql.Connection getAttributeRestoringConnection(java.sql.Connection conn) Wrap the givenConnectionin a Proxy such that attributes that might be set will be restored before the connection is closed (and potentially restored to a pool).
+ - 
+getConnectionprotected java.sql.Connection getConnection() throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+releaseLockprotected void releaseLock(java.lang.String lockName, boolean doIt)
+ - 
+recoverJobsprotected void recoverJobs() throws JobPersistenceExceptionRecover any failed or misfired jobs and clean up the data store as appropriate.- Throws:
+- JobPersistenceException- if jobs could not be recovered
+ 
+ - 
+recoverJobsprotected void recoverJobs(java.sql.Connection conn) throws JobPersistenceExceptionWill recover any failed or misfired jobs and clean up the data store as appropriate. - Throws:
+- JobPersistenceException- if jobs could not be recovered
+ 
+ - 
+getMisfireTimeprotected long getMisfireTime() 
+ - 
+recoverMisfiredJobsprotected JobStoreSupport.RecoverMisfiredJobsResult recoverMisfiredJobs(java.sql.Connection conn, boolean recovering) throws JobPersistenceException, java.sql.SQLException - Throws:
+- JobPersistenceException
+- java.sql.SQLException
+ 
+ - 
+updateMisfiredTriggerprotected boolean updateMisfiredTrigger(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String newStateIfNotComplete, boolean forceState) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+storeJobAndTriggerpublic void storeJobAndTrigger(JobDetail newJob, OperableTrigger newTrigger) throws JobPersistenceException - Specified by:
+- storeJobAndTriggerin interface- JobStore
+- Parameters:
+- newJob- The- JobDetailto be stored.
+- newTrigger- The- Triggerto be stored.
+- Throws:
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists.
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists.
+- JobPersistenceException
+ 
+ - 
+storeJobpublic void storeJob(JobDetail newJob, boolean replaceExisting) throws JobPersistenceException - Specified by:
+- storeJobin interface- JobStore
+- Parameters:
+- newJob- The- JobDetailto be stored.
+- replaceExisting- If- true, any- Jobexisting in the- JobStorewith the same name and group should be over-written.
+- Throws:
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists, and replaceExisting is set to false.
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists, and replaceExisting is set to false.
+- JobPersistenceException
+ 
+ - 
+storeJobprotected void storeJob(java.sql.Connection conn, JobDetail newJob, boolean replaceExisting) throws JobPersistenceExceptionInsert or update a job. - Throws:
+- JobPersistenceException
+ 
+ - 
+jobExistsprotected boolean jobExists(java.sql.Connection conn, JobKey jobKey) throws JobPersistenceExceptionCheck existence of a given job. - Throws:
+- JobPersistenceException
+ 
+ - 
+storeTriggerpublic void storeTrigger(OperableTrigger newTrigger, boolean replaceExisting) throws JobPersistenceException - Specified by:
+- storeTriggerin interface- JobStore
+- Parameters:
+- newTrigger- The- Triggerto be stored.
+- replaceExisting- If- true, any- Triggerexisting in the- JobStorewith the same name and group should be over-written.
+- Throws:
+- ObjectAlreadyExistsException- if a- Triggerwith the same name/group already exists, and replaceExisting is set to false.
+- ObjectAlreadyExistsException- if a- Triggerwith the same name/group already exists, and replaceExisting is set to false.
+- JobPersistenceException
+- See Also:
+- JobStore.pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+storeTriggerprotected void storeTrigger(java.sql.Connection conn, OperableTrigger newTrigger, JobDetail job, boolean replaceExisting, java.lang.String state, boolean forceState, boolean recovering) throws JobPersistenceExceptionInsert or update a trigger. - Throws:
+- JobPersistenceException
+ 
+ - 
+triggerExistsprotected boolean triggerExists(java.sql.Connection conn, TriggerKey key) throws JobPersistenceExceptionCheck existence of a given trigger. - Throws:
+- JobPersistenceException
+ 
+ - 
+removeJobpublic boolean removeJob(JobKey jobKey) throws JobPersistenceException Remove (delete) the JobTriggerIf removal of the Jobresults in an empty group, the group should be removed from theJobStore's list of known group names.- Specified by:
+- removeJobin interface- JobStore
+- Returns:
+- trueif a- Jobwith the given name and group was found and removed from the store.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+removeJobprotected boolean removeJob(java.sql.Connection conn, JobKey jobKey) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+removeJobspublic boolean removeJobs(java.util.List<JobKey> jobKeys) throws JobPersistenceException - Specified by:
+- removeJobsin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+removeTriggerspublic boolean removeTriggers(java.util.List<TriggerKey> triggerKeys) throws JobPersistenceException - Specified by:
+- removeTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+storeJobsAndTriggerspublic void storeJobsAndTriggers(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace) throws JobPersistenceException - Specified by:
+- storeJobsAndTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveJobpublic JobDetail retrieveJob(JobKey jobKey) throws JobPersistenceException - Specified by:
+- retrieveJobin interface- JobStore
+- Returns:
+- The desired Job, or null if there is no match.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveJobprotected JobDetail retrieveJob(java.sql.Connection conn, JobKey key) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+removeTriggerpublic boolean removeTrigger(TriggerKey triggerKey) throws JobPersistenceException Remove (delete) the TriggerIf removal of the Triggerresults in an empty group, the group should be removed from theJobStore's list of known group names.If removal of the Triggerresults in an 'orphaned'Jobthat is not 'durable', then theJobshould be deleted also.- Specified by:
+- removeTriggerin interface- JobStore
+- Returns:
+- trueif a- Triggerwith the given name and group was found and removed from the store.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+removeTriggerprotected boolean removeTrigger(java.sql.Connection conn, TriggerKey key) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+replaceTriggerpublic boolean replaceTrigger(TriggerKey triggerKey, OperableTrigger newTrigger) throws JobPersistenceException Remove (delete) theTrigger- Specified by:
+- replaceTriggerin interface- JobStore
+- newTrigger- The new- Triggerto be stored.
+- Returns:
+- trueif a- Triggerwith the given name and group was found and removed from the store.
+- Throws:
+- JobPersistenceException
+- See Also:
+- JobStore.replaceTrigger(TriggerKey, OperableTrigger)
+ 
+ - 
+replaceTriggerprotected boolean replaceTrigger(java.sql.Connection conn, TriggerKey key, OperableTrigger newTrigger) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveTriggerpublic OperableTrigger retrieveTrigger(TriggerKey triggerKey) throws JobPersistenceException - Specified by:
+- retrieveTriggerin interface- JobStore
+- Returns:
+- The desired Trigger, or null if there is no match.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveTriggerprotected OperableTrigger retrieveTrigger(java.sql.Connection conn, TriggerKey key) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggerStatepublic Trigger.TriggerState getTriggerState(TriggerKey triggerKey) throws JobPersistenceException - Specified by:
+- getTriggerStatein interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- Trigger.TriggerState.NORMAL,- Trigger.TriggerState.PAUSED,- Trigger.TriggerState.COMPLETE,- Trigger.TriggerState.ERROR,- Trigger.TriggerState.NONE
+ 
+ - 
+getTriggerStatepublic Trigger.TriggerState getTriggerState(java.sql.Connection conn, TriggerKey key) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+resetTriggerFromErrorStatepublic void resetTriggerFromErrorState(TriggerKey triggerKey) throws JobPersistenceException Reset the current state of the identifiedTriggerTrigger.TriggerState.ERRORtoTrigger.TriggerState.NORMALorTrigger.TriggerState.PAUSEDas appropriate.Only affects triggers that are in ERROR state - if identified trigger is not in that state then the result is a no-op. The result will be the trigger returning to the normal, waiting to be fired state, unless the trigger's group has been paused, in which case it will go into the PAUSED state. - Specified by:
+- resetTriggerFromErrorStatein interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+storeCalendarpublic void storeCalendar(java.lang.String calName, Calendar calendar, boolean replaceExisting, boolean updateTriggers) throws JobPersistenceException- Specified by:
+- storeCalendarin interface- JobStore
+- Parameters:
+- calName- The name of the calendar.
+- calendar- The- Calendarto be stored.
+- replaceExisting- If- true, any- Calendarexisting in the- JobStorewith the same name and group should be over-written.
+- updateTriggers- If- true, any- Triggers existing in the- JobStorethat reference an existing Calendar with the same name with have their next fire time re-computed with the new- Calendar.
+- Throws:
+- ObjectAlreadyExistsException- if a- Calendarwith the same name already exists, and replaceExisting is set to false.
+- JobPersistenceException
+ 
+ - 
+storeCalendarprotected void storeCalendar(java.sql.Connection conn, java.lang.String calName, Calendar calendar, boolean replaceExisting, boolean updateTriggers) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+calendarExistsprotected boolean calendarExists(java.sql.Connection conn, java.lang.String calName) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+removeCalendarpublic boolean removeCalendar(java.lang.String calName) throws JobPersistenceExceptionRemove (delete) the CalendarIf removal of the *Calendarwould result inTriggers pointing to nonexistent calendars, then aJobPersistenceExceptionwill be thrown.- Specified by:
+- removeCalendarin interface- JobStore
+- Parameters:
+- calName- The name of the- Calendarto be removed.
+- Returns:
+- trueif a- Calendarwith the given name was found and removed from the store.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+removeCalendarprotected boolean removeCalendar(java.sql.Connection conn, java.lang.String calName) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveCalendarpublic Calendar retrieveCalendar(java.lang.String calName) throws JobPersistenceException - Specified by:
+- retrieveCalendarin interface- JobStore
+- Parameters:
+- calName- The name of the- Calendarto be retrieved.
+- Returns:
+- The desired Calendar, or null if there is no match.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveCalendarprotected Calendar retrieveCalendar(java.sql.Connection conn, java.lang.String calName) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+getNumberOfJobspublic int getNumberOfJobs() throws JobPersistenceException- Specified by:
+- getNumberOfJobsin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getNumberOfJobsprotected int getNumberOfJobs(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getNumberOfTriggerspublic int getNumberOfTriggers() throws JobPersistenceException- Specified by:
+- getNumberOfTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getNumberOfTriggersprotected int getNumberOfTriggers(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getNumberOfCalendarspublic int getNumberOfCalendars() throws JobPersistenceException- Specified by:
+- getNumberOfCalendarsin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getNumberOfCalendarsprotected int getNumberOfCalendars(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getJobKeyspublic java.util.Set<JobKey> getJobKeys(GroupMatcher<JobKey> matcher) throws JobPersistenceException Get the names of all of the JobIf there are no jobs in the given group name, the result should be an empty Set - Specified by:
+- getJobKeysin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getJobNamesprotected java.util.Set<JobKey> getJobNames(java.sql.Connection conn, GroupMatcher<JobKey> matcher) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+checkExistspublic boolean checkExists(JobKey jobKey) throws JobPersistenceException - Specified by:
+- checkExistsin interface- JobStore
+- Parameters:
+- jobKey- the identifier to check for
+- Returns:
+- true if a Job exists with the given identifier
+- Throws:
+- JobPersistenceException
+ 
+ - 
+checkExistsprotected boolean checkExists(java.sql.Connection conn, JobKey jobKey) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+checkExistspublic boolean checkExists(TriggerKey triggerKey) throws JobPersistenceException - Specified by:
+- checkExistsin interface- JobStore
+- Parameters:
+- triggerKey- the identifier to check for
+- Returns:
+- true if a Trigger exists with the given identifier
+- Throws:
+- JobPersistenceException
+ 
+ - 
+checkExistsprotected boolean checkExists(java.sql.Connection conn, TriggerKey triggerKey) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+clearAllSchedulingDatapublic void clearAllSchedulingData() throws JobPersistenceException- Specified by:
+- clearAllSchedulingDatain interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+clearAllSchedulingDataprotected void clearAllSchedulingData(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggerKeyspublic java.util.Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) throws JobPersistenceException Get the names of all of the TriggerIf there are no triggers in the given group name, the result should be a an empty Set (not null).- Specified by:
+- getTriggerKeysin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggerNamesprotected java.util.Set<TriggerKey> getTriggerNames(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+getJobGroupNamespublic java.util.List<java.lang.String> getJobGroupNames() throws JobPersistenceExceptionGet the names of all of the JobIf there are no known group names, the result should be a zero-length array (not null).- Specified by:
+- getJobGroupNamesin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getJobGroupNamesprotected java.util.List<java.lang.String> getJobGroupNames(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggerGroupNamespublic java.util.List<java.lang.String> getTriggerGroupNames() throws JobPersistenceExceptionGet the names of all of the TriggerIf there are no known group names, the result should be a zero-length array (not null).- Specified by:
+- getTriggerGroupNamesin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggerGroupNamesprotected java.util.List<java.lang.String> getTriggerGroupNames(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getCalendarNamespublic java.util.List<java.lang.String> getCalendarNames() throws JobPersistenceExceptionGet the names of all of the CalendarJobStore.If there are no Calendars in the given group name, the result should be a zero-length array (not null).- Specified by:
+- getCalendarNamesin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getCalendarNamesprotected java.util.List<java.lang.String> getCalendarNames(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggersForJobpublic java.util.List<OperableTrigger> getTriggersForJob(JobKey jobKey) throws JobPersistenceException Get all of the Triggers that are associated to the given Job. If there are no matches, a zero-length array should be returned. - Specified by:
+- getTriggersForJobin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggersForJobprotected java.util.List<OperableTrigger> getTriggersForJob(java.sql.Connection conn, JobKey key) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+pauseTriggerpublic void pauseTrigger(TriggerKey triggerKey) throws JobPersistenceException - Specified by:
+- pauseTriggerin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- resumeTrigger(TriggerKey)
+ 
+ - 
+pauseTriggerpublic void pauseTrigger(java.sql.Connection conn, TriggerKey triggerKey) throws JobPersistenceException- Throws:
+- JobPersistenceException
+- See Also:
+- resumeTrigger(Connection, TriggerKey)
+ 
+ - 
+pauseJobpublic void pauseJob(JobKey jobKey) throws JobPersistenceException - Specified by:
+- pauseJobin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- resumeJob(JobKey)
+ 
+ - 
+pauseJobspublic java.util.Set<java.lang.String> pauseJobs(GroupMatcher<JobKey> matcher) throws JobPersistenceException - Specified by:
+- pauseJobsin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- resumeJobs(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+checkBlockedStateprotected java.lang.String checkBlockedState(java.sql.Connection conn, JobKey jobKey, java.lang.String currentState) throws JobPersistenceExceptionDetermines if a Trigger for the given job should be blocked. State can only transition to STATE_PAUSED_BLOCKED/BLOCKED from PAUSED/STATE_WAITING respectively.- Returns:
+- STATE_PAUSED_BLOCKED, BLOCKED, or the currentState.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+resumeTriggerpublic void resumeTrigger(TriggerKey triggerKey) throws JobPersistenceException Resume (un-pause) the TriggerIf the Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeTriggerin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- pauseTrigger(TriggerKey)
+ 
+ - 
+resumeTriggerpublic void resumeTrigger(java.sql.Connection conn, TriggerKey key) throws JobPersistenceExceptionResume (un-pause) the TriggerIf the Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Throws:
+- JobPersistenceException
+- See Also:
+- pauseTrigger(Connection, TriggerKey)
+ 
+ - 
+resumeJobpublic void resumeJob(JobKey jobKey) throws JobPersistenceException Resume (un-pause) the JobIf any of the Job'sTriggers missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeJobin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- pauseJob(JobKey)
+ 
+ - 
+resumeJobspublic java.util.Set<java.lang.String> resumeJobs(GroupMatcher<JobKey> matcher) throws JobPersistenceException Resume (un-pause) all of the JobsIf any of the Jobs hadTriggers that missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeJobsin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- pauseJobs(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseTriggerspublic java.util.Set<java.lang.String> pauseTriggers(GroupMatcher<TriggerKey> matcher) throws JobPersistenceException - Specified by:
+- pauseTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- resumeTriggerGroup(java.sql.Connection, org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseTriggerGrouppublic java.util.Set<java.lang.String> pauseTriggerGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher) throws JobPersistenceException
+ - 
+getPausedTriggerGroupspublic java.util.Set<java.lang.String> getPausedTriggerGroups() throws JobPersistenceException- Specified by:
+- getPausedTriggerGroupsin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getPausedTriggerGroupspublic java.util.Set<java.lang.String> getPausedTriggerGroups(java.sql.Connection conn) throws JobPersistenceException- Throws:
+- JobPersistenceException
+- See Also:
+- resumeTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+resumeTriggerspublic java.util.Set<java.lang.String> resumeTriggers(GroupMatcher<TriggerKey> matcher) throws JobPersistenceException Resume (un-pause) all of the TriggersIf any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+resumeTriggerGrouppublic java.util.Set<java.lang.String> resumeTriggerGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher) throws JobPersistenceExceptionResume (un-pause) all of the TriggersIf any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Throws:
+- JobPersistenceException
+- See Also:
+- pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseAllpublic void pauseAll() throws JobPersistenceExceptionPause all triggers - equivalent of calling pauseTriggerGroup(group)on every group.When resumeAll()is called (to un-pause), trigger misfire instructions WILL be applied.- Specified by:
+- pauseAllin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- resumeAll(),- pauseTriggerGroup(java.sql.Connection, org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseAllpublic void pauseAll(java.sql.Connection conn) throws JobPersistenceExceptionPause all triggers - equivalent of calling pauseTriggerGroup(group)on every group.When resumeAll()is called (to un-pause), trigger misfire instructions WILL be applied.
+ - 
+resumeAllpublic void resumeAll() throws JobPersistenceExceptionResume (un-pause) all triggers - equivalent of calling resumeTriggerGroup(group)on every group.If any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeAllin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- pauseAll()
+ 
+ - 
+resumeAllpublic void resumeAll(java.sql.Connection conn) throws JobPersistenceExceptionprotectedResume (un-pause) all triggers - equivalent of calling resumeTriggerGroup(group)on every group.If any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Throws:
+- JobPersistenceException
+- See Also:
+- pauseAll(Connection)
+ 
+ - 
+getFiredTriggerRecordIdprotected java.lang.String getFiredTriggerRecordId() 
+ - 
+acquireNextTriggerspublic java.util.List<OperableTrigger> acquireNextTriggers(long noLaterThan, int maxCount, long timeWindow) throws JobPersistenceException Get a handle to the next N triggers to be fired, and mark them as 'reserved' by the calling scheduler. - Specified by:
+- acquireNextTriggersin interface- JobStore
+- Parameters:
+- noLaterThan- If > 0, the JobStore should only return a Trigger that will fire no later than the time represented in this value as milliseconds.
+- Throws:
+- JobPersistenceException
+- See Also:
+- releaseAcquiredTrigger(OperableTrigger)
+ 
+ - 
+acquireNextTriggerprotected java.util.List<OperableTrigger> acquireNextTrigger(java.sql.Connection conn, long noLaterThan, int maxCount, long timeWindow) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+releaseAcquiredTriggerpublic void releaseAcquiredTrigger(OperableTrigger trigger) Inform the JobStorethat the scheduler no longer plans to fire the givenTrigger, that it had previously acquired (reserved).- Specified by:
+- releaseAcquiredTriggerin interface- JobStore
+ 
+ - 
+releaseAcquiredTriggerprotected void releaseAcquiredTrigger(java.sql.Connection conn, OperableTrigger trigger) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+triggersFiredpublic java.util.List<TriggerFiredResult> triggersFired(java.util.List<OperableTrigger> triggers) throws JobPersistenceException Inform the JobStorethat the scheduler is now firing the givenTrigger(executing its associatedJob), that it had previously acquired (reserved).- Specified by:
+- triggersFiredin interface- JobStore
+- Returns:
+- null if the trigger or its job or calendar no longer exist, or if the trigger was not successfully put into the 'executing' state.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+triggerFiredprotected TriggerFiredBundle triggerFired(java.sql.Connection conn, OperableTrigger trigger) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+triggeredJobCompletepublic void triggeredJobComplete(OperableTrigger trigger, JobDetail jobDetail, Trigger.CompletedExecutionInstruction triggerInstCode) Inform the JobStorethat the scheduler has completed the firing of the givenTrigger(and the execution its associatedJob), and that theJobDataMapJobDetailshould be updated if theJobis stateful.- Specified by:
+- triggeredJobCompletein interface- JobStore
+ 
+ - 
+triggeredJobCompleteprotected void triggeredJobComplete(java.sql.Connection conn, OperableTrigger trigger, JobDetail jobDetail, Trigger.CompletedExecutionInstruction triggerInstCode) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+getDelegateprotected DriverDelegate getDelegate() throws NoSuchDelegateException Get the driver delegate for DB operations. - Throws:
+- NoSuchDelegateException
+ 
+ - 
+getLockHandlerprotected Semaphore getLockHandler() 
+ - 
+setLockHandlerpublic void setLockHandler(Semaphore lockHandler) 
+ - 
+doRecoverMisfiresprotected JobStoreSupport.RecoverMisfiredJobsResult doRecoverMisfires() throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+signalSchedulingChangeOnTxCompletionprotected void signalSchedulingChangeOnTxCompletion(long candidateNewNextFireTime) 
+ - 
+clearAndGetSignalSchedulingChangeOnTxCompletionprotected java.lang.Long clearAndGetSignalSchedulingChangeOnTxCompletion() 
+ - 
+signalSchedulingChangeImmediatelyprotected void signalSchedulingChangeImmediately(long candidateNewNextFireTime) 
+ - 
+doCheckinprotected boolean doCheckin() throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+findFailedInstancesprotected java.util.List<SchedulerStateRecord> findFailedInstances(java.sql.Connection conn) throws JobPersistenceException Get a list of all scheduler instances in the cluster that may have failed. This includes this scheduler if it is checking in for the first time.- Throws:
+- JobPersistenceException
+ 
+ - 
+calcFailedIfAfterprotected long calcFailedIfAfter(SchedulerStateRecord rec) 
+ - 
+clusterCheckInprotected java.util.List<SchedulerStateRecord> clusterCheckIn(java.sql.Connection conn) throws JobPersistenceException - Throws:
+- JobPersistenceException
+ 
+ - 
+clusterRecoverprotected void clusterRecover(java.sql.Connection conn, java.util.List<SchedulerStateRecord> failedInstances) throws JobPersistenceException- Throws:
+- JobPersistenceException
+ 
+ - 
+logWarnIfNonZeroprotected void logWarnIfNonZero(int val, java.lang.String warning)
+ - 
+cleanupConnectionprotected void cleanupConnection(java.sql.Connection conn) Cleanup the given database connection. This means restoring any modified auto commit or transaction isolation connection attributes, and then closing the underlying connection. This is separate from closeConnection() because the Spring integration relies on being able to overload closeConnection() and expects the same connection back that it originally returned from the datasource. - See Also:
+- closeConnection(Connection)
+ 
+ - 
+closeConnectionprotected void closeConnection(java.sql.Connection conn) Closes the suppliedConnection.Ignores a null Connection. Any exception thrown trying to close theConnectionis logged and ignored.- Parameters:
+- conn- The- Connectionto close (Optional).
+ 
+ - 
+rollbackConnectionprotected void rollbackConnection(java.sql.Connection conn) Rollback the supplied connection.Logs any SQLException it gets trying to rollback, but will not propagate the exception lest it mask the exception that caused the caller to need to rollback in the first place. - Parameters:
+- conn- (Optional)
+ 
+ - 
+commitConnectionprotected void commitConnection(java.sql.Connection conn) throws JobPersistenceExceptionCommit the supplied connection- Parameters:
+- conn- (Optional)
+- Throws:
+- JobPersistenceException- thrown if a SQLException occurs when the connection is committed
+ 
+ - 
+executeWithoutLockpublic <T> T executeWithoutLock(JobStoreSupport.TransactionCallback<T> txCallback) throws JobPersistenceException Execute the given callback in a transaction. Depending on the JobStore, the surrounding transaction may be assumed to be already present (managed).This method just forwards to executeInLock() with a null lockName. - Throws:
+- JobPersistenceException
+- See Also:
+- executeInLock(String, TransactionCallback)
+ 
+ - 
+executeInLockprotected abstract <T> T executeInLock(java.lang.String lockName, JobStoreSupport.TransactionCallback<T> txCallback) throws JobPersistenceExceptionExecute the given callback having acquired the given lock. Depending on the JobStore, the surrounding transaction may be assumed to be already present (managed).- Parameters:
+- lockName- The name of the lock to acquire, for example "TRIGGER_ACCESS". If null, then no lock is acquired, but the lockCallback is still executed in a transaction.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+retryExecuteInNonManagedTXLockprotected <T> T retryExecuteInNonManagedTXLock(java.lang.String lockName, JobStoreSupport.TransactionCallback<T> txCallback)
+ - 
+executeInNonManagedTXLockprotected <T> T executeInNonManagedTXLock(java.lang.String lockName, JobStoreSupport.TransactionCallback<T> txCallback, JobStoreSupport.TransactionValidator<T> txValidator) throws JobPersistenceExceptionExecute the given callback having optionally acquired the given lock. This uses the non-managed transaction connection.- Parameters:
+- lockName- The name of the lock to acquire, for example "TRIGGER_ACCESS". If null, then no lock is acquired, but the lockCallback is still executed in a non-managed transaction.
+- Throws:
+- JobPersistenceException
+ 
+ 
+- 
+ 
+-

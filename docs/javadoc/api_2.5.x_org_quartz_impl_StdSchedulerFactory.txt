@@ -1,0 +1,356 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/StdSchedulerFactory.html
+TÍTULO: StdSchedulerFactory (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.StdSchedulerFactory
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerFactory
+ 
+ public class StdSchedulerFactory extends java.lang.Object implements SchedulerFactory An implementation of SchedulerFactoryQuartzSchedulerinstance based on the contents of aPropertiesfile.By default a properties file named "quartz.properties" is loaded from the 'current working directory'. If that fails, then the "quartz.properties" file located (as a resource) in the org/quartz package is loaded. If you wish to use a file other than these defaults, you must define the system property 'org.quartz.properties' to point to the file you want. Alternatively, you can explicitly initialize the factory by calling one of the initialize(xx)methods before callinggetScheduler().See the sample properties files that are distributed with Quartz for information about the various settings available within the file. Full configuration documentation can be found at http://www.quartz-scheduler.org/docs/index.html Instances of the specified JobStoreThreadPoolOne property can reference another property's value by specifying a value following the convention of "[email protected]", for example, to reference the scheduler's instance name as the value for some other property, you would use "[email protected]". - Author:
+- James House, Anthony Eden, Mohammad Rezaei
+ 
+- 
+- 
+Field Summary
+ - 
+Constructor SummaryConstructors Constructor Description StdSchedulerFactory()Create an uninitialized StdSchedulerFactory.StdSchedulerFactory(java.lang.String fileName)StdSchedulerFactory(java.util.Properties props)
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description java.util.Collection<Scheduler>getAllSchedulers()Returns a handle to all known Schedulers (made by any StdSchedulerFactory instance.).static SchedulergetDefaultScheduler()Returns a handle to the default Scheduler, creating it if it does not yet exist.org.slf4j.LoggergetLog()SchedulergetScheduler()Returns a handle to the Scheduler produced by this factory.SchedulergetScheduler(java.lang.String schedName)Returns a handle to the Scheduler with the given name, if it exists (if it has already been instantiated).voidinitialize()voidinitialize(java.io.InputStream propertiesStream)voidinitialize(java.lang.String filename)voidinitialize(java.util.Properties props)protected Schedulerinstantiate(QuartzSchedulerResources rsrcs, QuartzScheduler qs)
+ 
+- 
+- 
+- 
+Field Detail- 
+PROPERTIES_FILEpublic static final java.lang.String PROPERTIES_FILE - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_INSTANCE_NAMEpublic static final java.lang.String PROP_SCHED_INSTANCE_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_INSTANCE_IDpublic static final java.lang.String PROP_SCHED_INSTANCE_ID - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_INSTANCE_ID_GENERATOR_PREFIXpublic static final java.lang.String PROP_SCHED_INSTANCE_ID_GENERATOR_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_INSTANCE_ID_GENERATOR_CLASSpublic static final java.lang.String PROP_SCHED_INSTANCE_ID_GENERATOR_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_THREAD_NAMEpublic static final java.lang.String PROP_SCHED_THREAD_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_BATCH_TIME_WINDOWpublic static final java.lang.String PROP_SCHED_BATCH_TIME_WINDOW - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_MAX_BATCH_SIZEpublic static final java.lang.String PROP_SCHED_MAX_BATCH_SIZE - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_JMX_EXPORTpublic static final java.lang.String PROP_SCHED_JMX_EXPORT - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_JMX_OBJECT_NAMEpublic static final java.lang.String PROP_SCHED_JMX_OBJECT_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_JMX_PROXYpublic static final java.lang.String PROP_SCHED_JMX_PROXY - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_JMX_PROXY_CLASSpublic static final java.lang.String PROP_SCHED_JMX_PROXY_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_EXPORTpublic static final java.lang.String PROP_SCHED_RMI_EXPORT - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_PROXYpublic static final java.lang.String PROP_SCHED_RMI_PROXY - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_HOSTpublic static final java.lang.String PROP_SCHED_RMI_HOST - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_PORTpublic static final java.lang.String PROP_SCHED_RMI_PORT - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_SERVER_PORTpublic static final java.lang.String PROP_SCHED_RMI_SERVER_PORT - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_CREATE_REGISTRYpublic static final java.lang.String PROP_SCHED_RMI_CREATE_REGISTRY - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_RMI_BIND_NAMEpublic static final java.lang.String PROP_SCHED_RMI_BIND_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_WRAP_JOB_IN_USER_TXpublic static final java.lang.String PROP_SCHED_WRAP_JOB_IN_USER_TX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_USER_TX_URLpublic static final java.lang.String PROP_SCHED_USER_TX_URL - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_IDLE_WAIT_TIMEpublic static final java.lang.String PROP_SCHED_IDLE_WAIT_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_DB_FAILURE_RETRY_INTERVALpublic static final java.lang.String PROP_SCHED_DB_FAILURE_RETRY_INTERVAL - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_MAKE_SCHEDULER_THREAD_DAEMONpublic static final java.lang.String PROP_SCHED_MAKE_SCHEDULER_THREAD_DAEMON - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_SCHEDULER_THREADS_INHERIT_CONTEXT_CLASS_LOADER_OF_INITIALIZING_THREADpublic static final java.lang.String PROP_SCHED_SCHEDULER_THREADS_INHERIT_CONTEXT_CLASS_LOADER_OF_INITIALIZING_THREAD - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_CLASS_LOAD_HELPER_CLASSpublic static final java.lang.String PROP_SCHED_CLASS_LOAD_HELPER_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_JOB_FACTORY_CLASSpublic static final java.lang.String PROP_SCHED_JOB_FACTORY_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_JOB_FACTORY_PREFIXpublic static final java.lang.String PROP_SCHED_JOB_FACTORY_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_INTERRUPT_JOBS_ON_SHUTDOWNpublic static final java.lang.String PROP_SCHED_INTERRUPT_JOBS_ON_SHUTDOWN - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_INTERRUPT_JOBS_ON_SHUTDOWN_WITH_WAITpublic static final java.lang.String PROP_SCHED_INTERRUPT_JOBS_ON_SHUTDOWN_WITH_WAIT - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_CONTEXT_PREFIXpublic static final java.lang.String PROP_SCHED_CONTEXT_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_THREAD_POOL_PREFIXpublic static final java.lang.String PROP_THREAD_POOL_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_THREAD_POOL_CLASSpublic static final java.lang.String PROP_THREAD_POOL_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_JOB_STORE_PREFIXpublic static final java.lang.String PROP_JOB_STORE_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_JOB_STORE_LOCK_HANDLER_PREFIXpublic static final java.lang.String PROP_JOB_STORE_LOCK_HANDLER_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_JOB_STORE_LOCK_HANDLER_CLASSpublic static final java.lang.String PROP_JOB_STORE_LOCK_HANDLER_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_TABLE_PREFIXpublic static final java.lang.String PROP_TABLE_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_SCHED_NAMEpublic static final java.lang.String PROP_SCHED_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_JOB_STORE_CLASSpublic static final java.lang.String PROP_JOB_STORE_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_JOB_STORE_USE_PROPpublic static final java.lang.String PROP_JOB_STORE_USE_PROP - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_PREFIXpublic static final java.lang.String PROP_DATASOURCE_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_CONNECTION_PROVIDER_CLASSpublic static final java.lang.String PROP_CONNECTION_PROVIDER_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_DRIVER@Deprecated public static final java.lang.String PROP_DATASOURCE_DRIVER - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_URL@Deprecated public static final java.lang.String PROP_DATASOURCE_URL - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_USER@Deprecated public static final java.lang.String PROP_DATASOURCE_USER - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_PASSWORD@Deprecated public static final java.lang.String PROP_DATASOURCE_PASSWORD - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_MAX_CONNECTIONS@Deprecated public static final java.lang.String PROP_DATASOURCE_MAX_CONNECTIONS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_VALIDATION_QUERY@Deprecated public static final java.lang.String PROP_DATASOURCE_VALIDATION_QUERY - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_JNDI_URLpublic static final java.lang.String PROP_DATASOURCE_JNDI_URL - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_JNDI_ALWAYS_LOOKUPpublic static final java.lang.String PROP_DATASOURCE_JNDI_ALWAYS_LOOKUP - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_JNDI_INITIALpublic static final java.lang.String PROP_DATASOURCE_JNDI_INITIAL - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_JNDI_PROVIDERpublic static final java.lang.String PROP_DATASOURCE_JNDI_PROVIDER - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_JNDI_PRINCIPALpublic static final java.lang.String PROP_DATASOURCE_JNDI_PRINCIPAL - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_DATASOURCE_JNDI_CREDENTIALSpublic static final java.lang.String PROP_DATASOURCE_JNDI_CREDENTIALS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_PLUGIN_PREFIXpublic static final java.lang.String PROP_PLUGIN_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_PLUGIN_CLASSpublic static final java.lang.String PROP_PLUGIN_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_JOB_LISTENER_PREFIXpublic static final java.lang.String PROP_JOB_LISTENER_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_TRIGGER_LISTENER_PREFIXpublic static final java.lang.String PROP_TRIGGER_LISTENER_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_LISTENER_CLASSpublic static final java.lang.String PROP_LISTENER_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+DEFAULT_INSTANCE_IDpublic static final java.lang.String DEFAULT_INSTANCE_ID - See Also:
+- Constant Field Values
+ 
+ - 
+AUTO_GENERATE_INSTANCE_IDpublic static final java.lang.String AUTO_GENERATE_INSTANCE_ID - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_THREAD_EXECUTORpublic static final java.lang.String PROP_THREAD_EXECUTOR - See Also:
+- Constant Field Values
+ 
+ - 
+PROP_THREAD_EXECUTOR_CLASSpublic static final java.lang.String PROP_THREAD_EXECUTOR_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+SYSTEM_PROPERTY_AS_INSTANCE_IDpublic static final java.lang.String SYSTEM_PROPERTY_AS_INSTANCE_ID - See Also:
+- Constant Field Values
+ 
+ - 
+MANAGEMENT_REST_SERVICE_ENABLEDpublic static final java.lang.String MANAGEMENT_REST_SERVICE_ENABLED - See Also:
+- Constant Field Values
+ 
+ - 
+MANAGEMENT_REST_SERVICE_HOST_PORTpublic static final java.lang.String MANAGEMENT_REST_SERVICE_HOST_PORT - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Constructor Detail- 
+StdSchedulerFactorypublic StdSchedulerFactory() Create an uninitialized StdSchedulerFactory.
+ - 
+StdSchedulerFactorypublic StdSchedulerFactory(java.util.Properties props) throws SchedulerException- Throws:
+- SchedulerException
+- See Also:
+- initialize(Properties)
+ 
+ - 
+StdSchedulerFactorypublic StdSchedulerFactory(java.lang.String fileName) throws SchedulerException- Throws:
+- SchedulerException
+- See Also:
+- initialize(String)
+ 
+ 
+- 
+ - 
+Method Detail- 
+getLogpublic org.slf4j.Logger getLog() 
+ - 
+initializepublic void initialize() throws SchedulerExceptionInitialize the SchedulerFactoryPropertiesfile and overriding System properties.By default a properties file named "quartz.properties" is loaded from the 'current working directory'. If that fails, then the "quartz.properties" file located (as a resource) in the org/quartz package is loaded. If you wish to use a file other than these defaults, you must define the system property 'org.quartz.properties' to point to the file you want. System properties (environment variables, and -D definitions on the command-line when running the JVM) override any properties in the loaded file. For this reason, you may want to use a different initialize() method if your application security policy prohibits access to System.getProperties()- Throws:
+- SchedulerException
+ 
+ - 
+initializepublic void initialize(java.lang.String filename) throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+initializepublic void initialize(java.io.InputStream propertiesStream) throws SchedulerExceptionInitialize the SchedulerFactoryPropertiesfile opened with the givenInputStream.- Throws:
+- SchedulerException
+ 
+ - 
+initializepublic void initialize(java.util.Properties props) 
+ - 
+instantiateprotected Scheduler instantiate(QuartzSchedulerResources rsrcs, QuartzScheduler qs) 
+ - 
+getSchedulerpublic Scheduler getScheduler() throws SchedulerException Returns a handle to the Scheduler produced by this factory. If one of the initializemethods has not be previously called, then the default (no-arg)initialize()method will be called by this method.- Specified by:
+- getSchedulerin interface- SchedulerFactory
+- Throws:
+- SchedulerException- if there is a problem with the underlying- Scheduler.
+ 
+ - 
+getDefaultSchedulerpublic static Scheduler getDefaultScheduler() throws SchedulerException Returns a handle to the default Scheduler, creating it if it does not yet exist. - Throws:
+- SchedulerException
+- See Also:
+- initialize()
+ 
+ - 
+getSchedulerpublic Scheduler getScheduler(java.lang.String schedName) throws SchedulerException Returns a handle to the Scheduler with the given name, if it exists (if it has already been instantiated). - Specified by:
+- getSchedulerin interface- SchedulerFactory
+- Throws:
+- SchedulerException
+ 
+ - 
+getAllSchedulerspublic java.util.Collection<Scheduler> getAllSchedulers() throws SchedulerException Returns a handle to all known Schedulers (made by any StdSchedulerFactory instance.). - Specified by:
+- getAllSchedulersin interface- SchedulerFactory
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

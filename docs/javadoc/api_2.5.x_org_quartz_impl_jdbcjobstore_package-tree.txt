@@ -1,0 +1,69 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/package-tree.html
+TÍTULO: org.quartz.impl.jdbcjobstore Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.impl.jdbcjobstore.AttributeRestoringConnectionInvocationHandler (implements java.lang.reflect.InvocationHandler)
+- org.quartz.impl.jdbcjobstore.CronTriggerPersistenceDelegate (implements org.quartz.impl.jdbcjobstore.StdJDBCConstants, org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate)
+- org.quartz.impl.jdbcjobstore.DBSemaphore (implements org.quartz.impl.jdbcjobstore.Constants, org.quartz.impl.jdbcjobstore.Semaphore, org.quartz.impl.jdbcjobstore.StdJDBCConstants, org.quartz.impl.jdbcjobstore.TablePrefixAware)
+- org.quartz.impl.jdbcjobstore.StdRowLockSemaphore
+- org.quartz.impl.jdbcjobstore.UpdateLockRowSemaphore
+ 
+- org.quartz.impl.jdbcjobstore.FiredTriggerRecord (implements java.io.Serializable)
+- org.quartz.impl.jdbcjobstore.JobStoreSupport (implements org.quartz.impl.jdbcjobstore.Constants, org.quartz.spi.JobStore)
+- org.quartz.impl.jdbcjobstore.JobStoreCMT
+- org.quartz.impl.jdbcjobstore.JobStoreTX
+ 
+- org.quartz.impl.jdbcjobstore.JobStoreSupport.RecoverMisfiredJobsResult
+- org.quartz.impl.jdbcjobstore.JobStoreSupport.VoidTransactionCallback (implements org.quartz.impl.jdbcjobstore.JobStoreSupport.TransactionCallback<T>)
+- org.quartz.impl.jdbcjobstore.JTANonClusteredSemaphore (implements org.quartz.impl.jdbcjobstore.Semaphore)
+- org.quartz.impl.jdbcjobstore.SchedulerStateRecord (implements java.io.Serializable)
+- org.quartz.impl.jdbcjobstore.SimplePropertiesTriggerPersistenceDelegateSupport (implements org.quartz.impl.jdbcjobstore.StdJDBCConstants, org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate)
+- org.quartz.impl.jdbcjobstore.CalendarIntervalTriggerPersistenceDelegate
+- org.quartz.impl.jdbcjobstore.DailyTimeIntervalTriggerPersistenceDelegate
+ 
+- org.quartz.impl.jdbcjobstore.SimplePropertiesTriggerProperties
+- org.quartz.impl.jdbcjobstore.SimpleSemaphore (implements org.quartz.impl.jdbcjobstore.Semaphore)
+- org.quartz.impl.jdbcjobstore.SimpleTriggerPersistenceDelegate (implements org.quartz.impl.jdbcjobstore.StdJDBCConstants, org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate)
+- org.quartz.impl.jdbcjobstore.StdJDBCDelegate (implements org.quartz.impl.jdbcjobstore.DriverDelegate, org.quartz.impl.jdbcjobstore.StdJDBCConstants)
+- org.quartz.impl.jdbcjobstore.CacheDelegate
+- org.quartz.impl.jdbcjobstore.CUBRIDDelegate
+- org.quartz.impl.jdbcjobstore.DB2v6Delegate
+- org.quartz.impl.jdbcjobstore.DB2v7Delegate
+- org.quartz.impl.jdbcjobstore.DB2v8Delegate
+- org.quartz.impl.jdbcjobstore.GaussDBDelegate
+- org.quartz.impl.jdbcjobstore.HSQLDBDelegate
+- org.quartz.impl.jdbcjobstore.MSSQLDelegate
+- org.quartz.impl.jdbcjobstore.PointbaseDelegate
+- org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+- org.quartz.impl.jdbcjobstore.SybaseDelegate
+- org.quartz.impl.jdbcjobstore.WebLogicDelegate
+ 
+- java.lang.Throwable (implements java.io.Serializable)
+- java.lang.Exception
+- org.quartz.impl.jdbcjobstore.InvalidConfigurationException
+- org.quartz.SchedulerException
+- org.quartz.JobPersistenceException
+- org.quartz.impl.jdbcjobstore.LockException
+- org.quartz.impl.jdbcjobstore.NoSuchDelegateException
+ 
+ 
+- org.quartz.JobPersistenceException
+ 
+ 
+- java.lang.Exception
+- org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate.TriggerPropertyBundle
+- org.quartz.impl.jdbcjobstore.TriggerStatus
+- org.quartz.impl.jdbcjobstore.Util
+ 
+Interface Hierarchy
+- org.quartz.impl.jdbcjobstore.Constants
+- org.quartz.impl.jdbcjobstore.StdJDBCConstants
+ 
+- org.quartz.impl.jdbcjobstore.DriverDelegate
+- org.quartz.impl.jdbcjobstore.JobStoreSupport.TransactionCallback<T>
+- org.quartz.impl.jdbcjobstore.JobStoreSupport.TransactionValidator<T>
+- org.quartz.impl.jdbcjobstore.Semaphore
+- org.quartz.impl.jdbcjobstore.TablePrefixAware
+- org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate

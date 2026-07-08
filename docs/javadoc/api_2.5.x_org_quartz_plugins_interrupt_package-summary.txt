@@ -1,0 +1,7 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/interrupt/package-summary.html
+TÍTULO: org.quartz.plugins.interrupt (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.plugins.interrupt
+- 
+Class Summary Class Description JobInterruptMonitorPlugin This plugin catches the event of job running for a long time (more than the configured max time) and tells the scheduler to "try" interrupting it if enabled.

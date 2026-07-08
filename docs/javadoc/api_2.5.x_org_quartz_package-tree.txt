@@ -1,0 +1,101 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/package-tree.html
+TÍTULO: org.quartz Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.CronExpression (implements java.lang.Cloneable, java.io.Serializable)
+- org.quartz.DateBuilder
+- org.quartz.utils.DirtyFlagMap<K,V> (implements java.lang.Cloneable, java.util.Map<K,V>, java.io.Serializable)
+- org.quartz.utils.StringKeyDirtyFlagMap
+- org.quartz.JobDataMap (implements java.io.Serializable)
+- org.quartz.SchedulerContext (implements java.io.Serializable)
+ 
+ 
+- org.quartz.utils.StringKeyDirtyFlagMap
+- org.quartz.JobBuilder
+- org.quartz.utils.Key<T> (implements java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.JobKey
+- org.quartz.TriggerKey
+ 
+- org.quartz.ScheduleBuilder<T>
+- org.quartz.CalendarIntervalScheduleBuilder
+- org.quartz.CronScheduleBuilder
+- org.quartz.DailyTimeIntervalScheduleBuilder
+- org.quartz.SimpleScheduleBuilder
+ 
+- org.quartz.SchedulerMetaData (implements java.io.Serializable)
+- java.lang.Throwable (implements java.io.Serializable)
+- java.lang.Exception
+- org.quartz.SchedulerException
+- org.quartz.JobExecutionException
+- org.quartz.JobPersistenceException
+- org.quartz.ObjectAlreadyExistsException
+ 
+- org.quartz.SchedulerConfigException
+- org.quartz.UnableToInterruptJobException
+ 
+ 
+- org.quartz.SchedulerException
+ 
+- java.lang.Exception
+- org.quartz.TimeOfDay (implements java.io.Serializable)
+- org.quartz.Trigger.TriggerTimeComparator (implements java.util.Comparator<T>, java.io.Serializable)
+- org.quartz.TriggerBuilder<T>
+- org.quartz.TriggerUtils
+ 
+Interface Hierarchy
+- java.lang.Cloneable
+- org.quartz.Calendar (also extends java.io.Serializable)
+- org.quartz.JobDetail (also extends java.io.Serializable)
+- org.quartz.Trigger (also extends java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.CalendarIntervalTrigger
+- org.quartz.CronTrigger
+- org.quartz.DailyTimeIntervalTrigger
+- org.quartz.SimpleTrigger
+ 
+ 
+- java.lang.Comparable<T>
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.io.Serializable)
+- org.quartz.CalendarIntervalTrigger
+- org.quartz.CronTrigger
+- org.quartz.DailyTimeIntervalTrigger
+- org.quartz.SimpleTrigger
+ 
+ 
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.io.Serializable)
+- org.quartz.Job
+- org.quartz.InterruptableJob
+- org.quartz.StatefulJob
+ 
+- org.quartz.JobExecutionContext
+- org.quartz.JobListener
+- org.quartz.ListenerManager
+- org.quartz.Scheduler
+- org.quartz.SchedulerFactory
+- org.quartz.SchedulerListener
+- java.io.Serializable
+- org.quartz.Calendar (also extends java.lang.Cloneable)
+- org.quartz.JobDetail (also extends java.lang.Cloneable)
+- org.quartz.Matcher<T>
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.lang.Comparable<T>)
+- org.quartz.CalendarIntervalTrigger
+- org.quartz.CronTrigger
+- org.quartz.DailyTimeIntervalTrigger
+- org.quartz.SimpleTrigger
+ 
+ 
+- org.quartz.TriggerListener
+Annotation Type Hierarchy
+- org.quartz.DisallowConcurrentExecution (implements java.lang.annotation.Annotation)
+- org.quartz.ExecuteInJTATransaction (implements java.lang.annotation.Annotation)
+- org.quartz.PersistJobDataAfterExecution (implements java.lang.annotation.Annotation)
+Enum Hierarchy
+- java.lang.Object
+- java.lang.Enum<E> (implements java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.DateBuilder.IntervalUnit
+- org.quartz.Trigger.CompletedExecutionInstruction
+- org.quartz.Trigger.TriggerState
+ 
+ 
+- java.lang.Enum<E> (implements java.lang.Comparable<T>, java.io.Serializable)

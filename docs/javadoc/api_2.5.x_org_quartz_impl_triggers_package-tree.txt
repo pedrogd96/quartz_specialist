@@ -1,0 +1,33 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/triggers/package-tree.html
+TÍTULO: org.quartz.impl.triggers Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.impl.triggers.AbstractTrigger<T> (implements org.quartz.spi.OperableTrigger)
+- org.quartz.impl.triggers.CalendarIntervalTriggerImpl (implements org.quartz.CalendarIntervalTrigger, org.quartz.impl.triggers.CoreTrigger)
+- org.quartz.impl.triggers.CronTriggerImpl (implements org.quartz.impl.triggers.CoreTrigger, org.quartz.CronTrigger)
+- org.quartz.impl.triggers.DailyTimeIntervalTriggerImpl (implements org.quartz.impl.triggers.CoreTrigger, org.quartz.DailyTimeIntervalTrigger)
+- org.quartz.impl.triggers.SimpleTriggerImpl (implements org.quartz.impl.triggers.CoreTrigger, org.quartz.SimpleTrigger)
+ 
+ 
+- org.quartz.impl.triggers.AbstractTrigger<T> (implements org.quartz.spi.OperableTrigger)
+Interface Hierarchy
+- java.lang.Cloneable
+- org.quartz.Trigger (also extends java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.impl.triggers.CoreTrigger
+ 
+ 
+- org.quartz.Trigger (also extends java.lang.Comparable<T>, java.io.Serializable)
+- java.lang.Comparable<T>
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.io.Serializable)
+- org.quartz.impl.triggers.CoreTrigger
+ 
+ 
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.io.Serializable)
+- java.io.Serializable
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.lang.Comparable<T>)
+- org.quartz.impl.triggers.CoreTrigger
+ 
+ 
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.lang.Comparable<T>)

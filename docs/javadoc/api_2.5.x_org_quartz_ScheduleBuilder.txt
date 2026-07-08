@@ -1,0 +1,20 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ScheduleBuilder.html
+TÍTULO: ScheduleBuilder (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.ScheduleBuilder<T>
+ 
+- 
+- Direct Known Subclasses:
+- CalendarIntervalScheduleBuilder,- CronScheduleBuilder,- DailyTimeIntervalScheduleBuilder,- SimpleScheduleBuilder
+ 
+ public abstract class ScheduleBuilder<T extends Trigger> extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description ScheduleBuilder()
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description protected abstract MutableTriggerbuild()
+ 
+-

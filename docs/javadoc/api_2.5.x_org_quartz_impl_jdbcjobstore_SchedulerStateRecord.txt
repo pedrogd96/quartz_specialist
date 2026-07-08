@@ -1,0 +1,42 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/SchedulerStateRecord.html
+TÍTULO: SchedulerStateRecord (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.SchedulerStateRecord
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class SchedulerStateRecord extends java.lang.Object implements java.io.SerializableConveys a scheduler-instance state record. - Author:
+- James House
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SchedulerStateRecord()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description longgetCheckinInterval()longgetCheckinTimestamp()java.lang.StringgetSchedulerInstanceId()voidsetCheckinInterval(long l)voidsetCheckinTimestamp(long l)voidsetSchedulerInstanceId(java.lang.String string)
+ 
+- 
+- 
+- 
+Method Detail- 
+getCheckinIntervalpublic long getCheckinInterval() 
+ - 
+getCheckinTimestamppublic long getCheckinTimestamp() 
+ - 
+getSchedulerInstanceIdpublic java.lang.String getSchedulerInstanceId() 
+ - 
+setCheckinIntervalpublic void setCheckinInterval(long l) 
+ - 
+setCheckinTimestamppublic void setCheckinTimestamp(long l) 
+ - 
+setSchedulerInstanceIdpublic void setSchedulerInstanceId(java.lang.String string) 
+ 
+- 
+ 
+-

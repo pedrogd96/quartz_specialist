@@ -1,0 +1,38 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/CounterConfig.html
+TÍTULO: CounterConfig (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.CounterConfig
+ 
+- 
+- Direct Known Subclasses:
+- SampledCounterConfig
+ 
+ public class CounterConfig extends java.lang.ObjectConfig for a simple Counter- Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description CounterConfig(long initialValue)Creates a config with the initial value
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description CountercreateCounter()Creates and returns a Counter based on the initial valuelonggetInitialValue()Gets the initial value
+ 
+- 
+- 
+- 
+Method Detail- 
+getInitialValuepublic final long getInitialValue() Gets the initial value- Returns:
+- the initial value of counters created by this config
+ 
+ - 
+createCounterpublic Counter createCounter() Creates and returns a Counter based on the initial value- Returns:
+- The counter created by this config
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,42 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/commonj/WorkManagerThreadExecutor.html
+TÍTULO: WorkManagerThreadExecutor (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.commonj.WorkManagerThreadExecutor
+ 
+- 
+- All Implemented Interfaces:
+- ThreadExecutor
+ 
+ public class WorkManagerThreadExecutor extends java.lang.Object implements ThreadExecutor CommonJ WorkManager implementation of hacked Quartz ThreadExecutor class. This class schedules work on a WorkManager which is looked up in JNDI. The advantage is that all the work performed is done on a managed thread which is required by WebSphere, see QUARTZ-743 for details.- Author:
+- matt.accola
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description WorkManagerThreadExecutor()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidexecute(java.lang.Thread thread)Submit a task for executionvoidinitialize()voidsetWorkManagerName(java.lang.String workManagerName)Sets the JNDI name of the work manager to use.
+ 
+- 
+- 
+- 
+Method Detail- 
+executepublic void execute(java.lang.Thread thread) Submit a task for execution- Specified by:
+- executein interface- ThreadExecutor
+- Parameters:
+- thread- the thread to execute
+ 
+ - 
+initializepublic void initialize() - Specified by:
+- initializein interface- ThreadExecutor
+ 
+ - 
+setWorkManagerNamepublic void setWorkManagerName(java.lang.String workManagerName) Sets the JNDI name of the work manager to use.- Parameters:
+- workManagerName- the JNDI name to use to lookup the work manager
+ 
+ 
+- 
+ 
+-

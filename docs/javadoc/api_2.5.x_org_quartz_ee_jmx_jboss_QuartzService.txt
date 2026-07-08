@@ -1,0 +1,99 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jmx/jboss/QuartzService.html
+TÍTULO: QuartzService (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.jboss.mx.util.JBossNotificationBroadcasterSupport
+- 
+- org.jboss.system.ServiceMBeanSupport
+- 
+- org.quartz.ee.jmx.jboss.QuartzService
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- javax.management.MBeanRegistration,- javax.management.NotificationBroadcaster,- javax.management.NotificationEmitter,- org.jboss.system.Service,- org.jboss.system.ServiceMBean,- QuartzServiceMBean
+ 
+ public class QuartzService extends org.jboss.system.ServiceMBeanSupport implements QuartzServiceMBean JBoss specific MBean implementation for configuring, starting, and binding to JNDI a Quartz Scheduler instance.Sample MBean deployment descriptor: quartz-service.xml Note: The Scheduler instance bound to JNDI is not Serializable, so you will get a null reference back if you try to retrieve it from outside the JBoss server in which it was bound. If you have a need for remote access to a Scheduler instance you may want to consider using Quartz's RMI support instead. - Author:
+- Andrew Collins
+- See Also:
+- QuartzServiceMBean
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description QuartzService()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidcreateService()voiddestroyService()java.lang.StringgetJndiName()java.lang.StringgetName()java.lang.StringgetProperties()java.lang.StringgetPropertiesFile()booleangetStartScheduler()voidsetJndiName(java.lang.String jndiName)voidsetProperties(java.lang.String properties)voidsetPropertiesFile(java.lang.String propertiesFile)voidsetStartScheduler(boolean startScheduler)voidstartService()voidstopService()- 
+Methods inherited from class org.jboss.system.ServiceMBeanSupportcreate, destroy, getLog, getNextNotificationSequenceNumber, getObjectName, getServer, getServiceName, getState, getStateString, jbossInternalCreate, jbossInternalDescription, jbossInternalDestroy, jbossInternalLifecycle, jbossInternalStart, jbossInternalStop, postDeregister, postRegister, preDeregister, preRegister, start, stop
+ - 
+Methods inherited from class org.jboss.mx.util.JBossNotificationBroadcasterSupportaddNotificationListener, getNotificationInfo, handleNotification, removeNotificationListener, removeNotificationListener, sendNotification
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+setJndiNamepublic void setJndiName(java.lang.String jndiName) throws java.lang.Exception- Specified by:
+- setJndiNamein interface- QuartzServiceMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getJndiNamepublic java.lang.String getJndiName() - Specified by:
+- getJndiNamein interface- QuartzServiceMBean
+ 
+ - 
+getNamepublic java.lang.String getName() - Specified by:
+- getNamein interface- org.jboss.system.ServiceMBean
+- Overrides:
+- getNamein class- org.jboss.system.ServiceMBeanSupport
+ 
+ - 
+setPropertiespublic void setProperties(java.lang.String properties) - Specified by:
+- setPropertiesin interface- QuartzServiceMBean
+ 
+ - 
+getPropertiespublic java.lang.String getProperties() 
+ - 
+setPropertiesFilepublic void setPropertiesFile(java.lang.String propertiesFile) - Specified by:
+- setPropertiesFilein interface- QuartzServiceMBean
+ 
+ - 
+getPropertiesFilepublic java.lang.String getPropertiesFile() 
+ - 
+setStartSchedulerpublic void setStartScheduler(boolean startScheduler) - Specified by:
+- setStartSchedulerin interface- QuartzServiceMBean
+ 
+ - 
+getStartSchedulerpublic boolean getStartScheduler() 
+ - 
+createServicepublic void createService() throws java.lang.Exception- Overrides:
+- createServicein class- org.jboss.system.ServiceMBeanSupport
+- Throws:
+- java.lang.Exception
+ 
+ - 
+destroyServicepublic void destroyService() throws java.lang.Exception- Overrides:
+- destroyServicein class- org.jboss.system.ServiceMBeanSupport
+- Throws:
+- java.lang.Exception
+ 
+ - 
+startServicepublic void startService() throws java.lang.Exception- Overrides:
+- startServicein class- org.jboss.system.ServiceMBeanSupport
+- Throws:
+- java.lang.Exception
+ 
+ - 
+stopServicepublic void stopService() throws java.lang.Exception- Overrides:
+- stopServicein class- org.jboss.system.ServiceMBeanSupport
+- Throws:
+- java.lang.Exception
+ 
+ 
+- 
+ 
+-

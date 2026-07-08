@@ -1,0 +1,90 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/GroupMatcher.html
+TÍTULO: GroupMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.StringMatcher<T>
+- 
+- org.quartz.impl.matchers.GroupMatcher<T>
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ public class GroupMatcher<T extends Key<?>> extends StringMatcher<T> Matches on group (ignores name) property of Keys.- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from class org.quartz.impl.matchers.StringMatcherStringMatcher.StringOperatorName
+ 
+- 
+ - 
+Field Summary- 
+Fields inherited from class org.quartz.impl.matchers.StringMatchercompareTo, compareWith
+ 
+- 
+ - 
+Constructor SummaryConstructors Modifier Constructor Description protectedGroupMatcher(java.lang.String compareTo, StringMatcher.StringOperatorName compareWith)
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description static <T extends Key<T>>
+ GroupMatcher<T>anyGroup()Create a GroupMatcher that matches groups starting with the given string.static GroupMatcher<JobKey>anyJobGroup()Create a GroupMatcher that matches job groups starting with the given string.static GroupMatcher<TriggerKey>anyTriggerGroup()Create a GroupMatcher that matches trigger groups starting with the given string.protected java.lang.StringgetValue(T key)static <T extends Key<T>>
+ GroupMatcher<T>groupContains(java.lang.String compareTo)Create a GroupMatcher that matches groups containing the given string.static <T extends Key<T>>
+ GroupMatcher<T>groupEndsWith(java.lang.String compareTo)Create a GroupMatcher that matches groups ending with the given string.static <T extends Key<T>>
+ GroupMatcher<T>groupEquals(java.lang.String compareTo)Create a GroupMatcher that matches groups equaling the given string.static <T extends Key<T>>
+ GroupMatcher<T>groupStartsWith(java.lang.String compareTo)Create a GroupMatcher that matches groups starting with the given string.static GroupMatcher<JobKey>jobGroupContains(java.lang.String compareTo)Create a GroupMatcher that matches job groups containing the given string.static GroupMatcher<JobKey>jobGroupEndsWith(java.lang.String compareTo)Create a GroupMatcher that matches job groups ending with the given string.static GroupMatcher<JobKey>jobGroupEquals(java.lang.String compareTo)Create a GroupMatcher that matches job groups equaling the given string.static GroupMatcher<JobKey>jobGroupStartsWith(java.lang.String compareTo)Create a GroupMatcher that matches job groups starting with the given string.static GroupMatcher<TriggerKey>triggerGroupContains(java.lang.String compareTo)Create a GroupMatcher that matches trigger groups containing the given string.static GroupMatcher<TriggerKey>triggerGroupEndsWith(java.lang.String compareTo)Create a GroupMatcher that matches trigger groups ending with the given string.static GroupMatcher<TriggerKey>triggerGroupEquals(java.lang.String compareTo)Create a GroupMatcher that matches trigger groups equaling the given string.static GroupMatcher<TriggerKey>triggerGroupStartsWith(java.lang.String compareTo)Create a GroupMatcher that matches trigger groups starting with the given string.- 
+Methods inherited from class org.quartz.impl.matchers.StringMatcherequals, getCompareToValue, getCompareWithOperator, hashCode, isMatch
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+GroupMatcherprotected GroupMatcher(java.lang.String compareTo, StringMatcher.StringOperatorName compareWith)
+ 
+- 
+ - 
+Method Detail- 
+groupEqualspublic static <T extends Key<T>> GroupMatcher<T> groupEquals(java.lang.String compareTo) Create a GroupMatcher that matches groups equaling the given string.
+ - 
+jobGroupEqualspublic static GroupMatcher<JobKey> jobGroupEquals(java.lang.String compareTo) Create a GroupMatcher that matches job groups equaling the given string.
+ - 
+triggerGroupEqualspublic static GroupMatcher<TriggerKey> triggerGroupEquals(java.lang.String compareTo) Create a GroupMatcher that matches trigger groups equaling the given string.
+ - 
+groupStartsWithpublic static <T extends Key<T>> GroupMatcher<T> groupStartsWith(java.lang.String compareTo) Create a GroupMatcher that matches groups starting with the given string.
+ - 
+jobGroupStartsWithpublic static GroupMatcher<JobKey> jobGroupStartsWith(java.lang.String compareTo) Create a GroupMatcher that matches job groups starting with the given string.
+ - 
+triggerGroupStartsWithpublic static GroupMatcher<TriggerKey> triggerGroupStartsWith(java.lang.String compareTo) Create a GroupMatcher that matches trigger groups starting with the given string.
+ - 
+groupEndsWithpublic static <T extends Key<T>> GroupMatcher<T> groupEndsWith(java.lang.String compareTo) Create a GroupMatcher that matches groups ending with the given string.
+ - 
+jobGroupEndsWithpublic static GroupMatcher<JobKey> jobGroupEndsWith(java.lang.String compareTo) Create a GroupMatcher that matches job groups ending with the given string.
+ - 
+triggerGroupEndsWithpublic static GroupMatcher<TriggerKey> triggerGroupEndsWith(java.lang.String compareTo) Create a GroupMatcher that matches trigger groups ending with the given string.
+ - 
+groupContainspublic static <T extends Key<T>> GroupMatcher<T> groupContains(java.lang.String compareTo) Create a GroupMatcher that matches groups containing the given string.
+ - 
+jobGroupContainspublic static GroupMatcher<JobKey> jobGroupContains(java.lang.String compareTo) Create a GroupMatcher that matches job groups containing the given string.
+ - 
+triggerGroupContainspublic static GroupMatcher<TriggerKey> triggerGroupContains(java.lang.String compareTo) Create a GroupMatcher that matches trigger groups containing the given string.
+ - 
+anyGrouppublic static <T extends Key<T>> GroupMatcher<T> anyGroup() Create a GroupMatcher that matches groups starting with the given string.
+ - 
+anyJobGrouppublic static GroupMatcher<JobKey> anyJobGroup() Create a GroupMatcher that matches job groups starting with the given string.
+ - 
+anyTriggerGrouppublic static GroupMatcher<TriggerKey> anyTriggerGroup() Create a GroupMatcher that matches trigger groups starting with the given string.
+ - 
+getValueprotected java.lang.String getValue(T key) - Specified by:
+- getValuein class- StringMatcher<T extends Key<?>>
+ 
+ 
+- 
+ 
+-

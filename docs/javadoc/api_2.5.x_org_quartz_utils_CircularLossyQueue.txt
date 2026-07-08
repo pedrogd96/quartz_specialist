@@ -1,0 +1,52 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/CircularLossyQueue.html
+TÍTULO: CircularLossyQueue (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.CircularLossyQueue<T>
+ 
+- 
+- Type Parameters:
+- T- Type of the item's to add in this queue
+ 
+ public class CircularLossyQueue<T> extends java.lang.ObjectAn implementation of a CircularQueue data-structure. When the number of items added exceeds the maximum capacity, items that were added first are lost.- Since:
+- 1.7
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description CircularLossyQueue(int size)Constructs the circular queue with the specified capacity
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description intdepth()Returns the number of items currently in the queuebooleanisEmpty()Returns true if the queue is empty, otherwise falseTpeek()Returns value at the tail of the queuevoidpush(T newVal)Adds a new itemT[]toArray(T[] type)Returns an array of the current elements in the queue.
+ 
+- 
+- 
+- 
+Method Detail- 
+pushpublic void push(T newVal) Adds a new item- Parameters:
+- newVal-
+ 
+ - 
+toArrayReturns an array of the current elements in the queue. The order of elements is in reverse order of the order items were added.- Parameters:
+- type-
+- Returns:
+- An array containing the current elements in the queue. The first element of the array is the tail of the queue and the last element is the head of the queue
+ 
+ - 
+peekpublic T peek() Returns value at the tail of the queue- Returns:
+- Value at the tail of the queue
+ 
+ - 
+isEmptypublic boolean isEmpty() Returns true if the queue is empty, otherwise false- Returns:
+- true if the queue is empty, false otherwise
+ 
+ - 
+depthpublic int depth() Returns the number of items currently in the queue- Returns:
+- the number of items in the queue
+ 
+ 
+- 
+ 
+-

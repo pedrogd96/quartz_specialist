@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/TriggerFiredResult.html
+TÍTULO: TriggerFiredResult (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.spi.TriggerFiredResult
+ 
+- 
+ public class TriggerFiredResult extends java.lang.Object- Author:
+- lorban
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description TriggerFiredResult(java.lang.Exception exception)TriggerFiredResult(TriggerFiredBundle triggerFiredBundle)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.ExceptiongetException()TriggerFiredBundlegetTriggerFiredBundle()
+ 
+- 
+- 
+- 
+Constructor Detail- 
+TriggerFiredResultpublic TriggerFiredResult(TriggerFiredBundle triggerFiredBundle) 
+ - 
+TriggerFiredResultpublic TriggerFiredResult(java.lang.Exception exception) 
+ 
+- 
+ - 
+Method Detail- 
+getTriggerFiredBundlepublic TriggerFiredBundle getTriggerFiredBundle() 
+ - 
+getExceptionpublic java.lang.Exception getException() 
+ 
+- 
+ 
+-

@@ -1,0 +1,8 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/JobTriggers.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Finding Triggers of a Job
+Finding Triggers of a Job
+   
+List<Trigger> jobTriggers = sched.getTriggersOfJob(jobKey("jobName", "jobGroup"));

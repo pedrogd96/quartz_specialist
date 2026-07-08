@@ -1,0 +1,25 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/OrMatcher.html
+TÍTULO: OrMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.OrMatcher<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ Matches using an OR operator on two Matcher operands.- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected Matcher<T>leftOperandprotected Matcher<T>rightOperand
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description booleanequals(java.lang.Object obj)Matcher<T>getLeftOperand()Matcher<T>getRightOperand()inthashCode()booleanisMatch(T key)static <U extends Key<?>>
+ OrMatcher<U>or(Matcher<U> leftOperand, Matcher<U> rightOperand)Create an OrMatcher that depends upon the result of at least one of the given matchers.
+ 
+-

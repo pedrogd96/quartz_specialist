@@ -1,0 +1,74 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jmx/jboss/JBoss4RMIRemoteMBeanScheduler.html
+TÍTULO: JBoss4RMIRemoteMBeanScheduler (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.RemoteMBeanScheduler
+- 
+- org.quartz.ee.jmx.jboss.JBoss4RMIRemoteMBeanScheduler
+ 
+ 
+- 
+- All Implemented Interfaces:
+- Scheduler
+ 
+ public class JBoss4RMIRemoteMBeanScheduler extends RemoteMBeanScheduler An implementation of the Schedulerinterface that remotely proxies all method calls to the equivalent call on a givenQuartzSchedulerinstance, via JBoss's JMX RMIAdaptor.Set the providerURL property to your MBean server URL. This defaults to: jnp://localhost:1099 - See Also:
+- Scheduler,- QuartzScheduler
+ 
+- 
+- 
+Field Summary- 
+Fields inherited from interface org.quartz.SchedulerDEFAULT_FAIL_OVER_GROUP, DEFAULT_GROUP, DEFAULT_RECOVERY_GROUP, FAILED_JOB_ORIGINAL_TRIGGER_FIRETIME_IN_MILLISECONDS, FAILED_JOB_ORIGINAL_TRIGGER_GROUP, FAILED_JOB_ORIGINAL_TRIGGER_NAME, FAILED_JOB_ORIGINAL_TRIGGER_SCHEDULED_FIRETIME_IN_MILLISECONDS
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description JBoss4RMIRemoteMBeanScheduler()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected java.lang.ObjectgetAttribute(java.lang.String attribute)Get the given attribute of the remote Scheduler MBean.protected javax.management.AttributeListgetAttributes(java.lang.String[] attributes)Get the given attributes of the remote Scheduler MBean.protected java.util.PropertiesgetContextProperties()Get the properties to use when creating a JNDI InitialContext.voidinitialize()Initialize this remote MBean scheduler, getting the JBoss RMIAdaptor for communication.protected java.lang.Objectinvoke(java.lang.String operationName, java.lang.Object[] params, java.lang.String[] signature)Invoke the given operation on the remote Scheduler MBean.voidsetProviderURL(java.lang.String providerURL)Set the remote MBean server URL.- 
+Methods inherited from class org.quartz.impl.RemoteMBeanScheduleraddCalendar, addJob, addJob, checkExists, checkExists, clear, deleteCalendar, deleteJob, deleteJobs, getCalendar, getCalendarNames, getContext, getCurrentlyExecutingJobs, getJobDetail, getJobGroupNames, getJobKeys, getListenerManager, getMetaData, getPausedTriggerGroups, getSchedulerInstanceId, getSchedulerName, getSchedulerObjectName, getTrigger, getTriggerGroupNames, getTriggerKeys, getTriggersOfJob, getTriggerState, interrupt, interrupt, isInStandbyMode, isShutdown, isStarted, pauseAll, pauseJob, pauseJobs, pauseTrigger, pauseTriggers, rescheduleJob, resetTriggerFromErrorState, resumeAll, resumeJob, resumeJobs, resumeTrigger, resumeTriggers, scheduleJob, scheduleJob, scheduleJob, scheduleJobs, setJobFactory, setSchedulerObjectName, setSchedulerObjectName, shutdown, shutdown, standby, start, startDelayed, triggerJob, triggerJob, unscheduleJob, unscheduleJobs
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JBoss4RMIRemoteMBeanSchedulerpublic JBoss4RMIRemoteMBeanScheduler() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ 
+- 
+ - 
+Method Detail- 
+setProviderURLpublic void setProviderURL(java.lang.String providerURL) Set the remote MBean server URL. Defaults to: jnp://localhost:1099
+ - 
+initializepublic void initialize() throws SchedulerExceptionInitialize this remote MBean scheduler, getting the JBoss RMIAdaptor for communication.- Specified by:
+- initializein class- RemoteMBeanScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getContextPropertiesprotected java.util.Properties getContextProperties() Get the properties to use when creating a JNDI InitialContext.This method is broken out so it can be extended to pass credentials or other properties not currently supported. 
+ - 
+getAttributeprotected java.lang.Object getAttribute(java.lang.String attribute) throws SchedulerExceptionGet the given attribute of the remote Scheduler MBean.- Specified by:
+- getAttributein class- RemoteMBeanScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getAttributesprotected javax.management.AttributeList getAttributes(java.lang.String[] attributes) throws SchedulerExceptionGet the given attributes of the remote Scheduler MBean.- Specified by:
+- getAttributesin class- RemoteMBeanScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+invokeprotected java.lang.Object invoke(java.lang.String operationName, java.lang.Object[] params, java.lang.String[] signature) throws SchedulerExceptionInvoke the given operation on the remote Scheduler MBean.- Specified by:
+- invokein class- RemoteMBeanScheduler
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

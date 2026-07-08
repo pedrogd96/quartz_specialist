@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/xml/package-summary.html
+TÍTULO: org.quartz.plugins.xml (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.plugins.xml
+- 
+Interface Summary Interface Description FileScanListener Interface for objects wishing to receive a 'call-back' from aFileScanJob.
+- 
+Class Summary Class Description FileScanJob Inspects a file and compares whether it's "last modified date" has changed since the last time it was inspected.XMLSchedulingDataProcessorPlugin This plugin loads XML file(s) to add jobs and schedule them with triggers as the scheduler is initialized, and can optionally periodically scan the file for changes.

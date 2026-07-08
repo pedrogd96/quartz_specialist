@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/SchedulerFactory.html
+TÍTULO: SchedulerFactory (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- DirectSchedulerFactory,- StdSchedulerFactory
+ 
+ public interface SchedulerFactoryProvides a mechanism for obtaining client-usable handles toSchedulerinstances.- Author:
+- James House
+- See Also:
+- Scheduler,- StdSchedulerFactory
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.util.Collection<Scheduler>getAllSchedulers()Returns handles to all known Schedulers (made by any SchedulerFactory within this jvm.).SchedulergetScheduler()Returns a client-usable handle to aScheduler.SchedulergetScheduler(java.lang.String schedName)Returns a handle to the Scheduler with the given name, if it exists.
+ 
+- 
+- 
+- 
+Method Detail- 
+getSchedulerScheduler getScheduler() throws SchedulerException Returns a client-usable handle to a Scheduler.- Throws:
+- SchedulerException- if there is a problem with the underlying- Scheduler.
+ 
+ - 
+getSchedulerScheduler getScheduler(java.lang.String schedName) throws SchedulerException Returns a handle to the Scheduler with the given name, if it exists. - Throws:
+- SchedulerException
+ 
+ - 
+getAllSchedulersjava.util.Collection<Scheduler> getAllSchedulers() throws SchedulerException Returns handles to all known Schedulers (made by any SchedulerFactory within this jvm.). - Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

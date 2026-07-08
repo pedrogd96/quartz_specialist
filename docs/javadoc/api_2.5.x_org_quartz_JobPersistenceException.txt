@@ -1,0 +1,48 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/JobPersistenceException.html
+TÍTULO: JobPersistenceException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.JobPersistenceException
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ - Direct Known Subclasses:
+- LockException,- NoSuchDelegateException,- ObjectAlreadyExistsException
+ 
+ public class JobPersistenceException extends SchedulerException An exception that is thrown to indicate that there has been a failure in the scheduler's underlying persistence mechanism.- Author:
+- James House
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobPersistenceException(java.lang.String msg)Create aJobPersistenceExceptionwith the given message.JobPersistenceException(java.lang.String msg, java.lang.Throwable cause)Create aJobPersistenceExceptionwith the given message and cause.
+ - 
+Method Summary- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JobPersistenceExceptionpublic JobPersistenceException(java.lang.String msg) Create a JobPersistenceExceptionwith the given message.
+ - 
+JobPersistenceExceptionpublic JobPersistenceException(java.lang.String msg, java.lang.Throwable cause)Create a JobPersistenceExceptionwith the given message and cause.
+ 
+- 
+ 
+-

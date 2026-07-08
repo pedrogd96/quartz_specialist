@@ -1,0 +1,18 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Trigger.TriggerTimeComparator.html
+TÍTULO: Trigger.TriggerTimeComparator (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- All Implemented Interfaces:
+- java.io.Serializable,- java.util.Comparator<Trigger>
+- Enclosing interface:
+- Trigger
+public static class Trigger.TriggerTimeComparator
+extends java.lang.Object
+implements java.util.Comparator<Trigger>, java.io.Serializable
+A Comparator that compares trigger's next fire times, or in other words,
+ sorts them according to earliest next fire time.  If the fire times are
+ the same, then the triggers are sorted according to priority (highest
+ value first), if the priorities are the same, then they are sorted
+ by key.
+- See Also:
+- Serialized Form

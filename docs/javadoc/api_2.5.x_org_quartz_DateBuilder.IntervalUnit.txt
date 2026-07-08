@@ -1,0 +1,61 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/DateBuilder.IntervalUnit.html
+TÍTULO: DateBuilder.IntervalUnit (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Enum<DateBuilder.IntervalUnit>
+- 
+- org.quartz.DateBuilder.IntervalUnit
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Comparable<DateBuilder.IntervalUnit>
+ - Enclosing class:
+- DateBuilder
+ 
+ public static enum DateBuilder.IntervalUnit extends java.lang.Enum<DateBuilder.IntervalUnit> 
+- 
+- 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static DateBuilder.IntervalUnitvalueOf(java.lang.String name)Returns the enum constant of this type with the specified name.static DateBuilder.IntervalUnit[]values()Returns an array containing the constants of this enum type, in the order they are declared.
+ 
+- 
+- 
+- 
+Enum Constant Detail- 
+MILLISECONDpublic static final DateBuilder.IntervalUnit MILLISECOND 
+ - 
+SECONDpublic static final DateBuilder.IntervalUnit SECOND 
+ - 
+MINUTEpublic static final DateBuilder.IntervalUnit MINUTE 
+ - 
+HOURpublic static final DateBuilder.IntervalUnit HOUR 
+ - 
+DAYpublic static final DateBuilder.IntervalUnit DAY 
+ - 
+WEEKpublic static final DateBuilder.IntervalUnit WEEK 
+ - 
+MONTHpublic static final DateBuilder.IntervalUnit MONTH 
+ - 
+YEARpublic static final DateBuilder.IntervalUnit YEAR 
+ 
+- 
+ - 
+Method Detail- 
+valuespublic static DateBuilder.IntervalUnit[] values() Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:for (DateBuilder.IntervalUnit c : DateBuilder.IntervalUnit.values()) System.out.println(c); - Returns:
+- an array containing the constants of this enum type, in the order they are declared
+ 
+ - 
+valueOfpublic static DateBuilder.IntervalUnit valueOf(java.lang.String name) Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)- Parameters:
+- name- the name of the enum constant to be returned.
+- Returns:
+- the enum constant with the specified name
+- Throws:
+- java.lang.IllegalArgumentException- if this enum type has no constant with the specified name
+- java.lang.NullPointerException- if the argument is null
+ 
+ 
+- 
+ 
+-

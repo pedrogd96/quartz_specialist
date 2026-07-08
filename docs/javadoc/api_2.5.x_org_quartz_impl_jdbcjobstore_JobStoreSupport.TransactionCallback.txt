@@ -1,0 +1,11 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/JobStoreSupport.TransactionCallback.html
+TÍTULO: JobStoreSupport.TransactionCallback (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- JobStoreSupport.VoidTransactionCallback
+ - Enclosing class:
+- JobStoreSupport
+ 
+ protected static interface JobStoreSupport.TransactionCallback<T>Implement this interface to provide the code to execute within the a transaction template. If no return value is required, execute should just return null.

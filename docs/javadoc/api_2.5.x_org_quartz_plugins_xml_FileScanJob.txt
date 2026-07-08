@@ -1,0 +1,57 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/xml/FileScanJob.html
+TÍTULO: FileScanJob (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.plugins.xml.FileScanJob
+ 
+- 
+- All Implemented Interfaces:
+- Job
+ 
+ @DisallowConcurrentExecution @PersistJobDataAfterExecution public class FileScanJob extends java.lang.Object implements Job Inspects a file and compares whether it's "last modified date" has changed since the last time it was inspected. If the file has been updated, the job invokes a "call-back" method on an identifiedFileScanListenerthat can be found in theSchedulerContext.- Author:
+- jhouse, pl47ypus
+- See Also:
+- FileScanListener
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringFILE_NAMEJobDataMapkey with which to specify the name of the file to monitor.static java.lang.StringFILE_SCAN_LISTENER_NAMEJobDataMapkey with which to specify theFileScanListenerto be notified when the file contents change.static java.lang.StringMINIMUM_UPDATE_AGEJobDataMapkey with which to specify alongvalue that represents the minimum number of milliseconds that must have past since the file's last modified time in order to consider the file new/altered.
+ - 
+Constructor SummaryConstructors Constructor Description FileScanJob()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidexecute(JobExecutionContext context)protected longgetLastModifiedDate(java.lang.String fileName)
+ 
+- 
+- 
+- 
+Field Detail- 
+FILE_NAMEpublic static final java.lang.String FILE_NAME JobDataMapkey with which to specify the name of the file to monitor.- See Also:
+- Constant Field Values
+ 
+ - 
+FILE_SCAN_LISTENER_NAMEpublic static final java.lang.String FILE_SCAN_LISTENER_NAME JobDataMapkey with which to specify theFileScanListenerto be notified when the file contents change.- See Also:
+- Constant Field Values
+ 
+ - 
+MINIMUM_UPDATE_AGEpublic static final java.lang.String MINIMUM_UPDATE_AGE JobDataMapkey with which to specify alongvalue that represents the minimum number of milliseconds that must have past since the file's last modified time in order to consider the file new/altered. This is necessary because another process may still be in the middle of writing to the file when the scan occurs, and the file may therefore not yet be ready for processing.If this parameter is not specified, a default value of 5000(five seconds) will be used.- See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+executepublic void execute(JobExecutionContext context) throws JobExecutionException Called by the SchedulerTriggerJob.The implementation may wish to set a resultobject on theJobExecutionContextbefore this method exits. The result itself is meaningless to Quartz, but may be informative toJobListenersTriggerListeners- Specified by:
+- executein interface- Job
+- Throws:
+- JobExecutionException- if there is an exception while executing the job.
+- See Also:
+- Job.execute(JobExecutionContext)
+ 
+ - 
+getLastModifiedDateprotected long getLastModifiedDate(java.lang.String fileName) 
+ 
+- 
+ 
+-

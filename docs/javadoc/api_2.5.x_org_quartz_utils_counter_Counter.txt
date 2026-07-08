@@ -1,0 +1,60 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/Counter.html
+TÍTULO: Counter (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Subinterfaces:
+- SampledCounter,- SampledRateCounter
+ - All Known Implementing Classes:
+- CounterImpl,- SampledCounterImpl,- SampledRateCounterImpl
+ 
+ public interface CounterA simple counter- Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description longdecrement()Decrement the counter by 1longdecrement(long amount)Decrement the counter by given amountlonggetAndSet(long newValue)Returns the value of the counter and sets it to the new valuelonggetValue()Gets current value of the counterlongincrement()Increment the counter by 1longincrement(long amount)Increment the counter by given amountvoidsetValue(long newValue)Sets the value of the counter to the supplied value
+ 
+- 
+- 
+- 
+Method Detail- 
+incrementlong increment() Increment the counter by 1- Returns:
+- the value after incrementing
+ 
+ - 
+decrementlong decrement() Decrement the counter by 1- Returns:
+- the value after decrementing
+ 
+ - 
+getAndSetlong getAndSet(long newValue) Returns the value of the counter and sets it to the new value- Parameters:
+- newValue-
+- Returns:
+- Returns the old value
+ 
+ - 
+getValuelong getValue() Gets current value of the counter- Returns:
+- current value of the counter
+ 
+ - 
+incrementlong increment(long amount) Increment the counter by given amount- Parameters:
+- amount-
+- Returns:
+- the value of the counter after incrementing
+ 
+ - 
+decrementlong decrement(long amount) Decrement the counter by given amount- Parameters:
+- amount-
+- Returns:
+- the value of the counter after decrementing
+ 
+ - 
+setValuevoid setValue(long newValue) Sets the value of the counter to the supplied value- Parameters:
+- newValue-
+ 
+ 
+- 
+ 
+-

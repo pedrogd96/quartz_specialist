@@ -1,0 +1,90 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/JobRunShell.html
+TÍTULO: JobRunShell (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.SchedulerListenerSupport
+- 
+- org.quartz.core.JobRunShell
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.lang.Runnable,- SchedulerListener
+ - Direct Known Subclasses:
+- JTAJobRunShell
+ 
+ public class JobRunShell extends SchedulerListenerSupport implements java.lang.Runnable JobRunShell instances are responsible for providing the 'safe' environment for Jobs to run in, and for performing all of the work of executing theJob, catching ANY thrown exceptions, updating theTriggerwith theJob's completion code, etc.A JobRunShellinstance is created by aJobRunShellFactoryon behalf of theQuartzSchedulerThreadwhich then runs the shell in a thread from the configuredThreadPoolwhen the scheduler determines that aJobhas been triggered.- Author:
+- James House
+- See Also:
+- JobRunShellFactory,- QuartzSchedulerThread,- Job,- Trigger
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected TriggerFiredBundlefiredTriggerBundleprotected JobExecutionContextImpljecprotected QuartzSchedulerqsprotected Schedulerschedulerprotected booleanshutdownRequested
+ - 
+Constructor SummaryConstructors Constructor Description JobRunShell(Scheduler scheduler, TriggerFiredBundle bundle)Create a JobRunShell instance with the given settings.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected voidbegin()protected voidcomplete(boolean successfulExecution)protected org.slf4j.LoggergetLog()Get theLoggervoidinitialize(QuartzScheduler sched)voidpassivate()voidrequestShutdown()voidrun()voidschedulerShuttingdown()- 
+Methods inherited from class org.quartz.listeners.SchedulerListenerSupportjobAdded, jobDeleted, jobPaused, jobResumed, jobScheduled, jobsPaused, jobsResumed, jobUnscheduled, schedulerError, schedulerInStandbyMode, schedulerShutdown, schedulerStarted, schedulerStarting, schedulingDataCleared, triggerFinalized, triggerPaused, triggerResumed, triggersPaused, triggersResumed
+ 
+- 
+ 
+- 
+- 
+- 
+Field Detail- 
+jecprotected JobExecutionContextImpl jec 
+ - 
+qsprotected QuartzScheduler qs 
+ - 
+firedTriggerBundleprotected TriggerFiredBundle firedTriggerBundle 
+ - 
+schedulerprotected Scheduler scheduler 
+ - 
+shutdownRequestedprotected volatile boolean shutdownRequested 
+ 
+- 
+ - 
+Constructor Detail- 
+JobRunShellpublic JobRunShell(Scheduler scheduler, TriggerFiredBundle bundle) Create a JobRunShell instance with the given settings. - Parameters:
+- scheduler- The- Schedulerinstance that should be made available within the- JobExecutionContext.
+ 
+ 
+- 
+ - 
+Method Detail- 
+schedulerShuttingdownpublic void schedulerShuttingdown() - Specified by:
+- schedulerShuttingdownin interface- SchedulerListener
+- Overrides:
+- schedulerShuttingdownin class- SchedulerListenerSupport
+ 
+ - 
+getLogprotected org.slf4j.Logger getLog() Get theLogger- Overrides:
+- getLogin class- SchedulerListenerSupport
+ 
+ - 
+initializepublic void initialize(QuartzScheduler sched) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+requestShutdownpublic void requestShutdown() 
+ - 
+runpublic void run() - Specified by:
+- runin interface- java.lang.Runnable
+ 
+ - 
+beginprotected void begin() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+completeprotected void complete(boolean successfulExecution) throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+passivatepublic void passivate() 
+ 
+- 
+ 
+-

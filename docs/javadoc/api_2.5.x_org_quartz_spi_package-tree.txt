@@ -1,0 +1,46 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/package-tree.html
+TÍTULO: org.quartz.spi Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.spi.TriggerFiredBundle (implements java.io.Serializable)
+- org.quartz.spi.TriggerFiredResult
+ 
+Interface Hierarchy
+- org.quartz.spi.ClassLoadHelper
+- java.lang.Cloneable
+- org.quartz.Trigger (also extends java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.spi.MutableTrigger
+- org.quartz.spi.OperableTrigger
+ 
+ 
+- org.quartz.spi.MutableTrigger
+ 
+- org.quartz.Trigger (also extends java.lang.Comparable<T>, java.io.Serializable)
+- java.lang.Comparable<T>
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.io.Serializable)
+- org.quartz.spi.MutableTrigger
+- org.quartz.spi.OperableTrigger
+ 
+ 
+- org.quartz.spi.MutableTrigger
+ 
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.io.Serializable)
+- org.quartz.spi.InstanceIdGenerator
+- org.quartz.spi.JobFactory
+- org.quartz.spi.JobStore
+- org.quartz.spi.SchedulerPlugin
+- org.quartz.spi.SchedulerSignaler
+- java.io.Serializable
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.lang.Comparable<T>)
+- org.quartz.spi.MutableTrigger
+- org.quartz.spi.OperableTrigger
+ 
+ 
+- org.quartz.spi.MutableTrigger
+ 
+- org.quartz.Trigger (also extends java.lang.Cloneable, java.lang.Comparable<T>)
+- org.quartz.spi.ThreadExecutor
+- org.quartz.spi.ThreadPool
+- org.quartz.spi.TimeBroker

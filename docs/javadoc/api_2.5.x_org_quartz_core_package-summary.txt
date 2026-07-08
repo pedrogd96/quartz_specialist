@@ -1,0 +1,11 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/package-summary.html
+TÍTULO: org.quartz.core (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.core
+- 
+Interface Summary Interface Description JobRunShellFactory RemotableQuartzScheduler SampledStatistics 
+- 
+Class Summary Class Description JobRunShell JobRunShell instances are responsible for providing the 'safe' environment forJobs to run in, and for performing all of the work of executing theJob, catching ANY thrown exceptions, updating theTriggerwith theJob's completion code, etc.ListenerManagerImpl NullSampledStatisticsImpl QuartzScheduler QuartzSchedulerMBeanImpl QuartzSchedulerResources QuartzSchedulerThread SampledStatisticsImpl SchedulerSignalerImpl An interface to be used byJobStoreinstances in order to communicate signals back to theQuartzScheduler.
+- 
+Exception Summary Exception Description JobExecutionProcessException This exception is thrown when an error occurs during execution:Job executionJobListenermethodsTriggerListenermethodsSchedulerListener.schedulerError(String, SchedulerException)

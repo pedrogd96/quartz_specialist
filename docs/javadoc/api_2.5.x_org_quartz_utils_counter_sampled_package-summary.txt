@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/package-summary.html
+TÍTULO: org.quartz.utils.counter.sampled (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.utils.counter.sampled
+- 
+Interface Summary Interface Description SampledCounter Interface of a sampled counter -- a counter that keeps sampled valuesSampledRateCounter Interface of a sampled rate counter -- a counter that keeps sampled values of rates
+- 
+Class Summary Class Description SampledCounterConfig SampledCounterImpl SampledRateCounterConfig SampledRateCounterImpl TimeStampedCounterValue A counter value at a particular time instance

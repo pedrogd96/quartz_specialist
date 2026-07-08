@@ -1,0 +1,30 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Job.html
+TÍTULO: Job (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Subinterfaces:
+- InterruptableJob,- StatefulJob
+ - All Known Implementing Classes:
+- FileScanJob
+ 
+ public interface JobThe interface to be implemented by classes which represent a 'job' to be performed. Instances of Jobmust have apublicno-argument constructor.JobDataMapprovides a mechanism for 'instance member data' that may be required by some implementations of this interface.- Author:
+- James House
+- See Also:
+- JobDetail,- JobBuilder,- ExecuteInJTATransaction,- DisallowConcurrentExecution,- PersistJobDataAfterExecution,- Trigger,- Scheduler
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidexecute(JobExecutionContext context)
+ 
+- 
+- 
+- 
+Method Detail- 
+executevoid execute(JobExecutionContext context) throws JobExecutionException Called by the SchedulerTriggerJob.The implementation may wish to set a resultobject on theJobExecutionContextbefore this method exits. The result itself is meaningless to Quartz, but may be informative toJobListenersTriggerListeners- Throws:
+- JobExecutionException- if there is an exception while executing the job.
+ 
+ 
+- 
+ 
+-

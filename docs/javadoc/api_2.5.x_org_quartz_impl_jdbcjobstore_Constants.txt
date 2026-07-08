@@ -1,0 +1,284 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/Constants.html
+TÍTULO: Constants (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Subinterfaces:
+- StdJDBCConstants
+ - All Known Implementing Classes:
+- CacheDelegate,- CalendarIntervalTriggerPersistenceDelegate,- CronTriggerPersistenceDelegate,- CUBRIDDelegate,- DailyTimeIntervalTriggerPersistenceDelegate,- DB2v6Delegate,- DB2v7Delegate,- DB2v8Delegate,- DBSemaphore,- GaussDBDelegate,- HSQLDBDelegate,- JobStoreCMT,- JobStoreSupport,- JobStoreTX,- MSSQLDelegate,- OracleDelegate,- PointbaseDelegate,- PostgreSQLDelegate,- SimplePropertiesTriggerPersistenceDelegateSupport,- SimpleTriggerPersistenceDelegate,- StdJDBCDelegate,- StdRowLockSemaphore,- SybaseDelegate,- UpdateLockRowSemaphore,- WebLogicDelegate,- WebLogicOracleDelegate
+ 
+ public interface ConstantsThis interface can be implemented by any DriverDelegate- Author:
+- Jeffrey Wescott, James House
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringALIAS_COL_NEXT_FIRE_TIMEstatic java.lang.StringALL_GROUPS_PAUSEDstatic java.lang.StringCOL_BLOBstatic java.lang.StringCOL_CALENDARstatic java.lang.StringCOL_CALENDAR_NAMEstatic java.lang.StringCOL_CHECKIN_INTERVALstatic java.lang.StringCOL_CRON_EXPRESSIONstatic java.lang.StringCOL_DESCRIPTIONstatic java.lang.StringCOL_END_TIMEstatic java.lang.StringCOL_ENTRY_IDstatic java.lang.StringCOL_ENTRY_STATEstatic java.lang.StringCOL_FIRED_TIMEstatic java.lang.StringCOL_INSTANCE_NAMEstatic java.lang.StringCOL_IS_DURABLEstatic java.lang.StringCOL_IS_NONCONCURRENTstatic java.lang.StringCOL_IS_UPDATE_DATAstatic java.lang.StringCOL_IS_VOLATILEstatic java.lang.StringCOL_JOB_CLASSstatic java.lang.StringCOL_JOB_DATAMAPstatic java.lang.StringCOL_JOB_GROUPstatic java.lang.StringCOL_JOB_NAMEstatic java.lang.StringCOL_LAST_CHECKIN_TIMEstatic java.lang.StringCOL_LOCK_NAMEstatic java.lang.StringCOL_MISFIRE_INSTRUCTIONstatic java.lang.StringCOL_NEXT_FIRE_TIMEstatic java.lang.StringCOL_PREV_FIRE_TIMEstatic java.lang.StringCOL_PRIORITYstatic java.lang.StringCOL_REPEAT_COUNTstatic java.lang.StringCOL_REPEAT_INTERVALstatic java.lang.StringCOL_REQUESTS_RECOVERYstatic java.lang.StringCOL_SCHED_TIMEstatic java.lang.StringCOL_SCHEDULER_NAMEstatic java.lang.StringCOL_START_TIMEstatic java.lang.StringCOL_TIME_ZONE_IDstatic java.lang.StringCOL_TIMES_TRIGGEREDstatic java.lang.StringCOL_TRIGGER_GROUPstatic java.lang.StringCOL_TRIGGER_NAMEstatic java.lang.StringCOL_TRIGGER_STATEstatic java.lang.StringCOL_TRIGGER_TYPEstatic java.lang.StringDEFAULT_TABLE_PREFIXstatic java.lang.StringSTATE_ACQUIREDstatic java.lang.StringSTATE_BLOCKEDstatic java.lang.StringSTATE_COMPLETEstatic java.lang.StringSTATE_DELETEDstatic java.lang.StringSTATE_ERRORstatic java.lang.StringSTATE_EXECUTINGstatic java.lang.StringSTATE_MISFIREDDeprecated.Whether a trigger has misfired is no longer a state, but rather now identified dynamically by whether the trigger's next fire time is more than the misfire threshold time in the past.static java.lang.StringSTATE_PAUSEDstatic java.lang.StringSTATE_PAUSED_BLOCKEDstatic java.lang.StringSTATE_WAITINGstatic java.lang.StringTABLE_BLOB_TRIGGERSstatic java.lang.StringTABLE_CALENDARSstatic java.lang.StringTABLE_CRON_TRIGGERSstatic java.lang.StringTABLE_FIRED_TRIGGERSstatic java.lang.StringTABLE_JOB_DETAILSstatic java.lang.StringTABLE_LOCKSstatic java.lang.StringTABLE_PAUSED_TRIGGERSstatic java.lang.StringTABLE_SCHEDULER_STATEstatic java.lang.StringTABLE_SIMPLE_TRIGGERSstatic java.lang.StringTABLE_TRIGGERSstatic java.lang.StringTTYPE_BLOBA general blob Trigger type.static java.lang.StringTTYPE_CAL_INTCalendar Interval Trigger type.static java.lang.StringTTYPE_CRONCron Trigger type.static java.lang.StringTTYPE_DAILY_TIME_INTDaily Time Interval Trigger type.static java.lang.StringTTYPE_SIMPLESimple Trigger type.
+ 
+- 
+- 
+- 
+Field Detail- 
+TABLE_JOB_DETAILSstatic final java.lang.String TABLE_JOB_DETAILS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_TRIGGERSstatic final java.lang.String TABLE_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_SIMPLE_TRIGGERSstatic final java.lang.String TABLE_SIMPLE_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_CRON_TRIGGERSstatic final java.lang.String TABLE_CRON_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_BLOB_TRIGGERSstatic final java.lang.String TABLE_BLOB_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_FIRED_TRIGGERSstatic final java.lang.String TABLE_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_CALENDARSstatic final java.lang.String TABLE_CALENDARS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_PAUSED_TRIGGERSstatic final java.lang.String TABLE_PAUSED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_LOCKSstatic final java.lang.String TABLE_LOCKS - See Also:
+- Constant Field Values
+ 
+ - 
+TABLE_SCHEDULER_STATEstatic final java.lang.String TABLE_SCHEDULER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+COL_SCHEDULER_NAMEstatic final java.lang.String COL_SCHEDULER_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_JOB_NAMEstatic final java.lang.String COL_JOB_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_JOB_GROUPstatic final java.lang.String COL_JOB_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+COL_IS_DURABLEstatic final java.lang.String COL_IS_DURABLE - See Also:
+- Constant Field Values
+ 
+ - 
+COL_IS_VOLATILEstatic final java.lang.String COL_IS_VOLATILE - See Also:
+- Constant Field Values
+ 
+ - 
+COL_IS_NONCONCURRENTstatic final java.lang.String COL_IS_NONCONCURRENT - See Also:
+- Constant Field Values
+ 
+ - 
+COL_IS_UPDATE_DATAstatic final java.lang.String COL_IS_UPDATE_DATA - See Also:
+- Constant Field Values
+ 
+ - 
+COL_REQUESTS_RECOVERYstatic final java.lang.String COL_REQUESTS_RECOVERY - See Also:
+- Constant Field Values
+ 
+ - 
+COL_JOB_DATAMAPstatic final java.lang.String COL_JOB_DATAMAP - See Also:
+- Constant Field Values
+ 
+ - 
+COL_JOB_CLASSstatic final java.lang.String COL_JOB_CLASS - See Also:
+- Constant Field Values
+ 
+ - 
+COL_DESCRIPTIONstatic final java.lang.String COL_DESCRIPTION - See Also:
+- Constant Field Values
+ 
+ - 
+COL_TRIGGER_NAMEstatic final java.lang.String COL_TRIGGER_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_TRIGGER_GROUPstatic final java.lang.String COL_TRIGGER_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+COL_NEXT_FIRE_TIMEstatic final java.lang.String COL_NEXT_FIRE_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_PREV_FIRE_TIMEstatic final java.lang.String COL_PREV_FIRE_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_TRIGGER_STATEstatic final java.lang.String COL_TRIGGER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+COL_TRIGGER_TYPEstatic final java.lang.String COL_TRIGGER_TYPE - See Also:
+- Constant Field Values
+ 
+ - 
+COL_START_TIMEstatic final java.lang.String COL_START_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_END_TIMEstatic final java.lang.String COL_END_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_PRIORITYstatic final java.lang.String COL_PRIORITY - See Also:
+- Constant Field Values
+ 
+ - 
+COL_MISFIRE_INSTRUCTIONstatic final java.lang.String COL_MISFIRE_INSTRUCTION - See Also:
+- Constant Field Values
+ 
+ - 
+ALIAS_COL_NEXT_FIRE_TIMEstatic final java.lang.String ALIAS_COL_NEXT_FIRE_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_REPEAT_COUNTstatic final java.lang.String COL_REPEAT_COUNT - See Also:
+- Constant Field Values
+ 
+ - 
+COL_REPEAT_INTERVALstatic final java.lang.String COL_REPEAT_INTERVAL - See Also:
+- Constant Field Values
+ 
+ - 
+COL_TIMES_TRIGGEREDstatic final java.lang.String COL_TIMES_TRIGGERED - See Also:
+- Constant Field Values
+ 
+ - 
+COL_CRON_EXPRESSIONstatic final java.lang.String COL_CRON_EXPRESSION - See Also:
+- Constant Field Values
+ 
+ - 
+COL_BLOBstatic final java.lang.String COL_BLOB - See Also:
+- Constant Field Values
+ 
+ - 
+COL_TIME_ZONE_IDstatic final java.lang.String COL_TIME_ZONE_ID - See Also:
+- Constant Field Values
+ 
+ - 
+COL_INSTANCE_NAMEstatic final java.lang.String COL_INSTANCE_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_FIRED_TIMEstatic final java.lang.String COL_FIRED_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_SCHED_TIMEstatic final java.lang.String COL_SCHED_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_ENTRY_IDstatic final java.lang.String COL_ENTRY_ID - See Also:
+- Constant Field Values
+ 
+ - 
+COL_ENTRY_STATEstatic final java.lang.String COL_ENTRY_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+COL_CALENDAR_NAMEstatic final java.lang.String COL_CALENDAR_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_CALENDARstatic final java.lang.String COL_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+COL_LOCK_NAMEstatic final java.lang.String COL_LOCK_NAME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_LAST_CHECKIN_TIMEstatic final java.lang.String COL_LAST_CHECKIN_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+COL_CHECKIN_INTERVALstatic final java.lang.String COL_CHECKIN_INTERVAL - See Also:
+- Constant Field Values
+ 
+ - 
+DEFAULT_TABLE_PREFIXstatic final java.lang.String DEFAULT_TABLE_PREFIX - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_WAITINGstatic final java.lang.String STATE_WAITING - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_ACQUIREDstatic final java.lang.String STATE_ACQUIRED - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_EXECUTINGstatic final java.lang.String STATE_EXECUTING - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_COMPLETEstatic final java.lang.String STATE_COMPLETE - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_BLOCKEDstatic final java.lang.String STATE_BLOCKED - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_ERRORstatic final java.lang.String STATE_ERROR - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_PAUSEDstatic final java.lang.String STATE_PAUSED - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_PAUSED_BLOCKEDstatic final java.lang.String STATE_PAUSED_BLOCKED - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_DELETEDstatic final java.lang.String STATE_DELETED - See Also:
+- Constant Field Values
+ 
+ - 
+STATE_MISFIRED@Deprecated static final java.lang.String STATE_MISFIRED Deprecated.Whether a trigger has misfired is no longer a state, but rather now identified dynamically by whether the trigger's next fire time is more than the misfire threshold time in the past.- See Also:
+- Constant Field Values
+ 
+ - 
+ALL_GROUPS_PAUSEDstatic final java.lang.String ALL_GROUPS_PAUSED - See Also:
+- Constant Field Values
+ 
+ - 
+TTYPE_SIMPLEstatic final java.lang.String TTYPE_SIMPLE Simple Trigger type.- See Also:
+- Constant Field Values
+ 
+ - 
+TTYPE_CRONstatic final java.lang.String TTYPE_CRON Cron Trigger type.- See Also:
+- Constant Field Values
+ 
+ - 
+TTYPE_CAL_INTstatic final java.lang.String TTYPE_CAL_INT Calendar Interval Trigger type.- See Also:
+- Constant Field Values
+ 
+ - 
+TTYPE_DAILY_TIME_INTstatic final java.lang.String TTYPE_DAILY_TIME_INT Daily Time Interval Trigger type.- See Also:
+- Constant Field Values
+ 
+ - 
+TTYPE_BLOBstatic final java.lang.String TTYPE_BLOB A general blob Trigger type.- See Also:
+- Constant Field Values
+ 
+ 
+- 
+ 
+-

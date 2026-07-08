@@ -1,0 +1,101 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/interrupt/JobInterruptMonitorPlugin.html
+TÍTULO: JobInterruptMonitorPlugin (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.TriggerListenerSupport
+- 
+- org.quartz.plugins.interrupt.JobInterruptMonitorPlugin
+ 
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerPlugin,- TriggerListener
+ 
+ public class JobInterruptMonitorPlugin extends TriggerListenerSupport implements SchedulerPlugin This plugin catches the event of job running for a long time (more than the configured max time) and tells the scheduler to "try" interrupting it if enabled.- Author:
+- Rama Chavali
+- See Also:
+- Scheduler.interrupt(JobKey)
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringAUTO_INTERRUPTIBLEstatic java.lang.StringMAX_RUN_TIME
+ - 
+Constructor SummaryConstructors Constructor Description JobInterruptMonitorPlugin()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description longgetDefaultMaxRunTime()protected org.slf4j.LoggergetLog()Get theLoggerjava.lang.StringgetName()Get the name of theTriggerListener.voidinitialize(java.lang.String name, Scheduler scheduler, ClassLoadHelper helper)Called during creation of theSchedulerin order to give theSchedulerPlugina chance to initialize.java.util.concurrent.ScheduledFuturescheduleJobInterruptMonitor(JobKey jobkey, long delay)voidsetDefaultMaxRunTime(long defaultMaxRunTime)voidshutdown()Called in order to inform theSchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.voidstart()Called when the associatedScheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.voidtriggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode)voidtriggerFired(Trigger trigger, JobExecutionContext context)- 
+Methods inherited from class org.quartz.listeners.TriggerListenerSupporttriggerMisfired, vetoJobExecution
+ 
+- 
+ 
+- 
+- 
+- 
+Field Detail- 
+AUTO_INTERRUPTIBLEpublic static final java.lang.String AUTO_INTERRUPTIBLE - See Also:
+- Constant Field Values
+ 
+ - 
+MAX_RUN_TIMEpublic static final java.lang.String MAX_RUN_TIME - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+startpublic void start() Called when the associated Scheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.- Specified by:
+- startin interface- SchedulerPlugin
+ 
+ - 
+shutdownpublic void shutdown() Called in order to inform the SchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.- Specified by:
+- shutdownin interface- SchedulerPlugin
+ 
+ - 
+getLogprotected org.slf4j.Logger getLog() Get theLogger- Overrides:
+- getLogin class- TriggerListenerSupport
+ 
+ - 
+scheduleJobInterruptMonitorpublic java.util.concurrent.ScheduledFuture scheduleJobInterruptMonitor(JobKey jobkey, long delay) 
+ - 
+getDefaultMaxRunTimepublic long getDefaultMaxRunTime() 
+ - 
+setDefaultMaxRunTimepublic void setDefaultMaxRunTime(long defaultMaxRunTime) 
+ - 
+getNamepublic java.lang.String getName() Get the name of the TriggerListener.- Specified by:
+- getNamein interface- TriggerListener
+ 
+ - 
+triggerFiredpublic void triggerFired(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailIt is called before the vetoJobExecution(..)method of this interface.- Specified by:
+- triggerFiredin interface- TriggerListener
+- Overrides:
+- triggerFiredin class- TriggerListenerSupport
+- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ - 
+triggerCompletepublic void triggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode) Called by the SchedulerTriggerJobDetailtriggered(xx)method has been called.- Specified by:
+- triggerCompletein interface- TriggerListener
+- Overrides:
+- triggerCompletein class- TriggerListenerSupport
+- Parameters:
+- trigger- The- Triggerthat was fired.
+- context- The- JobExecutionContextthat was passed to the- Job's- execute(xx)method.
+- triggerInstructionCode- the result of the call on the- Trigger's- triggered(xx)method.
+ 
+ - 
+initializepublic void initialize(java.lang.String name, Scheduler scheduler, ClassLoadHelper helper) throws SchedulerExceptionCalled during creation of the Schedulerin order to give theSchedulerPlugina chance to initialize.At this point, the Scheduler's JobStoreis not yet initialized.If you need direct access your plugin, for example during Jobexecution, you can have this method explicitly put a reference to this plugin in theScheduler'sSchedulerContext.- Specified by:
+- initializein interface- SchedulerPlugin
+- Parameters:
+- name- The name by which the plugin is identified.
+- scheduler- The scheduler to which the plugin is registered.
+- helper- The classLoadHelper the- SchedulerFactoryis actually using
+- Throws:
+- SchedulerConfigException- if there is an error initializing.
+- SchedulerException
+ 
+ 
+- 
+ 
+-

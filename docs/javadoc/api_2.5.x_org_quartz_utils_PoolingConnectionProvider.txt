@@ -1,0 +1,71 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/PoolingConnectionProvider.html
+TÍTULO: PoolingConnectionProvider (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- ConnectionProvider
+ - All Known Implementing Classes:
+- C3p0PoolingConnectionProvider,- HikariCpPoolingConnectionProvider
+ 
+ public interface PoolingConnectionProvider extends ConnectionProvider ConnectionProviders supporting pooling of connections.Implementations must pool connections. - Author:
+- Ludovic Orban
+- See Also:
+- DBConnectionManager,- ConnectionProvider
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringDB_DRIVERThe JDBC database driver.static java.lang.StringDB_MAX_CONNECTIONSThe maximum number of database connections to have in the pool.static java.lang.StringDB_PASSWORDThe database user password.static java.lang.StringDB_URLThe JDBC database URL.static java.lang.StringDB_USERThe database user name.static java.lang.StringDB_VALIDATION_QUERYThe database sql query to execute every time a connection is returned to the pool to ensure that it is still valid.static intDEFAULT_DB_MAX_CONNECTIONSDefault maximum number of database connections in the pool.static java.lang.StringPOOLING_PROVIDERThe pooling provider.static java.lang.StringPOOLING_PROVIDER_C3P0The c3p0 pooling provider.static java.lang.StringPOOLING_PROVIDER_HIKARICPThe Hikari pooling provider.
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description javax.sql.DataSourcegetDataSource()- 
+Methods inherited from interface org.quartz.utils.ConnectionProvidergetConnection, initialize, shutdown
+ 
+- 
+ 
+- 
+- 
+- 
+Field Detail- 
+POOLING_PROVIDERstatic final java.lang.String POOLING_PROVIDER The pooling provider.- See Also:
+- Constant Field Values
+ 
+ - 
+POOLING_PROVIDER_C3P0static final java.lang.String POOLING_PROVIDER_C3P0 The c3p0 pooling provider.- See Also:
+- Constant Field Values
+ 
+ - 
+POOLING_PROVIDER_HIKARICPstatic final java.lang.String POOLING_PROVIDER_HIKARICP The Hikari pooling provider.- See Also:
+- Constant Field Values
+ 
+ - 
+DB_DRIVERstatic final java.lang.String DB_DRIVER The JDBC database driver.- See Also:
+- Constant Field Values
+ 
+ - 
+DB_URLstatic final java.lang.String DB_URL The JDBC database URL.- See Also:
+- Constant Field Values
+ 
+ - 
+DB_USERstatic final java.lang.String DB_USER The database user name.- See Also:
+- Constant Field Values
+ 
+ - 
+DB_PASSWORDstatic final java.lang.String DB_PASSWORD The database user password.- See Also:
+- Constant Field Values
+ 
+ - 
+DB_MAX_CONNECTIONSstatic final java.lang.String DB_MAX_CONNECTIONS The maximum number of database connections to have in the pool. Default is 10.- See Also:
+- Constant Field Values
+ 
+ - 
+DB_VALIDATION_QUERYstatic final java.lang.String DB_VALIDATION_QUERY The database sql query to execute every time a connection is returned to the pool to ensure that it is still valid.- See Also:
+- Constant Field Values
+ 
+ - 
+DEFAULT_DB_MAX_CONNECTIONSstatic final int DEFAULT_DB_MAX_CONNECTIONS Default maximum number of database connections in the pool.- See Also:
+- Constant Field Values
+ 
+ 
+- 
+ 
+-

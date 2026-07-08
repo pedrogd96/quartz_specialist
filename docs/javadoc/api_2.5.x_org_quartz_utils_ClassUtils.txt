@@ -1,0 +1,28 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/ClassUtils.html
+TÍTULO: ClassUtils (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.ClassUtils
+ 
+- 
+ public class ClassUtils extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description ClassUtils()
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static <T extends java.lang.annotation.Annotation>
+ TgetAnnotation(java.lang.Class<?> clazz, java.lang.Class<T> aClazz)static booleanisAnnotationPresent(java.lang.Class<?> clazz, java.lang.Class<? extends java.lang.annotation.Annotation> a)
+ 
+- 
+- 
+- 
+Method Detail- 
+isAnnotationPresentpublic static boolean isAnnotationPresent(java.lang.Class<?> clazz, java.lang.Class<? extends java.lang.annotation.Annotation> a)
+ - 
+getAnnotationpublic static <T extends java.lang.annotation.Annotation> T getAnnotation(java.lang.Class<?> clazz, java.lang.Class<T> aClazz)
+ 
+- 
+ 
+-

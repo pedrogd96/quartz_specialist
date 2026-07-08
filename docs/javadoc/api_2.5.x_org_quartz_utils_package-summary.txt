@@ -1,0 +1,26 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/package-summary.html
+TÍTULO: org.quartz.utils (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+| C3p0PoolingConnectionProvider | 
+ A ConnectionProviderimplementation that creates its own
+ pool of connections. | 
+| CircularLossyQueue<T> | An implementation of a CircularQueue data-structure. | 
+| ClassUtils |  | 
+| DBConnectionManager | 
+ Manages a collection of ConnectionProviders, and provides transparent access
+ to their connections. | 
+| DirtyFlagMap<K,V> | 
+ An implementation of Mapthat wraps anotherMapand flags itself 'dirty' when it is modified. | 
+| HikariCpPoolingConnectionProvider | 
+ A ConnectionProviderimplementation that creates its own
+ pool of connections. | 
+| JNDIConnectionProvider | 
+ A ConnectionProviderthat provides connections from aDataSourcethat is managed by an application server, and made available via JNDI. | 
+| Key<T> | 
+ Object representing a job or trigger key. | 
+| PropertiesParser | 
+ This is an utility class used to parse the properties. | 
+| StringKeyDirtyFlagMap | 
+ An implementation of Mapthat wraps anotherMapand flags itself 'dirty' when it is modified, enforces that all keys are
+ Strings. |

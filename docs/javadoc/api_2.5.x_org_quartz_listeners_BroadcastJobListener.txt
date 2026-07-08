@@ -1,0 +1,70 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/BroadcastJobListener.html
+TÍTULO: BroadcastJobListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.BroadcastJobListener
+ 
+- 
+- All Implemented Interfaces:
+- JobListener
+ 
+ public class BroadcastJobListener extends java.lang.Object implements JobListener Holds a List of references to JobListener instances and broadcasts all events to them (in order).The broadcasting behavior of this listener to delegate listeners may be more convenient than registering all of the listeners directly with the Scheduler, and provides the flexibility of easily changing which listeners get notified. - Author:
+- James House (jhouse AT revolition DOT net)
+- See Also:
+- addListener(org.quartz.JobListener),- removeListener(org.quartz.JobListener),- removeListener(String)
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description BroadcastJobListener(java.lang.String name)Construct an instance with the given name.BroadcastJobListener(java.lang.String name, java.util.List<JobListener> listeners)Construct an instance with the given name, and List of listeners.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddListener(JobListener listener)java.util.List<JobListener>getListeners()java.lang.StringgetName()Get the name of theJobListener.voidjobExecutionVetoed(JobExecutionContext context)voidjobToBeExecuted(JobExecutionContext context)voidjobWasExecuted(JobExecutionContext context, JobExecutionException jobException)booleanremoveListener(java.lang.String listenerName)booleanremoveListener(JobListener listener)
+ 
+- 
+- 
+- 
+Constructor Detail- 
+BroadcastJobListenerpublic BroadcastJobListener(java.lang.String name) Construct an instance with the given name. (Remember to add some delegate listeners!)- Parameters:
+- name- the name of this instance
+ 
+ - 
+BroadcastJobListenerpublic BroadcastJobListener(java.lang.String name, java.util.List<JobListener> listeners)Construct an instance with the given name, and List of listeners.- Parameters:
+- name- the name of this instance
+- listeners- the initial List of JobListeners to broadcast to.
+ 
+ 
+- 
+ - 
+Method Detail- 
+getNamepublic java.lang.String getName() Get the name of the JobListener.- Specified by:
+- getNamein interface- JobListener
+ 
+ - 
+addListenerpublic void addListener(JobListener listener) 
+ - 
+removeListenerpublic boolean removeListener(JobListener listener) 
+ - 
+removeListenerpublic boolean removeListener(java.lang.String listenerName) 
+ - 
+getListenerspublic java.util.List<JobListener> getListeners() 
+ - 
+jobToBeExecutedpublic void jobToBeExecuted(JobExecutionContext context) Called by the SchedulerJobDetailTriggerThis method will not be invoked if the execution of the Job was vetoed by a TriggerListener- Specified by:
+- jobToBeExecutedin interface- JobListener
+- See Also:
+- JobListener.jobExecutionVetoed(JobExecutionContext)
+ 
+ - 
+jobExecutionVetoedpublic void jobExecutionVetoed(JobExecutionContext context) Called by the SchedulerJobDetailTriggerTriggerListener- Specified by:
+- jobExecutionVetoedin interface- JobListener
+- See Also:
+- JobListener.jobToBeExecuted(JobExecutionContext)
+ 
+ - 
+jobWasExecutedpublic void jobWasExecuted(JobExecutionContext context, JobExecutionException jobException) Called by the SchedulerJobDetailTrigger'striggered(xx)method has been called.- Specified by:
+- jobWasExecutedin interface- JobListener
+ 
+ 
+- 
+ 
+-

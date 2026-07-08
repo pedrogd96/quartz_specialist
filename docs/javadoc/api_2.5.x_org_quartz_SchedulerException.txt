@@ -1,0 +1,57 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/SchedulerException.html
+TÍTULO: SchedulerException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ - Direct Known Subclasses:
+- JobExecutionException,- JobExecutionProcessException,- JobPersistenceException,- SchedulerConfigException,- UnableToInterruptJobException
+ 
+ public class SchedulerException extends java.lang.ExceptionBase class for exceptions thrown by the QuartzSchedulerSchedulerExceptions may contain a reference to anotherException, which was the underlying cause of theSchedulerException.- Author:
+- James House
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SchedulerException()SchedulerException(java.lang.String msg)SchedulerException(java.lang.String msg, java.lang.Throwable cause)SchedulerException(java.lang.Throwable cause)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.ThrowablegetUnderlyingException()Return the exception that is the underlying cause of this exception.java.lang.StringtoString()
+ 
+- 
+- 
+- 
+Constructor Detail- 
+SchedulerExceptionpublic SchedulerException() 
+ - 
+SchedulerExceptionpublic SchedulerException(java.lang.String msg) 
+ - 
+SchedulerExceptionpublic SchedulerException(java.lang.Throwable cause) 
+ - 
+SchedulerExceptionpublic SchedulerException(java.lang.String msg, java.lang.Throwable cause)
+ 
+- 
+ - 
+Method Detail- 
+getUnderlyingExceptionpublic java.lang.Throwable getUnderlyingException() Return the exception that is the underlying cause of this exception. This may be used to find more detail about the cause of the error. - Returns:
+- the underlying exception, or nullif there is not one.
+ 
+ - 
+toStringpublic java.lang.String toString() - Overrides:
+- toStringin class- java.lang.Throwable
+ 
+ 
+- 
+ 
+-

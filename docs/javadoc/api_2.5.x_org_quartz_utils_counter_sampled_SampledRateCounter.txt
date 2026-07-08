@@ -1,0 +1,54 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/SampledRateCounter.html
+TÍTULO: SampledRateCounter (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- Counter,- SampledCounter
+ - All Known Implementing Classes:
+- SampledRateCounterImpl
+ 
+ public interface SampledRateCounter extends SampledCounter Interface of a sampled rate counter -- a counter that keeps sampled values of rates- Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voiddecrement(long numerator, long denominator)Decrements the numerator and denominator by the passed valuesvoidincrement(long numerator, long denominator)Increments the numerator and denominator by the passed valuesvoidsetDenominatorValue(long newValue)Sets the value of the denominator to the passed valuevoidsetNumeratorValue(long newValue)Sets the value of the numerator to the passed valuevoidsetValue(long numerator, long denominator)Sets the values of the numerator and denominator to the passed values- 
+Methods inherited from interface org.quartz.utils.counter.Counterdecrement, decrement, getAndSet, getValue, increment, increment, setValue
+ - 
+Methods inherited from interface org.quartz.utils.counter.sampled.SampledCountergetAllSampleValues, getAndReset, getMostRecentSample, shutdown
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+incrementvoid increment(long numerator, long denominator)Increments the numerator and denominator by the passed values- Parameters:
+- numerator-
+- denominator-
+ 
+ - 
+decrementvoid decrement(long numerator, long denominator)Decrements the numerator and denominator by the passed values- Parameters:
+- numerator-
+- denominator-
+ 
+ - 
+setValuevoid setValue(long numerator, long denominator)Sets the values of the numerator and denominator to the passed values- Parameters:
+- numerator-
+- denominator-
+ 
+ - 
+setNumeratorValuevoid setNumeratorValue(long newValue) Sets the value of the numerator to the passed value- Parameters:
+- newValue-
+ 
+ - 
+setDenominatorValuevoid setDenominatorValue(long newValue) Sets the value of the denominator to the passed value- Parameters:
+- newValue-
+ 
+ 
+- 
+ 
+-

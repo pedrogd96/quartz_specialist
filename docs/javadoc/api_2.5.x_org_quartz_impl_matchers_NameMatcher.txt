@@ -1,0 +1,83 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/NameMatcher.html
+TÍTULO: NameMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.StringMatcher<T>
+- 
+- org.quartz.impl.matchers.NameMatcher<T>
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ public class NameMatcher<T extends Key<?>> extends StringMatcher<T> Matches on name (ignores group) property of Keys.- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from class org.quartz.impl.matchers.StringMatcherStringMatcher.StringOperatorName
+ 
+- 
+ - 
+Field Summary- 
+Fields inherited from class org.quartz.impl.matchers.StringMatchercompareTo, compareWith
+ 
+- 
+ - 
+Constructor SummaryConstructors Modifier Constructor Description protectedNameMatcher(java.lang.String compareTo, StringMatcher.StringOperatorName compareWith)
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description protected java.lang.StringgetValue(T key)static NameMatcher<JobKey>jobNameContains(java.lang.String compareTo)Create a NameMatcher that matches job names containing the given string.static NameMatcher<JobKey>jobNameEndsWith(java.lang.String compareTo)Create a NameMatcher that matches job names ending with the given string.static NameMatcher<JobKey>jobNameEquals(java.lang.String compareTo)Create a NameMatcher that matches job names equaling the given string.static NameMatcher<JobKey>jobNameStartsWith(java.lang.String compareTo)Create a NameMatcher that matches job names starting with the given string.static <U extends Key<?>>
+ NameMatcher<U>nameContains(java.lang.String compareTo)Create a NameMatcher that matches names containing the given string.static <U extends Key<?>>
+ NameMatcher<U>nameEndsWith(java.lang.String compareTo)Create a NameMatcher that matches names ending with the given string.static <T extends Key<?>>
+ NameMatcher<T>nameEquals(java.lang.String compareTo)Create a NameMatcher that matches names equaling the given string.static <U extends Key<?>>
+ NameMatcher<U>nameStartsWith(java.lang.String compareTo)Create a NameMatcher that matches names starting with the given string.static NameMatcher<TriggerKey>triggerNameContains(java.lang.String compareTo)Create a NameMatcher that matches trigger names containing the given string.static NameMatcher<TriggerKey>triggerNameEndsWith(java.lang.String compareTo)Create a NameMatcher that matches trigger names ending with the given string.static NameMatcher<TriggerKey>triggerNameEquals(java.lang.String compareTo)Create a NameMatcher that matches trigger names equaling the given string.static NameMatcher<TriggerKey>triggerNameStartsWith(java.lang.String compareTo)Create a NameMatcher that matches trigger names starting with the given string.- 
+Methods inherited from class org.quartz.impl.matchers.StringMatcherequals, getCompareToValue, getCompareWithOperator, hashCode, isMatch
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+NameMatcherprotected NameMatcher(java.lang.String compareTo, StringMatcher.StringOperatorName compareWith)
+ 
+- 
+ - 
+Method Detail- 
+nameEqualspublic static <T extends Key<?>> NameMatcher<T> nameEquals(java.lang.String compareTo) Create a NameMatcher that matches names equaling the given string.
+ - 
+jobNameEqualspublic static NameMatcher<JobKey> jobNameEquals(java.lang.String compareTo) Create a NameMatcher that matches job names equaling the given string.
+ - 
+triggerNameEqualspublic static NameMatcher<TriggerKey> triggerNameEquals(java.lang.String compareTo) Create a NameMatcher that matches trigger names equaling the given string.
+ - 
+nameStartsWithpublic static <U extends Key<?>> NameMatcher<U> nameStartsWith(java.lang.String compareTo) Create a NameMatcher that matches names starting with the given string.
+ - 
+jobNameStartsWithpublic static NameMatcher<JobKey> jobNameStartsWith(java.lang.String compareTo) Create a NameMatcher that matches job names starting with the given string.
+ - 
+triggerNameStartsWithpublic static NameMatcher<TriggerKey> triggerNameStartsWith(java.lang.String compareTo) Create a NameMatcher that matches trigger names starting with the given string.
+ - 
+nameEndsWithpublic static <U extends Key<?>> NameMatcher<U> nameEndsWith(java.lang.String compareTo) Create a NameMatcher that matches names ending with the given string.
+ - 
+jobNameEndsWithpublic static NameMatcher<JobKey> jobNameEndsWith(java.lang.String compareTo) Create a NameMatcher that matches job names ending with the given string.
+ - 
+triggerNameEndsWithpublic static NameMatcher<TriggerKey> triggerNameEndsWith(java.lang.String compareTo) Create a NameMatcher that matches trigger names ending with the given string.
+ - 
+nameContainspublic static <U extends Key<?>> NameMatcher<U> nameContains(java.lang.String compareTo) Create a NameMatcher that matches names containing the given string.
+ - 
+jobNameContainspublic static NameMatcher<JobKey> jobNameContains(java.lang.String compareTo) Create a NameMatcher that matches job names containing the given string.
+ - 
+triggerNameContainspublic static NameMatcher<TriggerKey> triggerNameContains(java.lang.String compareTo) Create a NameMatcher that matches trigger names containing the given string.
+ - 
+getValueprotected java.lang.String getValue(T key) - Specified by:
+- getValuein class- StringMatcher<T extends Key<?>>
+ 
+ 
+- 
+ 
+-

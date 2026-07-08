@@ -1,0 +1,86 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/SampledCounterImpl.html
+TÍTULO: SampledCounterImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.CounterImpl
+- 
+- org.quartz.utils.counter.sampled.SampledCounterImpl
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Counter,- SampledCounter
+ - Direct Known Subclasses:
+- SampledRateCounterImpl
+ 
+ public class SampledCounterImpl extends CounterImpl implements SampledCounter - Since:
+- 1.7
+- Author:
+- Abhishek Sanoujam
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected CircularLossyQueue<TimeStampedCounterValue>historyThe history of this counterprotected booleanresetOnSampleShould the counter reset on each sample?
+ - 
+Constructor SummaryConstructors Constructor Description SampledCounterImpl(SampledCounterConfig config)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description TimeStampedCounterValue[]getAllSampleValues()Returns all samples in historylonggetAndReset()Returns the current value of the counter and resets it to 0longgetIntervalMillis()Returns the sampling thread interval in millisTimeStampedCounterValuegetMostRecentSample()Returns the most recent sampled valuejava.util.TimerTaskgetTimerTask()Returns the timer task for this sampled countervoidshutdown()Shutdown this counter- 
+Methods inherited from class org.quartz.utils.counter.CounterImpldecrement, decrement, getAndSet, getValue, increment, increment, setValue
+ 
+- 
+ 
+- 
+- 
+- 
+Field Detail- 
+historyprotected final CircularLossyQueue<TimeStampedCounterValue> history The history of this counter
+ - 
+resetOnSampleprotected final boolean resetOnSample Should the counter reset on each sample?
+ 
+- 
+ - 
+Constructor Detail- 
+SampledCounterImplpublic SampledCounterImpl(SampledCounterConfig config) - Parameters:
+- config-
+ 
+ 
+- 
+ - 
+Method Detail- 
+getMostRecentSamplepublic TimeStampedCounterValue getMostRecentSample() Returns the most recent sampled value- Specified by:
+- getMostRecentSamplein interface- SampledCounter
+- Returns:
+- Value of the most recent sampled value
+ 
+ - 
+getAllSampleValuespublic TimeStampedCounterValue[] getAllSampleValues() Returns all samples in history- Specified by:
+- getAllSampleValuesin interface- SampledCounter
+- Returns:
+- An array containing the TimeStampedCounterValue's
+ 
+ - 
+shutdownpublic void shutdown() Shutdown this counter- Specified by:
+- shutdownin interface- SampledCounter
+ 
+ - 
+getTimerTaskpublic java.util.TimerTask getTimerTask() Returns the timer task for this sampled counter- Returns:
+- the timer task for this sampled counter
+ 
+ - 
+getIntervalMillispublic long getIntervalMillis() Returns the sampling thread interval in millis- Returns:
+- the sampling thread interval in millis
+ 
+ - 
+getAndResetpublic long getAndReset() Returns the current value of the counter and resets it to 0- Specified by:
+- getAndResetin interface- SampledCounter
+- Returns:
+- current value of the counter
+ 
+ 
+- 
+ 
+-

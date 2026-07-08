@@ -1,0 +1,63 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/SchedulerPluginWithUserTransactionSupport.html
+TÍTULO: SchedulerPluginWithUserTransactionSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.plugins.SchedulerPluginWithUserTransactionSupport
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerPlugin
+ - Direct Known Subclasses:
+- XMLSchedulingDataProcessorPlugin
+ 
+ public abstract class SchedulerPluginWithUserTransactionSupport extends java.lang.Object implements SchedulerPlugin Base class for plugins that wish to support having their start and shutdown methods run within aUserTransaction. This is often necessary if using the JobStoreCMT and the plugin interacts with jobs/triggers.The subclass should implement start(UserTransaction) and shutdown(UserTransaction). The UserTransactionwill be non-null if property wrapInUserTransaction is set to true.For convenience, this base class also provides an initialize() implementation which saves the scheduler and plugin name, as well as getLog() for logging. 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SchedulerPluginWithUserTransactionSupport()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected org.slf4j.LoggergetLog()Get the commons Logger for this class.protected java.lang.StringgetName()Get the name of this plugin.protected SchedulergetScheduler()Get this plugin'sScheduler.booleangetWrapInUserTransaction()Wrap the start() and shutdown() methods in a UserTransaction.voidinitialize(java.lang.String pname, Scheduler sched)voidsetWrapInUserTransaction(boolean wrapInUserTransaction)Wrap the start() and shutdown() methods in a UserTransaction.voidshutdown()Based on the value of wrapInUserTransaction, wraps the call to shutdown(UserTransaction) in a UserTransaction.protected voidshutdown(jakarta.transaction.UserTransaction userTransaction)Called in order to inform theSchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.voidstart()Based on the value of wrapInUserTransaction, wraps the call to start(UserTransaction) in a UserTransaction.protected voidstart(jakarta.transaction.UserTransaction userTransaction)Called when the associatedScheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.- 
+Methods inherited from class java.lang.Objectclone, equals, finalize, getClass, hashCode, notify, notifyAll, toString, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.spi.SchedulerPlugininitialize
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+startprotected void start(jakarta.transaction.UserTransaction userTransaction) Called when the associated Scheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.If UserTransaction is not null, the plugin can call setRollbackOnly() on it to signal that the wrapped transaction should rollback. - Parameters:
+- userTransaction- The UserTransaction object used to provide a transaction around the start() operation. It will be null if wrapInUserTransaction is false or if the transaction failed to be started.
+ 
+ - 
+shutdownprotected void shutdown(jakarta.transaction.UserTransaction userTransaction) Called in order to inform the SchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.If UserTransaction is not null, the plugin can call setRollbackOnly() on it to signal that the wrapped transaction should rollback. - Parameters:
+- userTransaction- The UserTransaction object used to provide a transaction around the shutdown() operation. It will be null if wrapInUserTransaction is false or if the transaction failed to be started.
+ 
+ - 
+getLogprotected org.slf4j.Logger getLog() Get the commons Logger for this class.
+ - 
+getNameprotected java.lang.String getName() Get the name of this plugin. Set as part of initialize().
+ - 
+getSchedulerprotected Scheduler getScheduler() Get this plugin'sScheduler. Set as part of initialize().
+ - 
+initializepublic void initialize(java.lang.String pname, Scheduler sched) throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+getWrapInUserTransactionpublic boolean getWrapInUserTransaction() Wrap the start() and shutdown() methods in a UserTransaction. This is necessary for some plugins if using the JobStoreCMT.
+ - 
+setWrapInUserTransactionpublic void setWrapInUserTransaction(boolean wrapInUserTransaction) Wrap the start() and shutdown() methods in a UserTransaction. This is necessary for some plugins if using the JobStoreCMT.
+ - 
+startpublic void start() Based on the value of wrapInUserTransaction, wraps the call to start(UserTransaction) in a UserTransaction.- Specified by:
+- startin interface- SchedulerPlugin
+ 
+ - 
+shutdownpublic void shutdown() Based on the value of wrapInUserTransaction, wraps the call to shutdown(UserTransaction) in a UserTransaction.- Specified by:
+- shutdownin interface- SchedulerPlugin
+ 
+ 
+- 
+ 
+-

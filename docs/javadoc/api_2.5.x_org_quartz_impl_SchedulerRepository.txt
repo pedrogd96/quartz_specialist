@@ -1,0 +1,35 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/SchedulerRepository.html
+TÍTULO: SchedulerRepository (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.SchedulerRepository
+ 
+- 
+ public class SchedulerRepository extends java.lang.ObjectHolds references to Scheduler instances - ensuring uniqueness, and preventing garbage collection, and allowing 'global' lookups - all within a ClassLoader space. - Author:
+- James House
+ 
+- 
+- 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description voidbind(Scheduler sched)static SchedulerRepositorygetInstance()Schedulerlookup(java.lang.String schedName)java.util.Collection<Scheduler>lookupAll()booleanremove(java.lang.String schedName)
+ 
+- 
+- 
+- 
+Method Detail- 
+getInstancepublic static SchedulerRepository getInstance() 
+ - 
+bindpublic void bind(Scheduler sched) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+removepublic boolean remove(java.lang.String schedName) 
+ - 
+lookuppublic Scheduler lookup(java.lang.String schedName) 
+ - 
+lookupAllpublic java.util.Collection<Scheduler> lookupAll() 
+ 
+- 
+ 
+-

@@ -1,0 +1,407 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/simpl/RAMJobStore.html
+TÍTULO: RAMJobStore (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.simpl.RAMJobStore
+ 
+- 
+- All Implemented Interfaces:
+- JobStore
+ 
+ public class RAMJobStore extends java.lang.Object implements JobStore This class implements a JobStoreAs you should know, the ramification of this is that access is extremely fast, but the data is completely volatile - therefore this JobStoreshould not be used if true persistence between program shutdowns is required.- Author:
+- James House, Sharada Jambula, Eric Mueller
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected java.util.HashSet<JobKey>blockedJobsprotected java.util.HashMap<java.lang.String,Calendar>calendarsByNameprotected java.util.HashMap<java.lang.String,java.util.HashMap<JobKey,org.quartz.simpl.JobWrapper>>jobsByGroupprotected java.util.HashMap<JobKey,org.quartz.simpl.JobWrapper>jobsByKeyprotected java.lang.Objectlockprotected longmisfireThresholdprotected java.util.HashSet<java.lang.String>pausedJobGroupsprotected java.util.HashSet<java.lang.String>pausedTriggerGroupsprotected SchedulerSignalersignalerprotected java.util.TreeSet<org.quartz.simpl.TriggerWrapper>timeTriggersprotected java.util.HashMap<java.lang.String,java.util.HashMap<TriggerKey,org.quartz.simpl.TriggerWrapper>>triggersByGroupprotected java.util.Map<JobKey,java.util.List<org.quartz.simpl.TriggerWrapper>>triggersByJobprotected java.util.HashMap<TriggerKey,org.quartz.simpl.TriggerWrapper>triggersByKey
+ - 
+Constructor SummaryConstructors Constructor Description RAMJobStore()Create a newRAMJobStore.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.util.List<OperableTrigger>acquireNextTriggers(long noLaterThan, int maxCount, long timeWindow)Get a handle to the next trigger to be fired, and mark it as 'reserved' by the calling scheduler.protected booleanapplyMisfire(org.quartz.simpl.TriggerWrapper tw)booleancheckExists(JobKey jobKey)booleancheckExists(TriggerKey triggerKey)voidclearAllSchedulingData()longgetAcquireRetryDelay(int failureCount)Get the amount of time (in ms) to wait when accessing this job store repeatedly fails.java.util.List<java.lang.String>getCalendarNames()longgetEstimatedTimeToReleaseAndAcquireTrigger()How long (in milliseconds) theJobStoreimplementation estimates that it will take to release a trigger and acquire a new one.protected java.lang.StringgetFiredTriggerRecordId()java.util.List<java.lang.String>getJobGroupNames()java.util.Set<JobKey>getJobKeys(GroupMatcher<JobKey> matcher)protected org.slf4j.LoggergetLog()longgetMisfireThreshold()intgetNumberOfCalendars()intgetNumberOfJobs()intgetNumberOfTriggers()java.util.Set<java.lang.String>getPausedTriggerGroups()java.util.List<java.lang.String>getTriggerGroupNames()java.util.Set<TriggerKey>getTriggerKeys(GroupMatcher<TriggerKey> matcher)java.util.List<OperableTrigger>getTriggersForJob(JobKey jobKey)Get all of the Triggers that are associated to the given Job.Trigger.TriggerStategetTriggerState(TriggerKey triggerKey)protected java.util.ArrayList<org.quartz.simpl.TriggerWrapper>getTriggerWrappersForCalendar(java.lang.String calName)protected java.util.ArrayList<org.quartz.simpl.TriggerWrapper>getTriggerWrappersForJob(JobKey jobKey)voidinitialize(ClassLoadHelper loadHelper, SchedulerSignaler schedSignaler)Called by the QuartzScheduler before theJobStoreis used, in order to give the it a chance to initialize.booleanisClustered()Whether or not theJobStoreimplementation is clustered.voidpauseAll()Pause all triggers - equivalent of callingpauseTriggerGroup(group)on every group.voidpauseJob(JobKey jobKey)java.util.List<java.lang.String>pauseJobs(GroupMatcher<JobKey> matcher)voidpauseTrigger(TriggerKey triggerKey)java.util.List<java.lang.String>pauseTriggers(GroupMatcher<TriggerKey> matcher)protected java.lang.StringpeekTriggers()voidreleaseAcquiredTrigger(OperableTrigger trigger)Inform theJobStorethat the scheduler no longer plans to fire the givenTrigger, that it had previously acquired (reserved).booleanremoveCalendar(java.lang.String calName)booleanremoveJob(JobKey jobKey)booleanremoveJobs(java.util.List<JobKey> jobKeys)booleanremoveTrigger(TriggerKey triggerKey)booleanremoveTriggers(java.util.List<TriggerKey> triggerKeys)booleanreplaceTrigger(TriggerKey triggerKey, OperableTrigger newTrigger)voidresetTriggerFromErrorState(TriggerKey triggerKey)voidresumeAll()Resume (un-pause) all triggers - equivalent of callingresumeTriggerGroup(group)on every group.voidresumeJob(JobKey jobKey)java.util.Collection<java.lang.String>resumeJobs(GroupMatcher<JobKey> matcher)voidresumeTrigger(TriggerKey triggerKey)java.util.List<java.lang.String>resumeTriggers(GroupMatcher<TriggerKey> matcher)CalendarretrieveCalendar(java.lang.String calName)JobDetailretrieveJob(JobKey jobKey)OperableTriggerretrieveTrigger(TriggerKey triggerKey)voidschedulerPaused()Called by the QuartzScheduler to inform theJobStorethat the scheduler has been paused.voidschedulerResumed()Called by the QuartzScheduler to inform theJobStorethat the scheduler has resumed after being paused.voidschedulerStarted()Called by the QuartzScheduler to inform theJobStorethat the scheduler has started.protected voidsetAllTriggersOfJobToState(JobKey jobKey, int state)voidsetInstanceId(java.lang.String schedInstId)Inform theJobStoreof the Scheduler instance's Id, prior to initialize being invoked.voidsetInstanceName(java.lang.String schedName)Inform theJobStoreof the Scheduler instance's name, prior to initialize being invoked.voidsetMisfireThreshold(long misfireThreshold)The number of milliseconds by which a trigger must have missed its next-fire-time, in order for it to be considered "misfired" and thus have its misfire instruction applied.voidsetThreadPoolSize(int poolSize)Tells the JobStore the pool size used to execute jobsvoidshutdown()Called by the QuartzScheduler to inform theJobStorethat it should free up all of it's resources because the scheduler is shutting down.voidstoreCalendar(java.lang.String name, Calendar calendar, boolean replaceExisting, boolean updateTriggers)voidstoreJob(JobDetail newJob, boolean replaceExisting)voidstoreJobAndTrigger(JobDetail newJob, OperableTrigger newTrigger)voidstoreJobsAndTriggers(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace)voidstoreTrigger(OperableTrigger newTrigger, boolean replaceExisting)booleansupportsPersistence()voidtriggeredJobComplete(OperableTrigger trigger, JobDetail jobDetail, Trigger.CompletedExecutionInstruction triggerInstCode)Inform theJobStorethat the scheduler has completed the firing of the givenTrigger(and the execution its associatedJob), and that theJobDataMapJobDetailshould be updated if theJobis stateful.java.util.List<TriggerFiredResult>triggersFired(java.util.List<OperableTrigger> firedTriggers)Inform theJobStorethat the scheduler is now firing the givenTrigger(executing its associatedJob), that it had previously acquired (reserved).
+ 
+- 
+- 
+- 
+Field Detail- 
+jobsByKeyprotected final java.util.HashMap<JobKey,org.quartz.simpl.JobWrapper> jobsByKey 
+ - 
+triggersByKeyprotected final java.util.HashMap<TriggerKey,org.quartz.simpl.TriggerWrapper> triggersByKey 
+ - 
+jobsByGroupprotected final java.util.HashMap<java.lang.String,java.util.HashMap<JobKey,org.quartz.simpl.JobWrapper>> jobsByGroup 
+ - 
+triggersByGroupprotected final java.util.HashMap<java.lang.String,java.util.HashMap<TriggerKey,org.quartz.simpl.TriggerWrapper>> triggersByGroup 
+ - 
+timeTriggersprotected final java.util.TreeSet<org.quartz.simpl.TriggerWrapper> timeTriggers 
+ - 
+calendarsByNameprotected final java.util.HashMap<java.lang.String,Calendar> calendarsByName 
+ - 
+triggersByJobprotected final java.util.Map<JobKey,java.util.List<org.quartz.simpl.TriggerWrapper>> triggersByJob 
+ - 
+lockprotected final java.lang.Object lock 
+ - 
+pausedTriggerGroupsprotected final java.util.HashSet<java.lang.String> pausedTriggerGroups 
+ - 
+pausedJobGroupsprotected final java.util.HashSet<java.lang.String> pausedJobGroups 
+ - 
+blockedJobsprotected final java.util.HashSet<JobKey> blockedJobs 
+ - 
+misfireThresholdprotected long misfireThreshold 
+ - 
+signalerprotected SchedulerSignaler signaler 
+ 
+- 
+ - 
+Method Detail- 
+getLogprotected org.slf4j.Logger getLog() 
+ - 
+initializepublic void initialize(ClassLoadHelper loadHelper, SchedulerSignaler schedSignaler) Called by the QuartzScheduler before the JobStoreis used, in order to give the it a chance to initialize.- Specified by:
+- initializein interface- JobStore
+ 
+ - 
+schedulerStartedpublic void schedulerStarted() Called by the QuartzScheduler to inform theJobStorethat the scheduler has started.- Specified by:
+- schedulerStartedin interface- JobStore
+ 
+ - 
+schedulerPausedpublic void schedulerPaused() Called by the QuartzScheduler to inform theJobStorethat the scheduler has been paused.- Specified by:
+- schedulerPausedin interface- JobStore
+ 
+ - 
+schedulerResumedpublic void schedulerResumed() Called by the QuartzScheduler to inform theJobStorethat the scheduler has resumed after being paused.- Specified by:
+- schedulerResumedin interface- JobStore
+ 
+ - 
+getMisfireThresholdpublic long getMisfireThreshold() 
+ - 
+setMisfireThresholdpublic void setMisfireThreshold(long misfireThreshold) The number of milliseconds by which a trigger must have missed its next-fire-time, in order for it to be considered "misfired" and thus have its misfire instruction applied.- Parameters:
+- misfireThreshold- the new misfire threshold
+ 
+ - 
+shutdownpublic void shutdown() Called by the QuartzScheduler to inform the JobStorethat it should free up all of it's resources because the scheduler is shutting down.
+ - 
+supportsPersistencepublic boolean supportsPersistence() - Specified by:
+- supportsPersistencein interface- JobStore
+ 
+ - 
+clearAllSchedulingDatapublic void clearAllSchedulingData() throws JobPersistenceException- Specified by:
+- clearAllSchedulingDatain interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+storeJobAndTriggerpublic void storeJobAndTrigger(JobDetail newJob, OperableTrigger newTrigger) throws JobPersistenceException - Specified by:
+- storeJobAndTriggerin interface- JobStore
+- Parameters:
+- newJob- The- JobDetailto be stored.
+- newTrigger- The- Triggerto be stored.
+- Throws:
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists.
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists.
+- JobPersistenceException
+ 
+ - 
+storeJobpublic void storeJob(JobDetail newJob, boolean replaceExisting) throws ObjectAlreadyExistsException - Specified by:
+- storeJobin interface- JobStore
+- Parameters:
+- newJob- The- Jobto be stored.
+- replaceExisting- If- true, any- Jobexisting in the- JobStorewith the same name and group should be over-written.
+- Throws:
+- ObjectAlreadyExistsException- if a- Jobwith the same name/group already exists, and replaceExisting is set to false.
+ 
+ - 
+removeJobpublic boolean removeJob(JobKey jobKey) 
+ - 
+removeJobspublic boolean removeJobs(java.util.List<JobKey> jobKeys) throws JobPersistenceException - Specified by:
+- removeJobsin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+removeTriggerspublic boolean removeTriggers(java.util.List<TriggerKey> triggerKeys) throws JobPersistenceException - Specified by:
+- removeTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+storeJobsAndTriggerspublic void storeJobsAndTriggers(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace) throws JobPersistenceException - Specified by:
+- storeJobsAndTriggersin interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+storeTriggerpublic void storeTrigger(OperableTrigger newTrigger, boolean replaceExisting) throws JobPersistenceException - Specified by:
+- storeTriggerin interface- JobStore
+- Parameters:
+- newTrigger- The- Triggerto be stored.
+- replaceExisting- If- true, any- Triggerexisting in the- JobStorewith the same name and group should be over-written.
+- Throws:
+- ObjectAlreadyExistsException- if a- Triggerwith the same name/group already exists, and replaceExisting is set to false.
+- ObjectAlreadyExistsException- if a- Triggerwith the same name/group already exists, and replaceExisting is set to false.
+- JobPersistenceException
+- See Also:
+- pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+removeTriggerpublic boolean removeTrigger(TriggerKey triggerKey) - Specified by:
+- removeTriggerin interface- JobStore
+- Returns:
+- trueif a- Triggerwith the given name and group was found and removed from the store.
+ 
+ - 
+replaceTriggerpublic boolean replaceTrigger(TriggerKey triggerKey, OperableTrigger newTrigger) throws JobPersistenceException Remove (delete) theTrigger- Specified by:
+- replaceTriggerin interface- JobStore
+- newTrigger- The new- Triggerto be stored.
+- Returns:
+- trueif a- Triggerwith the given name and group was found and removed from the store.
+- Throws:
+- JobPersistenceException
+- See Also:
+- JobStore.replaceTrigger(TriggerKey triggerKey, OperableTrigger newTrigger)
+ 
+ - 
+retrieveJob- Specified by:
+- retrieveJobin interface- JobStore
+- Returns:
+- The desired Job, or null if there is no match.
+ 
+ - 
+retrieveTriggerpublic OperableTrigger retrieveTrigger(TriggerKey triggerKey) - Specified by:
+- retrieveTriggerin interface- JobStore
+- Returns:
+- The desired Trigger, or null if there is no match.
+ 
+ - 
+checkExistspublic boolean checkExists(JobKey jobKey) throws JobPersistenceException - Specified by:
+- checkExistsin interface- JobStore
+- Parameters:
+- jobKey- the identifier to check for
+- Returns:
+- true if a Job exists with the given identifier
+- Throws:
+- JobPersistenceException
+ 
+ - 
+checkExistspublic boolean checkExists(TriggerKey triggerKey) throws JobPersistenceException - Specified by:
+- checkExistsin interface- JobStore
+- Parameters:
+- triggerKey- the identifier to check for
+- Returns:
+- true if a Trigger exists with the given identifier
+- Throws:
+- JobPersistenceException
+ 
+ - 
+getTriggerStatepublic Trigger.TriggerState getTriggerState(TriggerKey triggerKey) throws JobPersistenceException - Specified by:
+- getTriggerStatein interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- Trigger.TriggerState.NORMAL,- Trigger.TriggerState.PAUSED,- Trigger.TriggerState.COMPLETE,- Trigger.TriggerState.ERROR,- Trigger.TriggerState.BLOCKED,- Trigger.TriggerState.NONE
+ 
+ - 
+resetTriggerFromErrorStatepublic void resetTriggerFromErrorState(TriggerKey triggerKey) throws JobPersistenceException Reset the current state of the identifiedTriggerTrigger.TriggerState.ERRORtoTrigger.TriggerState.NORMALorTrigger.TriggerState.PAUSEDas appropriate.Only affects triggers that are in ERROR state - if identified trigger is not in that state then the result is a no-op. The result will be the trigger returning to the normal, waiting to be fired state, unless the trigger's group has been paused, in which case it will go into the PAUSED state. - Specified by:
+- resetTriggerFromErrorStatein interface- JobStore
+- Throws:
+- JobPersistenceException
+ 
+ - 
+storeCalendarpublic void storeCalendar(java.lang.String name, Calendar calendar, boolean replaceExisting, boolean updateTriggers) throws ObjectAlreadyExistsException- Specified by:
+- storeCalendarin interface- JobStore
+- Parameters:
+- calendar- The- Calendarto be stored.
+- replaceExisting- If- true, any- Calendarexisting in the- JobStorewith the same name and group should be over-written.
+- updateTriggers- If- true, any- Triggers existing in the- JobStorethat reference an existing Calendar with the same name with have their next fire time re-computed with the new- Calendar.
+- Throws:
+- ObjectAlreadyExistsException- if a- Calendarwith the same name already exists, and replaceExisting is set to false.
+ 
+ - 
+removeCalendarpublic boolean removeCalendar(java.lang.String calName) throws JobPersistenceExceptionRemove (delete) the CalendarIf removal of the *Calendarwould result inTriggers pointing to nonexistent calendars, then aJobPersistenceExceptionwill be thrown.- Specified by:
+- removeCalendarin interface- JobStore
+- Parameters:
+- calName- The name of the- Calendarto be removed.
+- Returns:
+- trueif a- Calendarwith the given name was found and removed from the store.
+- Throws:
+- JobPersistenceException
+ 
+ - 
+retrieveCalendarpublic Calendar retrieveCalendar(java.lang.String calName) - Specified by:
+- retrieveCalendarin interface- JobStore
+- Parameters:
+- calName- The name of the- Calendarto be retrieved.
+- Returns:
+- The desired Calendar, or null if there is no match.
+ 
+ - 
+getNumberOfJobspublic int getNumberOfJobs() - Specified by:
+- getNumberOfJobsin interface- JobStore
+ 
+ - 
+getNumberOfTriggerspublic int getNumberOfTriggers() - Specified by:
+- getNumberOfTriggersin interface- JobStore
+ 
+ - 
+getNumberOfCalendarspublic int getNumberOfCalendars() - Specified by:
+- getNumberOfCalendarsin interface- JobStore
+ 
+ - 
+getJobKeyspublic java.util.Set<JobKey> getJobKeys(GroupMatcher<JobKey> matcher) - Specified by:
+- getJobKeysin interface- JobStore
+ 
+ - 
+getCalendarNamespublic java.util.List<java.lang.String> getCalendarNames() Get the names of all of the CalendarJobStore.If there are no Calendars in the given group name, the result should be a zero-length array (not null).- Specified by:
+- getCalendarNamesin interface- JobStore
+ 
+ - 
+getTriggerKeyspublic java.util.Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) - Specified by:
+- getTriggerKeysin interface- JobStore
+ 
+ - 
+getJobGroupNamespublic java.util.List<java.lang.String> getJobGroupNames() - Specified by:
+- getJobGroupNamesin interface- JobStore
+ 
+ - 
+getTriggerGroupNamespublic java.util.List<java.lang.String> getTriggerGroupNames() - Specified by:
+- getTriggerGroupNamesin interface- JobStore
+ 
+ - 
+getTriggersForJobpublic java.util.List<OperableTrigger> getTriggersForJob(JobKey jobKey) Get all of the Triggers that are associated to the given Job. If there are no matches, a zero-length array should be returned. - Specified by:
+- getTriggersForJobin interface- JobStore
+ 
+ - 
+getTriggerWrappersForJobprotected java.util.ArrayList<org.quartz.simpl.TriggerWrapper> getTriggerWrappersForJob(JobKey jobKey) 
+ - 
+getTriggerWrappersForCalendarprotected java.util.ArrayList<org.quartz.simpl.TriggerWrapper> getTriggerWrappersForCalendar(java.lang.String calName) 
+ - 
+pauseTriggerpublic void pauseTrigger(TriggerKey triggerKey) - Specified by:
+- pauseTriggerin interface- JobStore
+- See Also:
+- JobStore.resumeTrigger(TriggerKey)
+ 
+ - 
+pauseTriggerspublic java.util.List<java.lang.String> pauseTriggers(GroupMatcher<TriggerKey> matcher) Pause all of the known TriggersThe JobStore should "remember" the groups paused, and impose the pause on any new triggers that are added to one of these groups while the group is paused. - Specified by:
+- pauseTriggersin interface- JobStore
+- See Also:
+- JobStore.resumeTriggers(GroupMatcher)
+ 
+ - 
+pauseJobpublic void pauseJob(JobKey jobKey) - Specified by:
+- pauseJobin interface- JobStore
+- See Also:
+- JobStore.resumeJob(JobKey)
+ 
+ - 
+pauseJobspublic java.util.List<java.lang.String> pauseJobs(GroupMatcher<JobKey> matcher) Pause all of the JobDetailsTriggers.The JobStore should "remember" that the group is paused, and impose the pause on any new jobs that are added to the group while the group is paused. - Specified by:
+- pauseJobsin interface- JobStore
+- See Also:
+- JobStore.resumeJobs(GroupMatcher)
+ 
+ - 
+resumeTriggerpublic void resumeTrigger(TriggerKey triggerKey) Resume (un-pause) the TriggerIf the Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeTriggerin interface- JobStore
+- See Also:
+- JobStore.pauseTrigger(TriggerKey)
+ 
+ - 
+resumeTriggerspublic java.util.List<java.lang.String> resumeTriggers(GroupMatcher<TriggerKey> matcher) Resume (un-pause) all of the TriggersIf any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeTriggersin interface- JobStore
+- See Also:
+- JobStore.pauseTriggers(GroupMatcher)
+ 
+ - 
+resumeJobpublic void resumeJob(JobKey jobKey) Resume (un-pause) the JobDetailIf any of the Job'sTriggers missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeJobin interface- JobStore
+- See Also:
+- JobStore.pauseJob(JobKey)
+ 
+ - 
+resumeJobspublic java.util.Collection<java.lang.String> resumeJobs(GroupMatcher<JobKey> matcher) Resume (un-pause) all of the JobDetailsIf any of the Jobs hadTriggers that missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeJobsin interface- JobStore
+- See Also:
+- JobStore.pauseJobs(GroupMatcher)
+ 
+ - 
+pauseAllpublic void pauseAll() Pause all triggers - equivalent of calling pauseTriggerGroup(group)on every group.When resumeAll()is called (to un-pause), trigger misfire instructions WILL be applied.- Specified by:
+- pauseAllin interface- JobStore
+- See Also:
+- resumeAll(),- pauseTrigger(org.quartz.TriggerKey),- pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+resumeAllpublic void resumeAll() Resume (un-pause) all triggers - equivalent of calling resumeTriggerGroup(group)on every group.If any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeAllin interface- JobStore
+- See Also:
+- pauseAll()
+ 
+ - 
+applyMisfireprotected boolean applyMisfire(org.quartz.simpl.TriggerWrapper tw) 
+ - 
+getFiredTriggerRecordIdprotected java.lang.String getFiredTriggerRecordId() 
+ - 
+acquireNextTriggerspublic java.util.List<OperableTrigger> acquireNextTriggers(long noLaterThan, int maxCount, long timeWindow) Get a handle to the next trigger to be fired, and mark it as 'reserved' by the calling scheduler. - Specified by:
+- acquireNextTriggersin interface- JobStore
+- Parameters:
+- noLaterThan- If > 0, the JobStore should only return a Trigger that will fire no later than the time represented in this value as milliseconds.
+- See Also:
+- releaseAcquiredTrigger(OperableTrigger)
+ 
+ - 
+releaseAcquiredTriggerpublic void releaseAcquiredTrigger(OperableTrigger trigger) Inform the JobStorethat the scheduler no longer plans to fire the givenTrigger, that it had previously acquired (reserved).- Specified by:
+- releaseAcquiredTriggerin interface- JobStore
+ 
+ - 
+triggersFiredpublic java.util.List<TriggerFiredResult> triggersFired(java.util.List<OperableTrigger> firedTriggers) Inform the JobStorethat the scheduler is now firing the givenTrigger(executing its associatedJob), that it had previously acquired (reserved).- Specified by:
+- triggersFiredin interface- JobStore
+- Returns:
+- may return null if all the triggers or their calendars no longer exist, or if the trigger was not successfully put into the 'executing' state. Preference is to return an empty list if none of the triggers could be fired.
+ 
+ - 
+triggeredJobCompletepublic void triggeredJobComplete(OperableTrigger trigger, JobDetail jobDetail, Trigger.CompletedExecutionInstruction triggerInstCode) Inform the JobStorethat the scheduler has completed the firing of the givenTrigger(and the execution its associatedJob), and that theJobDataMapJobDetailshould be updated if theJobis stateful.- Specified by:
+- triggeredJobCompletein interface- JobStore
+ 
+ - 
+getAcquireRetryDelaypublic long getAcquireRetryDelay(int failureCount) Get the amount of time (in ms) to wait when accessing this job store repeatedly fails. Called by the executor thread(s) when calls toJobStore.acquireNextTriggers(long, int, long)fail more than once in succession, and the thread thus wants to wait a bit before trying again, to not consume 100% CPU, write huge amounts of errors into logs, etc. in cases like the DB being offline/restarting. The delay returned by implementations should be between 20 and 600000 milliseconds.- Specified by:
+- getAcquireRetryDelayin interface- JobStore
+- Parameters:
+- failureCount- the number of successive failures seen so far
+- Returns:
+- the time (in milliseconds) to wait before trying again
+ 
+ - 
+setAllTriggersOfJobToStateprotected void setAllTriggersOfJobToState(JobKey jobKey, int state) 
+ - 
+peekTriggersprotected java.lang.String peekTriggers() 
+ - 
+getPausedTriggerGroupspublic java.util.Set<java.lang.String> getPausedTriggerGroups() throws JobPersistenceException- Specified by:
+- getPausedTriggerGroupsin interface- JobStore
+- Throws:
+- JobPersistenceException
+- See Also:
+- JobStore.getPausedTriggerGroups()
+ 
+ - 
+setInstanceIdpublic void setInstanceId(java.lang.String schedInstId) Inform theJobStoreof the Scheduler instance's Id, prior to initialize being invoked.- Specified by:
+- setInstanceIdin interface- JobStore
+ 
+ - 
+setInstanceNamepublic void setInstanceName(java.lang.String schedName) Inform theJobStoreof the Scheduler instance's name, prior to initialize being invoked.- Specified by:
+- setInstanceNamein interface- JobStore
+ 
+ - 
+setThreadPoolSizepublic void setThreadPoolSize(int poolSize) Tells the JobStore the pool size used to execute jobs- Specified by:
+- setThreadPoolSizein interface- JobStore
+- Parameters:
+- poolSize- amount of threads allocated for job execution
+ 
+ - 
+getEstimatedTimeToReleaseAndAcquireTriggerpublic long getEstimatedTimeToReleaseAndAcquireTrigger() How long (in milliseconds) theJobStoreimplementation estimates that it will take to release a trigger and acquire a new one.- Specified by:
+- getEstimatedTimeToReleaseAndAcquireTriggerin interface- JobStore
+ 
+ - 
+isClusteredpublic boolean isClustered() Whether or not theJobStoreimplementation is clustered.- Specified by:
+- isClusteredin interface- JobStore
+ 
+ 
+- 
+ 
+-

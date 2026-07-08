@@ -1,0 +1,15 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/xml/package-tree.html
+TÍTULO: org.quartz.xml Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- java.lang.Throwable (implements java.io.Serializable)
+- java.lang.Exception
+- org.quartz.xml.ValidationException
+ 
+ 
+- java.lang.Exception
+- org.quartz.xml.XMLSchedulingDataProcessor (implements org.xml.sax.ErrorHandler)
+ 
+- java.lang.Throwable (implements java.io.Serializable)

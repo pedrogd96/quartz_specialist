@@ -1,0 +1,24 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/package-tree.html
+TÍTULO: org.quartz.utils Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.utils.C3p0PoolingConnectionProvider (implements org.quartz.utils.PoolingConnectionProvider)
+- org.quartz.utils.CircularLossyQueue<T>
+- org.quartz.utils.ClassUtils
+- org.quartz.utils.DBConnectionManager
+- org.quartz.utils.DirtyFlagMap<K,V> (implements java.lang.Cloneable, java.util.Map<K,V>, java.io.Serializable)
+- org.quartz.utils.StringKeyDirtyFlagMap
+ 
+- org.quartz.utils.HikariCpPoolingConnectionProvider (implements org.quartz.utils.PoolingConnectionProvider)
+- org.quartz.utils.JNDIConnectionProvider (implements org.quartz.utils.ConnectionProvider)
+- org.quartz.utils.Key<T> (implements java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.utils.PropertiesParser
+ 
+Interface Hierarchy
+- org.quartz.utils.ConnectionProvider
+- org.quartz.utils.PoolingConnectionProvider
+ 
+Annotation Type Hierarchy
+- org.quartz.utils.FindbugsSuppressWarnings (implements java.lang.annotation.Annotation)

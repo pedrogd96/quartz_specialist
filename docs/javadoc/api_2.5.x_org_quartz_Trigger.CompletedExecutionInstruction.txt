@@ -1,0 +1,61 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Trigger.CompletedExecutionInstruction.html
+TÍTULO: Trigger.CompletedExecutionInstruction (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Enum<Trigger.CompletedExecutionInstruction>
+- 
+- org.quartz.Trigger.CompletedExecutionInstruction
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Comparable<Trigger.CompletedExecutionInstruction>
+ - Enclosing interface:
+- Trigger
+ 
+ public static enum Trigger.CompletedExecutionInstruction extends java.lang.Enum<Trigger.CompletedExecutionInstruction> NOOPInstructs theSchedulerTriggerRE_EXECUTE_JOBInstructs theSchedulerTriggerJobDetailJobthe ability to 'see' anything placed in the context by its last execution).SET_TRIGGER_COMPLETEInstructs theSchedulerTriggerCOMPLETEstate.DELETE_TRIGGERInstructs theSchedulerTriggerSET_ALL_JOB_TRIGGERS_COMPLETEInstructs theSchedulerTriggers referencing the sameJobDetailCOMPLETEstate.SET_TRIGGER_ERRORInstructs theSchedulerTriggers referencing the sameJobDetailERRORstate.SET_ALL_JOB_TRIGGERS_ERRORInstructs theSchedulerTriggershould be put in theERRORstate.
+- 
+- 
+Enum Constant SummaryEnum Constants Enum Constant Description DELETE_TRIGGERNOOPRE_EXECUTE_JOBSET_ALL_JOB_TRIGGERS_COMPLETESET_ALL_JOB_TRIGGERS_ERRORSET_TRIGGER_COMPLETESET_TRIGGER_ERROR
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static Trigger.CompletedExecutionInstructionvalueOf(java.lang.String name)Returns the enum constant of this type with the specified name.static Trigger.CompletedExecutionInstruction[]values()Returns an array containing the constants of this enum type, in the order they are declared.
+ 
+- 
+- 
+- 
+Enum Constant Detail- 
+NOOPpublic static final Trigger.CompletedExecutionInstruction NOOP 
+ - 
+RE_EXECUTE_JOBpublic static final Trigger.CompletedExecutionInstruction RE_EXECUTE_JOB 
+ - 
+SET_TRIGGER_COMPLETEpublic static final Trigger.CompletedExecutionInstruction SET_TRIGGER_COMPLETE 
+ - 
+DELETE_TRIGGERpublic static final Trigger.CompletedExecutionInstruction DELETE_TRIGGER 
+ - 
+SET_ALL_JOB_TRIGGERS_COMPLETEpublic static final Trigger.CompletedExecutionInstruction SET_ALL_JOB_TRIGGERS_COMPLETE 
+ - 
+SET_TRIGGER_ERRORpublic static final Trigger.CompletedExecutionInstruction SET_TRIGGER_ERROR 
+ - 
+SET_ALL_JOB_TRIGGERS_ERRORpublic static final Trigger.CompletedExecutionInstruction SET_ALL_JOB_TRIGGERS_ERROR 
+ 
+- 
+ - 
+Method Detail- 
+valuespublic static Trigger.CompletedExecutionInstruction[] values() Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:for (Trigger.CompletedExecutionInstruction c : Trigger.CompletedExecutionInstruction.values()) System.out.println(c); - Returns:
+- an array containing the constants of this enum type, in the order they are declared
+ 
+ - 
+valueOfpublic static Trigger.CompletedExecutionInstruction valueOf(java.lang.String name) Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)- Parameters:
+- name- the name of the enum constant to be returned.
+- Returns:
+- the enum constant with the specified name
+- Throws:
+- java.lang.IllegalArgumentException- if this enum type has no constant with the specified name
+- java.lang.NullPointerException- if the argument is null
+ 
+ 
+- 
+ 
+-

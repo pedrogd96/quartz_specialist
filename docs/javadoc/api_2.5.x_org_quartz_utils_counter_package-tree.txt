@@ -1,0 +1,13 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/package-tree.html
+TÍTULO: org.quartz.utils.counter Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.utils.counter.CounterConfig
+- org.quartz.utils.counter.CounterImpl (implements org.quartz.utils.counter.Counter, java.io.Serializable)
+- org.quartz.utils.counter.CounterManagerImpl (implements org.quartz.utils.counter.CounterManager)
+ 
+Interface Hierarchy
+- org.quartz.utils.counter.Counter
+- org.quartz.utils.counter.CounterManager

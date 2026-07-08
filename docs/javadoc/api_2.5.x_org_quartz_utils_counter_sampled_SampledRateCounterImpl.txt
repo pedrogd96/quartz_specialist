@@ -1,0 +1,143 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/SampledRateCounterImpl.html
+TÍTULO: SampledRateCounterImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.CounterImpl
+- 
+- org.quartz.utils.counter.sampled.SampledCounterImpl
+- 
+- org.quartz.utils.counter.sampled.SampledRateCounterImpl
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Counter,- SampledCounter,- SampledRateCounter
+ 
+ public class SampledRateCounterImpl extends SampledCounterImpl implements SampledRateCounter - Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Field Summary- 
+Fields inherited from class org.quartz.utils.counter.sampled.SampledCounterImplhistory, resetOnSample
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description SampledRateCounterImpl(SampledRateCounterConfig config)Constructor accepting the config
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description longdecrement()throwsUnsupportedOperationExceptionlongdecrement(long amount)throwsUnsupportedOperationExceptionvoiddecrement(long numerator, long denominator)Decrements the numerator and denominator by the passed valueslonggetAndReset()Returns the current value of the counter and resets it to 0longgetAndSet(long newValue)throwsUnsupportedOperationExceptionlonggetMaxValue()throwsUnsupportedOperationExceptionlonggetMinValue()throwsUnsupportedOperationExceptionlonggetValue()Gets current value of the counterlongincrement()throwsUnsupportedOperationExceptionlongincrement(long amount)throwsUnsupportedOperationExceptionvoidincrement(long numerator, long denominator)Increments the numerator and denominator by the passed valuesvoidsetDenominatorValue(long newValue)Sets the value of the denominator to the passed valuevoidsetNumeratorValue(long newValue)Sets the value of the numerator to the passed valuevoidsetValue(long newValue)throwsUnsupportedOperationExceptionvoidsetValue(long numerator, long denominator)Sets the values of the numerator and denominator to the passed values- 
+Methods inherited from class org.quartz.utils.counter.sampled.SampledCounterImplgetAllSampleValues, getIntervalMillis, getMostRecentSample, getTimerTask, shutdown
+ - 
+Methods inherited from class java.lang.Objectclone, equals, finalize, getClass, hashCode, notify, notifyAll, toString, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.utils.counter.sampled.SampledCountergetAllSampleValues, getMostRecentSample, shutdown
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+SampledRateCounterImplpublic SampledRateCounterImpl(SampledRateCounterConfig config) Constructor accepting the config- Parameters:
+- config-
+ 
+ 
+- 
+ - 
+Method Detail- 
+setValuepublic void setValue(long numerator, long denominator)Sets the values of the numerator and denominator to the passed values- Specified by:
+- setValuein interface- SampledRateCounter
+ 
+ - 
+incrementpublic void increment(long numerator, long denominator)Increments the numerator and denominator by the passed values- Specified by:
+- incrementin interface- SampledRateCounter
+ 
+ - 
+decrementpublic void decrement(long numerator, long denominator)Decrements the numerator and denominator by the passed values- Specified by:
+- decrementin interface- SampledRateCounter
+ 
+ - 
+setDenominatorValuepublic void setDenominatorValue(long newValue) Sets the value of the denominator to the passed value- Specified by:
+- setDenominatorValuein interface- SampledRateCounter
+ 
+ - 
+setNumeratorValuepublic void setNumeratorValue(long newValue) Sets the value of the numerator to the passed value- Specified by:
+- setNumeratorValuein interface- SampledRateCounter
+ 
+ - 
+getValuepublic long getValue() Gets current value of the counter- Specified by:
+- getValuein interface- Counter
+- Overrides:
+- getValuein class- CounterImpl
+- Returns:
+- current value of the counter
+ 
+ - 
+getAndResetpublic long getAndReset() Returns the current value of the counter and resets it to 0- Specified by:
+- getAndResetin interface- SampledCounter
+- Overrides:
+- getAndResetin class- SampledCounterImpl
+- Returns:
+- current value of the counter
+ 
+ - 
+getAndSetpublic long getAndSet(long newValue) throwsUnsupportedOperationException- Specified by:
+- getAndSetin interface- Counter
+- Overrides:
+- getAndSetin class- CounterImpl
+- Returns:
+- Returns the old value
+ 
+ - 
+setValuepublic void setValue(long newValue) throwsUnsupportedOperationException- Specified by:
+- setValuein interface- Counter
+- Overrides:
+- setValuein class- CounterImpl
+ 
+ - 
+decrementpublic long decrement() throwsUnsupportedOperationException- Specified by:
+- decrementin interface- Counter
+- Overrides:
+- decrementin class- CounterImpl
+- Returns:
+- the value after decrementing
+ 
+ - 
+decrementpublic long decrement(long amount) throwsUnsupportedOperationException- Specified by:
+- decrementin interface- Counter
+- Overrides:
+- decrementin class- CounterImpl
+- Returns:
+- the value of the counter after decrementing
+ 
+ - 
+getMaxValuepublic long getMaxValue() throwsUnsupportedOperationException
+ - 
+getMinValuepublic long getMinValue() throwsUnsupportedOperationException
+ - 
+incrementpublic long increment() throwsUnsupportedOperationException- Specified by:
+- incrementin interface- Counter
+- Overrides:
+- incrementin class- CounterImpl
+- Returns:
+- the value after incrementing
+ 
+ - 
+incrementpublic long increment(long amount) throwsUnsupportedOperationException- Specified by:
+- incrementin interface- Counter
+- Overrides:
+- incrementin class- CounterImpl
+- Returns:
+- the value of the counter after incrementing
+ 
+ 
+- 
+ 
+-

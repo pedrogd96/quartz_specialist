@@ -1,0 +1,35 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/SchedulerPlugin.html
+TÍTULO: SchedulerPlugin (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- JobInterruptMonitorPlugin,- LoggingJobHistoryPlugin,- LoggingTriggerHistoryPlugin,- SchedulerPluginWithUserTransactionSupport,- ShutdownHookPlugin,- XMLSchedulingDataProcessorPlugin
+ 
+ public interface SchedulerPluginProvides an interface for a class to become a "plugin" to Quartz. Plugins can do virtually anything you wish, though the most interesting ones will obviously interact with the scheduler in some way - either actively: by invoking actions on the scheduler, or passively: by being a JobListener,TriggerListener, and/orSchedulerListener.If you use StdSchedulerFactoryIf you need direct access your plugin, you can have it explicitly put a reference to itself in the Scheduler'sSchedulerContextas part of itsinitialize(String, Scheduler, ClassLoadHelper)- Author:
+- James House
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidinitialize(java.lang.String name, Scheduler scheduler, ClassLoadHelper loadHelper)Called during creation of theSchedulerin order to give theSchedulerPlugina chance to initialize.voidshutdown()Called in order to inform theSchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.voidstart()Called when the associatedScheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.
+ 
+- 
+- 
+- 
+Method Detail- 
+initializevoid initialize(java.lang.String name, Scheduler scheduler, ClassLoadHelper loadHelper) throws SchedulerExceptionCalled during creation of the Schedulerin order to give theSchedulerPlugina chance to initialize.At this point, the Scheduler's JobStoreis not yet initialized.If you need direct access your plugin, for example during Jobexecution, you can have this method explicitly put a reference to this plugin in theScheduler'sSchedulerContext.- Parameters:
+- name- The name by which the plugin is identified.
+- scheduler- The scheduler to which the plugin is registered.
+- loadHelper- The classLoadHelper the- SchedulerFactoryis actually using
+- Throws:
+- SchedulerConfigException- if there is an error initializing.
+- SchedulerException
+ 
+ - 
+startvoid start() Called when the associated Scheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.
+ - 
+shutdownvoid shutdown() Called in order to inform the SchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.
+ 
+- 
+ 
+-

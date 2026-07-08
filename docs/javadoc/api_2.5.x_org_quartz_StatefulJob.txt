@@ -1,0 +1,12 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/StatefulJob.html
+TÍTULO: StatefulJob (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+A marker interface for 
+JobDetail s that
+ wish to have their state maintained between executions.
+ 
+ 
+ StatefulJob instances follow slightly different rules from
+ regular Job instances. The key difference is that their
+ associated JobDataMapexecute(xx) method will be delayed.

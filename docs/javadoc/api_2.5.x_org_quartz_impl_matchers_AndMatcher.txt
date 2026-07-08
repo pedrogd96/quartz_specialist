@@ -1,0 +1,37 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/AndMatcher.html
+TÍTULO: AndMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.AndMatcher<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ Matches using an AND operator on two Matcher operands.- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected Matcher<T>leftOperandprotected Matcher<T>rightOperand
+ - 
+Constructor SummaryConstructors Modifier Constructor Description protectedAndMatcher(Matcher<T> leftOperand, Matcher<T> rightOperand)
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description static <U extends Key<?>>
+ AndMatcher<U>and(Matcher<U> leftOperand, Matcher<U> rightOperand)Create an AndMatcher that depends upon the result of both of the given matchers.booleanequals(java.lang.Object obj)Matcher<T>getLeftOperand()Matcher<T>getRightOperand()inthashCode()booleanisMatch(T key)
+ 
+- 
+- 
+- 
+Method Detail- 
+andpublic static <U extends Key<?>> AndMatcher<U> and(Matcher<U> leftOperand, Matcher<U> rightOperand) Create an AndMatcher that depends upon the result of both of the given matchers.
+ - 
+hashCodepublic int hashCode() 
+ 
+- 
+ 
+-

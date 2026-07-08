@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/simpl/HostnameInstanceIdGenerator.html
+TÍTULO: HostnameInstanceIdGenerator (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.simpl.HostnameInstanceIdGenerator
+ 
+- 
+- All Implemented Interfaces:
+- InstanceIdGenerator
+ 
+ public class HostnameInstanceIdGenerator extends java.lang.Object implements InstanceIdGenerator InstanceIdGeneratorthat names the scheduler instance using just the machine hostname.This class is useful when you know that your scheduler instance will be the only one running on a particular machine. Each time the scheduler is restarted, it will get the same instance id as long as the machine is not renamed. - See Also:
+- InstanceIdGenerator,- SimpleInstanceIdGenerator
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description HostnameInstanceIdGenerator()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.StringgenerateInstanceId()Generate the instance id for aScheduler
+ 
+- 
+- 
+- 
+Method Detail- 
+generateInstanceIdpublic java.lang.String generateInstanceId() throws SchedulerExceptionGenerate the instance id for aScheduler- Specified by:
+- generateInstanceIdin interface- InstanceIdGenerator
+- Returns:
+- The clusterwide unique instance id.
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

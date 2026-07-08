@@ -1,0 +1,21 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/simpl/package-tree.html
+TÍTULO: org.quartz.simpl Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.simpl.CascadingClassLoadHelper (implements org.quartz.spi.ClassLoadHelper)
+- org.quartz.simpl.HostnameInstanceIdGenerator (implements org.quartz.spi.InstanceIdGenerator)
+- org.quartz.simpl.InitThreadContextClassLoadHelper (implements org.quartz.spi.ClassLoadHelper)
+- org.quartz.simpl.LoadingLoaderClassLoadHelper (implements org.quartz.spi.ClassLoadHelper)
+- org.quartz.simpl.RAMJobStore (implements org.quartz.spi.JobStore)
+- org.quartz.simpl.SimpleClassLoadHelper (implements org.quartz.spi.ClassLoadHelper)
+- org.quartz.simpl.SimpleInstanceIdGenerator (implements org.quartz.spi.InstanceIdGenerator)
+- org.quartz.simpl.SimpleJobFactory (implements org.quartz.spi.JobFactory)
+- org.quartz.simpl.PropertySettingJobFactory
+ 
+- org.quartz.simpl.SimpleThreadPool (implements org.quartz.spi.ThreadPool)
+- org.quartz.simpl.SimpleTimeBroker (implements org.quartz.spi.TimeBroker)
+- org.quartz.simpl.SystemPropertyInstanceIdGenerator (implements org.quartz.spi.InstanceIdGenerator)
+- org.quartz.simpl.ThreadContextClassLoadHelper (implements org.quartz.spi.ClassLoadHelper)
+- org.quartz.simpl.ZeroSizeThreadPool (implements org.quartz.spi.ThreadPool)

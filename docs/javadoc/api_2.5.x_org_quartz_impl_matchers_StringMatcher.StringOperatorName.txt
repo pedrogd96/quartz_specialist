@@ -1,0 +1,59 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/StringMatcher.StringOperatorName.html
+TÍTULO: StringMatcher.StringOperatorName (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Enum<StringMatcher.StringOperatorName>
+- 
+- org.quartz.impl.matchers.StringMatcher.StringOperatorName
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Comparable<StringMatcher.StringOperatorName>
+ - Enclosing class:
+- StringMatcher<T extends Key<?>>
+ 
+ public static enum StringMatcher.StringOperatorName extends java.lang.Enum<StringMatcher.StringOperatorName> 
+- 
+- 
+Enum Constant SummaryEnum Constants Enum Constant Description ANYTHINGCONTAINSENDS_WITHEQUALSSTARTS_WITH
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Abstract Methods Concrete Methods Modifier and Type Method Description abstract booleanevaluate(java.lang.String value, java.lang.String compareTo)static StringMatcher.StringOperatorNamevalueOf(java.lang.String name)Returns the enum constant of this type with the specified name.static StringMatcher.StringOperatorName[]values()Returns an array containing the constants of this enum type, in the order they are declared.
+ 
+- 
+- 
+- 
+Enum Constant Detail- 
+EQUALSpublic static final StringMatcher.StringOperatorName EQUALS 
+ - 
+STARTS_WITHpublic static final StringMatcher.StringOperatorName STARTS_WITH 
+ - 
+ENDS_WITHpublic static final StringMatcher.StringOperatorName ENDS_WITH 
+ - 
+CONTAINSpublic static final StringMatcher.StringOperatorName CONTAINS 
+ - 
+ANYTHINGpublic static final StringMatcher.StringOperatorName ANYTHING 
+ 
+- 
+ - 
+Method Detail- 
+valuespublic static StringMatcher.StringOperatorName[] values() Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:for (StringMatcher.StringOperatorName c : StringMatcher.StringOperatorName.values()) System.out.println(c); - Returns:
+- an array containing the constants of this enum type, in the order they are declared
+ 
+ - 
+valueOfpublic static StringMatcher.StringOperatorName valueOf(java.lang.String name) Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)- Parameters:
+- name- the name of the enum constant to be returned.
+- Returns:
+- the enum constant with the specified name
+- Throws:
+- java.lang.IllegalArgumentException- if this enum type has no constant with the specified name
+- java.lang.NullPointerException- if the argument is null
+ 
+ - 
+evaluatepublic abstract boolean evaluate(java.lang.String value, java.lang.String compareTo)
+ 
+- 
+ 
+-

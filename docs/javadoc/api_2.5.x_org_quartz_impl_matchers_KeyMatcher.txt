@@ -1,0 +1,42 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/KeyMatcher.html
+TÍTULO: KeyMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.KeyMatcher<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ Matches on the complete key being equal (both name and group).- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Modifier Constructor Description protectedKeyMatcher(T compareTo)
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description booleanequals(java.lang.Object obj)TgetCompareToValue()inthashCode()booleanisMatch(T key)static <U extends Key<?>>
+ KeyMatcher<U>keyEquals(U compareTo)Create a KeyMatcher that matches Keys that equal the given key.
+ 
+- 
+- 
+- 
+Constructor Detail- 
+KeyMatcherprotected KeyMatcher(T compareTo) 
+ 
+- 
+ - 
+Method Detail- 
+keyEqualspublic static <U extends Key<?>> KeyMatcher<U> keyEquals(U compareTo) Create a KeyMatcher that matches Keys that equal the given key.
+ - 
+getCompareToValuepublic T getCompareToValue() 
+ - 
+hashCodepublic int hashCode() 
+ 
+- 
+ 
+-

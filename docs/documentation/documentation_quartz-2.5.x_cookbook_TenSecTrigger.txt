@@ -1,0 +1,14 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/TenSecTrigger.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Trigger That Executes Every Ten Seconds
+Using SimpleTrigger
+   
+trigger = newTrigger()
+    .withIdentity("trigger3", "group1")
+    .startNow()
+    .withSchedule(simpleSchedule()
+            .withIntervalInSeconds(10)
+            .repeatForever())
+    .build();

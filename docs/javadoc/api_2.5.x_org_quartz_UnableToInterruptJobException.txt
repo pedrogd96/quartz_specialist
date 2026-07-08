@@ -1,0 +1,46 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/UnableToInterruptJobException.html
+TÍTULO: UnableToInterruptJobException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.UnableToInterruptJobException
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class UnableToInterruptJobException extends SchedulerException An exception that is thrown to indicate that a call to InterruptableJob.interrupt() failed without interrupting the Job.- Author:
+- James House
+- See Also:
+- InterruptableJob.interrupt(), Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description UnableToInterruptJobException(java.lang.String msg)Create aUnableToInterruptJobExceptionwith the given message.UnableToInterruptJobException(java.lang.Throwable cause)Create aUnableToInterruptJobExceptionwith the given cause.
+ - 
+Method Summary- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+UnableToInterruptJobExceptionpublic UnableToInterruptJobException(java.lang.String msg) Create a UnableToInterruptJobExceptionwith the given message.
+ - 
+UnableToInterruptJobExceptionpublic UnableToInterruptJobException(java.lang.Throwable cause) Create a UnableToInterruptJobExceptionwith the given cause.
+ 
+- 
+ 
+-

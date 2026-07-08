@@ -1,0 +1,62 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/SchedulerSignalerImpl.html
+TÍTULO: SchedulerSignalerImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.SchedulerSignalerImpl
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerSignaler
+ 
+ public class SchedulerSignalerImpl extends java.lang.Object implements SchedulerSignaler An interface to be used byJobStoreinstances in order to communicate signals back to theQuartzScheduler.- Author:
+- jhouse
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected QuartzSchedulerschedprotected QuartzSchedulerThreadschedThread
+ - 
+Constructor SummaryConstructors Constructor Description SchedulerSignalerImpl(QuartzScheduler sched, QuartzSchedulerThread schedThread)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidnotifySchedulerListenersError(java.lang.String string, SchedulerException jpe)voidnotifySchedulerListenersFinalized(Trigger trigger)voidnotifySchedulerListenersJobDeleted(JobKey jobKey)voidnotifyTriggerListenersMisfired(Trigger trigger)voidsignalSchedulingChange(long candidateNewNextFireTime)
+ 
+- 
+- 
+- 
+Field Detail- 
+schedprotected final QuartzScheduler sched 
+ - 
+schedThreadprotected final QuartzSchedulerThread schedThread 
+ 
+- 
+ - 
+Constructor Detail- 
+SchedulerSignalerImplpublic SchedulerSignalerImpl(QuartzScheduler sched, QuartzSchedulerThread schedThread) 
+ 
+- 
+ - 
+Method Detail- 
+notifyTriggerListenersMisfiredpublic void notifyTriggerListenersMisfired(Trigger trigger) - Specified by:
+- notifyTriggerListenersMisfiredin interface- SchedulerSignaler
+ 
+ - 
+notifySchedulerListenersFinalizedpublic void notifySchedulerListenersFinalized(Trigger trigger) - Specified by:
+- notifySchedulerListenersFinalizedin interface- SchedulerSignaler
+ 
+ - 
+signalSchedulingChangepublic void signalSchedulingChange(long candidateNewNextFireTime) - Specified by:
+- signalSchedulingChangein interface- SchedulerSignaler
+ 
+ - 
+notifySchedulerListenersJobDeletedpublic void notifySchedulerListenersJobDeleted(JobKey jobKey) - Specified by:
+- notifySchedulerListenersJobDeletedin interface- SchedulerSignaler
+ 
+ - 
+notifySchedulerListenersErrorpublic void notifySchedulerListenersError(java.lang.String string, SchedulerException jpe)- Specified by:
+- notifySchedulerListenersErrorin interface- SchedulerSignaler
+ 
+ 
+- 
+ 
+-

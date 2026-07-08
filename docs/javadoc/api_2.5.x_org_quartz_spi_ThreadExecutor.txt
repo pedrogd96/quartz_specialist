@@ -1,0 +1,16 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/ThreadExecutor.html
+TÍTULO: ThreadExecutor (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- DefaultThreadExecutor,- WorkManagerThreadExecutor
+ 
+ public interface ThreadExecutorAllows different strategies for scheduling threads. Theinitialize()method is required to be called before the first call toexecute(Thread). The Thread containing the work to be performed is passed to execute and the work is scheduled by the underlying implementation.- Author:
+- matt.accola
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidexecute(java.lang.Thread thread)Submit a task for executionvoidinitialize()
+ 
+-

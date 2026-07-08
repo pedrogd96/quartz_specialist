@@ -1,0 +1,47 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/JobDetailSupport.html
+TÍTULO: JobDetailSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.jmx.JobDetailSupport
+ 
+- 
+ public class JobDetailSupport extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobDetailSupport()
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static JobDetailnewJobDetail(java.util.Map<java.lang.String,java.lang.Object> attrMap)static JobDetailnewJobDetail(javax.management.openmbean.CompositeData cData)static javax.management.openmbean.CompositeDatatoCompositeData(JobDetail jobDetail)static javax.management.openmbean.TabularDatatoTabularData(JobDetail[] jobDetails)
+ 
+- 
+- 
+- 
+Method Detail- 
+newJobDetailpublic static JobDetail newJobDetail(javax.management.openmbean.CompositeData cData) throws java.lang.ClassNotFoundException - Parameters:
+- cData-
+- Returns:
+- JobDetail
+- Throws:
+- java.lang.ClassNotFoundException
+ 
+ - 
+newJobDetailpublic static JobDetail newJobDetail(java.util.Map<java.lang.String,java.lang.Object> attrMap) throws java.lang.ClassNotFoundException - Parameters:
+- attrMap- the attributes that define the job
+- Returns:
+- JobDetail
+- Throws:
+- java.lang.ClassNotFoundException
+ 
+ - 
+toCompositeDatapublic static javax.management.openmbean.CompositeData toCompositeData(JobDetail jobDetail) - Parameters:
+- jobDetail-
+- Returns:
+- CompositeData
+ 
+ - 
+toTabularDatapublic static javax.management.openmbean.TabularData toTabularData(JobDetail[] jobDetails) 
+ 
+- 
+ 
+-

@@ -1,0 +1,30 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/package-summary.html
+TÍTULO: org.quartz.impl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+| DefaultThreadExecutor | Schedules work on a newly spawned thread. | 
+| DirectSchedulerFactory |  | 
+| JobDetailImpl | 
+ Conveys the detail properties of a given Jobinstance. | 
+| JobExecutionContextImpl |  | 
+| QuartzServer | 
+ Instantiates an instance of Quartz Scheduler as a stand-alone program, if
+ the scheduler is configured for RMI it will be made available. | 
+| RemoteMBeanScheduler | 
+ An implementation of the Schedulerinterface that remotely
+ proxies all method calls to the equivalent call on a givenQuartzSchedulerinstance, via JMX. | 
+| RemoteScheduler | 
+ An implementation of the Schedulerinterface that remotely
+ proxies all method calls to the equivalent call on a givenQuartzSchedulerinstance, via RMI. | 
+| SchedulerRepository | 
+ Holds references to Scheduler instances - ensuring uniqueness, and
+ preventing garbage collection, and allowing 'global' lookups - all within a
+ ClassLoader space. | 
+| StdJobRunShellFactory |  | 
+| StdScheduler | 
+ An implementation of the Schedulerinterface that directly
+ proxies all method calls to the equivalent call on a givenQuartzSchedulerinstance. | 
+| StdSchedulerFactory | 
+ An implementation of  SchedulerFactory that
+ does all of its work of creating a  QuartzScheduler instance
+ based on the contents of a  Properties file. |

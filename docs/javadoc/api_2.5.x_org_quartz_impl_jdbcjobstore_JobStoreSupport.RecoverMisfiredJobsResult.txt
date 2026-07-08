@@ -1,0 +1,22 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/JobStoreSupport.RecoverMisfiredJobsResult.html
+TÍTULO: JobStoreSupport.RecoverMisfiredJobsResult (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.JobStoreSupport.RecoverMisfiredJobsResult
+ 
+- 
+- Enclosing class:
+- JobStoreSupport
+ 
+ protected static class JobStoreSupport.RecoverMisfiredJobsResult extends java.lang.ObjectHelper class for returning the composite result of trying to recover misfired jobs.
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static JobStoreSupport.RecoverMisfiredJobsResultNO_OP
+ - 
+Constructor SummaryConstructors Constructor Description RecoverMisfiredJobsResult(boolean hasMoreMisfiredTriggers, int processedMisfiredTriggerCount, long earliestNewTime)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description longgetEarliestNewTime()intgetProcessedMisfiredTriggerCount()booleanhasMoreMisfiredTriggers()
+ 
+-

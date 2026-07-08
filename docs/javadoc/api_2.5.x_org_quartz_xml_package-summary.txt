@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/xml/package-summary.html
+TÍTULO: org.quartz.xml (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.xml
+- 
+Class Summary Class Description XMLSchedulingDataProcessor Parses an XML file that declares Jobs and their schedules (Triggers), and processes the related data.
+- 
+Exception Summary Exception Description ValidationException Reports JobSchedulingDataLoader validation exceptions.

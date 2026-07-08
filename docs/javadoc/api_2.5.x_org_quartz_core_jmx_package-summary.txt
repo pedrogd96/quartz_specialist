@@ -1,0 +1,20 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/package-summary.html
+TÍTULO: org.quartz.core.jmx (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.core.jmx
+- 
+Interface Summary Interface Description QuartzSchedulerMBean 
+- 
+Class Summary Class Description CronTriggerSupport JobDataMapSupport JobDetailSupport JobExecutionContextSupport SimpleTriggerSupport TriggerSupport 
+| Interface | Description | 
+|---|---|
+| QuartzSchedulerMBean | 
+| Class | Description | 
+|---|---|
+| CronTriggerSupport | |
+| JobDataMapSupport | |
+| JobDetailSupport | |
+| JobExecutionContextSupport | |
+| SimpleTriggerSupport | |
+| TriggerSupport |

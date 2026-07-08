@@ -1,0 +1,69 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/Key.html
+TÍTULO: Key (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.Key<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Comparable<Key<T>>
+ - Direct Known Subclasses:
+- JobKey,- TriggerKey
+ 
+ public class Key<T> extends java.lang.Object implements java.io.Serializable, java.lang.Comparable<Key<T>> Object representing a job or trigger key. - Author:
+- Jeffrey Wescott
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringDEFAULT_GROUPThe default group for scheduling entities, with the value "DEFAULT".
+ - 
+Constructor SummaryConstructors Constructor Description Key(java.lang.String name, java.lang.String group)Construct a new key with the given name and group.
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description intcompareTo(Key<T> o)static java.lang.StringcreateUniqueName(java.lang.String group)booleanequals(java.lang.Object obj)java.lang.StringgetGroup()Get the group portion of the key.java.lang.StringgetName()Get the name portion of the key.inthashCode()java.lang.StringtoString()Return the string representation of the key.
+ 
+- 
+- 
+- 
+Field Detail- 
+DEFAULT_GROUPpublic static final java.lang.String DEFAULT_GROUP The default group for scheduling entities, with the value "DEFAULT".- See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+getNamepublic java.lang.String getName() Get the name portion of the key. - Returns:
+- the name
+ 
+ - 
+getGrouppublic java.lang.String getGroup() Get the group portion of the key. - Returns:
+- the group
+ 
+ - 
+toStringpublic java.lang.String toString() Return the string representation of the key. The format will be: <group>.<name>. - Overrides:
+- toStringin class- java.lang.Object
+- Returns:
+- the string representation of the key
+ 
+ - 
+hashCodepublic int hashCode() - Overrides:
+- hashCodein class- java.lang.Object
+ 
+ - 
+equalspublic boolean equals(java.lang.Object obj) - Overrides:
+- equalsin class- java.lang.Object
+ 
+ - 
+compareTo- Specified by:
+- compareToin interface- java.lang.Comparable<T>
+ 
+ - 
+createUniqueNamepublic static java.lang.String createUniqueName(java.lang.String group) 
+ 
+- 
+ 
+-

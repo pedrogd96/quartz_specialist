@@ -1,0 +1,42 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jta/UserTransactionHelper.html
+TÍTULO: UserTransactionHelper (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.ee.jta.UserTransactionHelper
+ 
+- 
+ public class UserTransactionHelper extends java.lang.ObjectA helper for obtaining a handle to a UserTransaction... To ensure proper cleanup of the InitalContext used to create/lookup the UserTransaction, be sure to always call returnUserTransaction() when you are done with the UserTransaction. - Author:
+- James House
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringDEFAULT_USER_TX_LOCATION
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static java.lang.StringgetUserTxLocation()static jakarta.transaction.UserTransactionlookupUserTransaction()Create/Lookup a UserTransaction in the InitialContext via the name set in setUserTxLocation().static voidreturnUserTransaction(jakarta.transaction.UserTransaction userTransaction)Return a UserTransaction that was retrieved via getUserTransaction().static voidsetUserTxLocation(java.lang.String userTxURL)Set the JNDI URL at which the Application Server's UserTransaction can be found.
+ 
+- 
+- 
+- 
+Field Detail- 
+DEFAULT_USER_TX_LOCATIONpublic static final java.lang.String DEFAULT_USER_TX_LOCATION - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+getUserTxLocationpublic static java.lang.String getUserTxLocation() 
+ - 
+setUserTxLocationpublic static void setUserTxLocation(java.lang.String userTxURL) Set the JNDI URL at which the Application Server's UserTransaction can be found. If not set, the default value is "java:comp/UserTransaction" - which works for nearly all application servers.
+ - 
+lookupUserTransactionpublic static jakarta.transaction.UserTransaction lookupUserTransaction() throws SchedulerExceptionCreate/Lookup a UserTransaction in the InitialContext via the name set in setUserTxLocation().- Throws:
+- SchedulerException
+ 
+ - 
+returnUserTransactionpublic static void returnUserTransaction(jakarta.transaction.UserTransaction userTransaction) Return a UserTransaction that was retrieved via getUserTransaction(). This will make sure that the InitalContext used to lookup/create the UserTransaction is properly cleaned up.
+ 
+- 
+ 
+-

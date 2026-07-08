@@ -1,0 +1,14 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/SampledStatistics.html
+TÍTULO: SampledStatistics (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- NullSampledStatisticsImpl,- SampledStatisticsImpl
+ 
+ public interface SampledStatistics
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description longgetJobsCompletedMostRecentSample()longgetJobsExecutingMostRecentSample()longgetJobsScheduledMostRecentSample()voidshutdown()
+ 
+-

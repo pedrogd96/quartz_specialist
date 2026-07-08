@@ -1,0 +1,40 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jta/JTAJobRunShellFactory.html
+TÍTULO: JTAJobRunShellFactory (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.ee.jta.JTAJobRunShellFactory
+ 
+- 
+- All Implemented Interfaces:
+- JobRunShellFactory
+ 
+ public class JTAJobRunShellFactory extends java.lang.Object implements JobRunShellFactory Responsible for creating the instances of JTAJobRunShellQuartzSchedulerThis implementation does not re-use any objects, it simply makes a new JTAJobRunShell each time borrowJobRunShell()is called.- Author:
+- James House
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JTAJobRunShellFactory()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description JobRunShellcreateJobRunShell(TriggerFiredBundle bundle)voidinitialize(Scheduler sched)Initialize the factory, providing a handle to theSchedulerthat should be made available within theJobRunShelland theJobExecutionContexts within it, and a handle to theSchedulingContextthat the shell will use in its own operations with theJobStore.
+ 
+- 
+- 
+- 
+Method Detail- 
+initializepublic void initialize(Scheduler sched) throws SchedulerConfigException Initialize the factory, providing a handle to the Schedulerthat should be made available within theJobRunShelland theJobExecutionContexts within it, and a handle to theSchedulingContextthat the shell will use in its own operations with theJobStore.- Specified by:
+- initializein interface- JobRunShellFactory
+- Throws:
+- SchedulerConfigException
+ 
+ - 
+createJobRunShellpublic JobRunShell createJobRunShell(TriggerFiredBundle bundle) throws SchedulerException - Specified by:
+- createJobRunShellin interface- JobRunShellFactory
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

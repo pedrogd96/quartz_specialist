@@ -1,0 +1,53 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/JobListenerSupport.html
+TÍTULO: JobListenerSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.JobListenerSupport
+ 
+- 
+- All Implemented Interfaces:
+- JobListener
+ - Direct Known Subclasses:
+- JobChainingJobListener
+ 
+ public abstract class JobListenerSupport extends java.lang.Object implements JobListener A helpful abstract base class for implementors ofJobListenerThe methods in this class are empty so you only need to override the subset for the JobListenerYou are required to implement JobListener.getName()JobListener.- See Also:
+- JobListener
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobListenerSupport()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected org.slf4j.LoggergetLog()Get theLoggervoidjobExecutionVetoed(JobExecutionContext context)voidjobToBeExecuted(JobExecutionContext context)voidjobWasExecuted(JobExecutionContext context, JobExecutionException jobException)- 
+Methods inherited from class java.lang.Objectclone, equals, finalize, getClass, hashCode, notify, notifyAll, toString, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.JobListenergetName
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+getLogprotected org.slf4j.Logger getLog() Get theLogger
+ - 
+jobToBeExecutedpublic void jobToBeExecuted(JobExecutionContext context) Called by the SchedulerJobDetailTriggerThis method will not be invoked if the execution of the Job was vetoed by a TriggerListener- Specified by:
+- jobToBeExecutedin interface- JobListener
+- See Also:
+- JobListener.jobExecutionVetoed(JobExecutionContext)
+ 
+ - 
+jobExecutionVetoedpublic void jobExecutionVetoed(JobExecutionContext context) Called by the SchedulerJobDetailTriggerTriggerListener- Specified by:
+- jobExecutionVetoedin interface- JobListener
+- See Also:
+- JobListener.jobToBeExecuted(JobExecutionContext)
+ 
+ - 
+jobWasExecutedpublic void jobWasExecuted(JobExecutionContext context, JobExecutionException jobException) Called by the SchedulerJobDetailTrigger'striggered(xx)method has been called.- Specified by:
+- jobWasExecutedin interface- JobListener
+ 
+ 
+- 
+ 
+-

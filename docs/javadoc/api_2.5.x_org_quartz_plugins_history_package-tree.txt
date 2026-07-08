@@ -1,0 +1,8 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/history/package-tree.html
+TÍTULO: org.quartz.plugins.history Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.plugins.history.LoggingJobHistoryPlugin (implements org.quartz.JobListener, org.quartz.spi.SchedulerPlugin)
+- org.quartz.plugins.history.LoggingTriggerHistoryPlugin (implements org.quartz.spi.SchedulerPlugin, org.quartz.TriggerListener)

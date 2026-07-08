@@ -1,0 +1,187 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/triggers/CronTriggerImpl.html
+TÍTULO: CronTriggerImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.triggers.AbstractTrigger<CronTrigger>
+- 
+- org.quartz.impl.triggers.CronTriggerImpl
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Cloneable,- java.lang.Comparable<Trigger>,- CronTrigger,- CoreTrigger,- MutableTrigger,- OperableTrigger,- Trigger
+ 
+ public class CronTriggerImpl extends AbstractTrigger<CronTrigger> implements CronTrigger, CoreTrigger A concrete TriggerJobDetail- Author:
+- Sharada Jambula, James House, Contributions from Mads Henderson
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from interface org.quartz.TriggerTrigger.CompletedExecutionInstruction, Trigger.TriggerState, Trigger.TriggerTimeComparator
+ 
+- 
+ - 
+Field SummaryFields Modifier and Type Field Description protected static intYEAR_TO_GIVEUP_SCHEDULING_AT- 
+Fields inherited from interface org.quartz.CronTriggerMISFIRE_INSTRUCTION_DO_NOTHING, MISFIRE_INSTRUCTION_FIRE_ONCE_NOW
+ - 
+Fields inherited from interface org.quartz.TriggerDEFAULT_PRIORITY, MISFIRE_INSTRUCTION_IGNORE_MISFIRE_POLICY, MISFIRE_INSTRUCTION_SMART_POLICY
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description CronTriggerImpl()Create aCronTriggerwith no settings.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.Objectclone()java.util.DatecomputeFirstFireTime(Calendar calendar)Called by the scheduler at the time aTriggeris first added to the scheduler, in order to have theTriggercompute its first fire time, based on any associated calendar.java.lang.StringgetCronExpression()java.util.DategetEndTime()Get the time at which theCronTriggershould quit repeating - even if repeatCount isn't yet satisfied.java.lang.StringgetExpressionSummary()java.util.DategetFinalFireTime()NOT YET IMPLEMENTED: Returns the final time at which theCronTriggerwill fire.java.util.DategetFireTimeAfter(java.util.Date afterTime)Returns the next time at which theCronTriggerwill fire, after the given time.java.util.DategetNextFireTime()Returns the next time at which theTriggeris scheduled to fire.java.util.DategetPreviousFireTime()Returns the previous time at which theCronTriggerfired.ScheduleBuilder<CronTrigger>getScheduleBuilder()java.util.DategetStartTime()Get the time at which theCronTriggershould occur.protected java.util.DategetTimeAfter(java.util.Date afterTime)protected java.util.DategetTimeBefore(java.util.Date eTime)NOT YET IMPLEMENTED: Returns the time before the given time that thisCronTriggerwill fire.java.util.TimeZonegetTimeZone()Returns the time zone for which thecronExpressionof thisCronTriggerwill be resolved.booleanhasAdditionalProperties()Used by extensions of CronTrigger to imply that there are additional properties, specifically so that extensions can choose whether to be stored as a serialized blob, or as a flattened CronTrigger table.booleanmayFireAgain()Determines whether or not theCronTriggerwill occur again.voidsetCronExpression(java.lang.String cronExpression)voidsetCronExpression(CronExpression cronExpression)Set the CronExpression to the given one.voidsetEndTime(java.util.Date endTime)Set the time at which theTriggershould quit repeating - regardless of any remaining repeats (based on the trigger's particular repeat settings).voidsetNextFireTime(java.util.Date nextFireTime)Sets the next time at which theCronTriggerwill fire.voidsetPreviousFireTime(java.util.Date previousFireTime)Set the previous time at which theCronTriggerfired.voidsetStartTime(java.util.Date startTime)The time at which the trigger's scheduling should start.voidsetTimeZone(java.util.TimeZone timeZone)Sets the time zone for which thecronExpressionof thisCronTriggerwill be resolved.voidtriggered(Calendar calendar)voidupdateAfterMisfire(Calendar cal)Updates theCronTrigger's state based on the MISFIRE_INSTRUCTION_XXX that was selected when theCronTriggerwas created.voidupdateWithNewCalendar(Calendar calendar, long misfireThreshold)This method should not be used by the Quartz client.protected booleanvalidateMisfireInstruction(int misfireInstruction)booleanwillFireOn(java.util.Calendar test)Determines whether the date and (optionally) time of the given Calendar instance falls on a scheduled fire-time of this trigger.booleanwillFireOn(java.util.Calendar test, boolean dayOnly)Determines whether the date and (optionally) time of the given Calendar instance falls on a scheduled fire-time of this trigger.- 
+Methods inherited from class org.quartz.impl.triggers.AbstractTriggercompareTo, equals, executionComplete, getCalendarName, getDescription, getFireInstanceId, getFullJobName, getFullName, getGroup, getJobDataMap, getJobGroup, getJobKey, getJobName, getKey, getMisfireInstruction, getName, getPriority, getTriggerBuilder, hashCode, setCalendarName, setDescription, setFireInstanceId, setGroup, setJobDataMap, setJobGroup, setJobKey, setJobName, setKey, setMisfireInstruction, setName, setPriority, toString, validate
+ - 
+Methods inherited from class java.lang.Objectfinalize, getClass, notify, notifyAll, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.CronTriggergetTriggerBuilder
+ - 
+Methods inherited from interface org.quartz.TriggercompareTo, equals, getCalendarName, getDescription, getJobDataMap, getJobKey, getKey, getMisfireInstruction, getPriority
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+clonepublic java.lang.Object clone() - Specified by:
+- clonein interface- MutableTrigger
+- Overrides:
+- clonein class- AbstractTrigger<CronTrigger>
+ 
+ - 
+setCronExpressionpublic void setCronExpression(java.lang.String cronExpression) throws java.text.ParseException- Throws:
+- java.text.ParseException
+ 
+ - 
+getCronExpressionpublic java.lang.String getCronExpression() - Specified by:
+- getCronExpressionin interface- CronTrigger
+ 
+ - 
+setCronExpressionpublic void setCronExpression(CronExpression cronExpression) Set the CronExpression to the given one. The TimeZone on the passed-in CronExpression over-rides any that was already set on the Trigger.
+ - 
+getStartTimepublic java.util.Date getStartTime() Get the time at which the CronTriggershould occur.- Specified by:
+- getStartTimein interface- Trigger
+ 
+ - 
+setStartTimepublic void setStartTime(java.util.Date startTime) The time at which the trigger's scheduling should start. May or may not be the first actual fire time of the trigger, depending upon the type of trigger and the settings of the other properties of the trigger. However the first actual first time will not be before this date. Setting a value in the past may cause a new trigger to compute a first fire time that is in the past, which may cause an immediate misfire of the trigger. - Specified by:
+- setStartTimein interface- MutableTrigger
+ 
+ - 
+getEndTimepublic java.util.Date getEndTime() Get the time at which the CronTriggershould quit repeating - even if repeatCount isn't yet satisfied.- Specified by:
+- getEndTimein interface- Trigger
+- See Also:
+- getFinalFireTime()
+ 
+ - 
+setEndTimepublic void setEndTime(java.util.Date endTime) Set the time at which the Triggershould quit repeating - regardless of any remaining repeats (based on the trigger's particular repeat settings).- Specified by:
+- setEndTimein interface- MutableTrigger
+- See Also:
+- TriggerUtils.computeEndTimeToAllowParticularNumberOfFirings(org.quartz.spi.OperableTrigger, org.quartz.Calendar, int)
+ 
+ - 
+getNextFireTimepublic java.util.Date getNextFireTime() Returns the next time at which the Triggeris scheduled to fire. If the trigger will not fire again,nullwill be returned. Note that the time returned can possibly be in the past, if the time that was computed for the trigger to next fire has already arrived, but the scheduler has not yet been able to fire the trigger (which would likely be due to lack of resources e.g. threads).The value returned is not guaranteed to be valid until after the Triggerhas been added to the scheduler.- Specified by:
+- getNextFireTimein interface- Trigger
+- See Also:
+- TriggerUtils.computeFireTimesBetween(org.quartz.spi.OperableTrigger, org.quartz.Calendar, java.util.Date, java.util.Date)
+ 
+ - 
+getPreviousFireTimepublic java.util.Date getPreviousFireTime() Returns the previous time at which the CronTriggerfired. If the trigger has not yet fired,nullwill be returned.- Specified by:
+- getPreviousFireTimein interface- Trigger
+ 
+ - 
+setNextFireTimepublic void setNextFireTime(java.util.Date nextFireTime) Sets the next time at which the CronTriggerwill fire. This method should not be invoked by client code.- Specified by:
+- setNextFireTimein interface- OperableTrigger
+ 
+ - 
+setPreviousFireTimepublic void setPreviousFireTime(java.util.Date previousFireTime) Set the previous time at which the CronTriggerfired.This method should not be invoked by client code. - Specified by:
+- setPreviousFireTimein interface- OperableTrigger
+ 
+ - 
+getTimeZonepublic java.util.TimeZone getTimeZone() Returns the time zone for which the cronExpressionof thisCronTriggerwill be resolved.- Specified by:
+- getTimeZonein interface- CronTrigger
+ 
+ - 
+setTimeZonepublic void setTimeZone(java.util.TimeZone timeZone) Sets the time zone for which the cronExpressionof thisCronTriggerwill be resolved.If setCronExpression(CronExpression)is called after this method, the TimeZon setting on the CronExpression will "win". However ifsetCronExpression(String)is called after this method, the time zone applied by this method will remain in effect, since the String cron expression does not carry a time zone!
+ - 
+getFireTimeAfterpublic java.util.Date getFireTimeAfter(java.util.Date afterTime) Returns the next time at which the CronTriggerwill fire, after the given time. If the trigger will not fire after the given time,nullwill be returned.Note that the date returned is NOT validated against the related org.quartz.Calendar (if any) - Specified by:
+- getFireTimeAfterin interface- Trigger
+ 
+ - 
+getFinalFireTimepublic java.util.Date getFinalFireTime() NOT YET IMPLEMENTED: Returns the final time at which the CronTriggerwill fire.Note that the return time *may* be in the past. and the date returned is not validated against org.quartz.calendar - Specified by:
+- getFinalFireTimein interface- Trigger
+ 
+ - 
+mayFireAgainpublic boolean mayFireAgain() Determines whether or not the CronTriggerwill occur again.- Specified by:
+- mayFireAgainin interface- Trigger
+ 
+ - 
+validateMisfireInstructionprotected boolean validateMisfireInstruction(int misfireInstruction) - Specified by:
+- validateMisfireInstructionin class- AbstractTrigger<CronTrigger>
+ 
+ - 
+updateAfterMisfirepublic void updateAfterMisfire(Calendar cal) Updates the CronTrigger's state based on the MISFIRE_INSTRUCTION_XXX that was selected when theCronTriggerwas created.If the misfire instruction is set to MISFIRE_INSTRUCTION_SMART_POLICY, then the following scheme will be used: - The instruction will be interpreted as MISFIRE_INSTRUCTION_FIRE_ONCE_NOW
+ - Specified by:
+- updateAfterMisfirein interface- OperableTrigger
+ 
+- The instruction will be interpreted as 
+ - 
+willFireOnpublic boolean willFireOn(java.util.Calendar test) Determines whether the date and (optionally) time of the given Calendar instance falls on a scheduled fire-time of this trigger. Equivalent to calling willFireOn(cal, false).- Parameters:
+- test- the date to compare
+- See Also:
+- willFireOn(Calendar, boolean)
+ 
+ - 
+willFireOnpublic boolean willFireOn(java.util.Calendar test, boolean dayOnly)Determines whether the date and (optionally) time of the given Calendar instance falls on a scheduled fire-time of this trigger. Note that the value returned is NOT validated against the related org.quartz.Calendar (if any) - Parameters:
+- test- the date to compare
+- dayOnly- if set to true, the method will only determine if the trigger will fire during the day represented by the given Calendar (hours, minutes and seconds will be ignored).
+- See Also:
+- willFireOn(Calendar)
+ 
+ - 
+triggeredpublic void triggered(Calendar calendar) Called when the SchedulerJob), in order to give theTriggera chance to update itself for its next triggering (if any).- Specified by:
+- triggeredin interface- OperableTrigger
+- See Also:
+- AbstractTrigger.executionComplete(JobExecutionContext, JobExecutionException)
+ 
+ - 
+updateWithNewCalendarpublic void updateWithNewCalendar(Calendar calendar, long misfireThreshold) This method should not be used by the Quartz client. To be implemented by the concrete class. The implementation should update the Trigger's state based on the given new version of the associatedCalendar(the state should be updated so that it's next fire time is appropriate given the Calendar's new settings).- Specified by:
+- updateWithNewCalendarin interface- OperableTrigger
+- See Also:
+- OperableTrigger.updateWithNewCalendar(org.quartz.Calendar, long)
+ 
+ - 
+computeFirstFireTimepublic java.util.Date computeFirstFireTime(Calendar calendar) Called by the scheduler at the time a Triggeris first added to the scheduler, in order to have theTriggercompute its first fire time, based on any associated calendar.After this method has been called, getNextFireTime()should return a valid answer.- Specified by:
+- computeFirstFireTimein interface- OperableTrigger
+- Returns:
+- the first time at which the Triggerwill be fired by the scheduler, which is also the same valuegetNextFireTime()will return (until after the first firing of theTrigger).
+ 
+ - 
+getExpressionSummarypublic java.lang.String getExpressionSummary() - Specified by:
+- getExpressionSummaryin interface- CronTrigger
+ 
+ - 
+hasAdditionalPropertiespublic boolean hasAdditionalProperties() Used by extensions of CronTrigger to imply that there are additional properties, specifically so that extensions can choose whether to be stored as a serialized blob, or as a flattened CronTrigger table.- Specified by:
+- hasAdditionalPropertiesin interface- CoreTrigger
+ 
+ - 
+getScheduleBuilderpublic ScheduleBuilder<CronTrigger> getScheduleBuilder() Get aScheduleBuilderthat is configured to produce a schedule identical to this trigger's schedule.- Specified by:
+- getScheduleBuilderin interface- Trigger
+- Specified by:
+- getScheduleBuilderin class- AbstractTrigger<CronTrigger>
+- See Also:
+- AbstractTrigger.getTriggerBuilder()
+ 
+ - 
+getTimeAfterprotected java.util.Date getTimeAfter(java.util.Date afterTime) 
+ - 
+getTimeBeforeprotected java.util.Date getTimeBefore(java.util.Date eTime) NOT YET IMPLEMENTED: Returns the time before the given time that thisCronTriggerwill fire.
+ 
+- 
+ 
+-

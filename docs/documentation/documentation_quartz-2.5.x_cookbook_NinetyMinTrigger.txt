@@ -1,0 +1,22 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/NinetyMinTrigger.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Trigger That Executes Every 90 minutes
+Using SimpleTrigger
+   
+trigger = newTrigger()
+    .withIdentity("trigger3", "group1")
+    .startNow()
+    .withSchedule(simpleSchedule()
+            .withIntervalInMinutes(90)
+            .repeatForever())
+    .build();
+Using CalendarIntervalTrigger
+   
+trigger = newTrigger()
+    .withIdentity("trigger3", "group1")
+    .startNow()
+    .withSchedule(calendarIntervalSchedule()
+            .withIntervalInMinutes(90))
+    .build();

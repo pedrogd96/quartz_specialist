@@ -1,0 +1,16 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/calendar/package-tree.html
+TÍTULO: org.quartz.impl.calendar Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.impl.calendar.BaseCalendar (implements org.quartz.Calendar, java.lang.Cloneable, java.io.Serializable)
+- org.quartz.impl.calendar.AnnualCalendar (implements org.quartz.Calendar, java.io.Serializable)
+- org.quartz.impl.calendar.CronCalendar
+- org.quartz.impl.calendar.DailyCalendar
+- org.quartz.impl.calendar.HolidayCalendar (implements org.quartz.Calendar, java.io.Serializable)
+- org.quartz.impl.calendar.MonthlyCalendar (implements org.quartz.Calendar, java.io.Serializable)
+- org.quartz.impl.calendar.WeeklyCalendar (implements org.quartz.Calendar, java.io.Serializable)
+ 
+ 
+- org.quartz.impl.calendar.BaseCalendar (implements org.quartz.Calendar, java.lang.Cloneable, java.io.Serializable)

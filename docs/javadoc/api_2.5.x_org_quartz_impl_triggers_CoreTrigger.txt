@@ -1,0 +1,29 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/triggers/CoreTrigger.html
+TÍTULO: CoreTrigger (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- java.lang.Cloneable,- java.lang.Comparable<Trigger>,- java.io.Serializable,- Trigger
+ - All Known Implementing Classes:
+- CalendarIntervalTriggerImpl,- CronTriggerImpl,- DailyTimeIntervalTriggerImpl,- SimpleTriggerImpl
+ 
+ public interface CoreTrigger extends Trigger internal interface preserved for backward compatibility
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from interface org.quartz.TriggerTrigger.CompletedExecutionInstruction, Trigger.TriggerState, Trigger.TriggerTimeComparator
+ 
+- 
+ - 
+Field Summary- 
+Fields inherited from interface org.quartz.TriggerDEFAULT_PRIORITY, MISFIRE_INSTRUCTION_IGNORE_MISFIRE_POLICY, MISFIRE_INSTRUCTION_SMART_POLICY, serialVersionUID
+ 
+- 
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description booleanhasAdditionalProperties()- 
+Methods inherited from interface org.quartz.TriggercompareTo, equals, getCalendarName, getDescription, getEndTime, getFinalFireTime, getFireTimeAfter, getJobDataMap, getJobKey, getKey, getMisfireInstruction, getNextFireTime, getPreviousFireTime, getPriority, getScheduleBuilder, getStartTime, getTriggerBuilder, mayFireAgain
+ 
+- 
+ 
+-

@@ -1,0 +1,50 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/DBConnectionManager.html
+TÍTULO: DBConnectionManager (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.DBConnectionManager
+ 
+- 
+ public class DBConnectionManager extends java.lang.ObjectManages a collection of ConnectionProviders, and provides transparent access to their connections. - Author:
+- James House, Sharada Jambula, Mohammad Rezaei
+- See Also:
+- ConnectionProvider,- PoolingConnectionProvider,- JNDIConnectionProvider
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringDB_PROPS_PREFIX
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddConnectionProvider(java.lang.String dataSourceName, ConnectionProvider provider)java.sql.ConnectiongetConnection(java.lang.String dsName)Get a database connection from the DataSource with the given name.static DBConnectionManagergetInstance()Get the class instance.voidshutdown(java.lang.String dsName)Shuts down database connections from the DataSource with the given name, if applicable for the underlying provider.
+ 
+- 
+- 
+- 
+Field Detail- 
+DB_PROPS_PREFIXpublic static final java.lang.String DB_PROPS_PREFIX - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+addConnectionProviderpublic void addConnectionProvider(java.lang.String dataSourceName, ConnectionProvider provider)
+ - 
+getConnectionpublic java.sql.Connection getConnection(java.lang.String dsName) throws java.sql.SQLExceptionGet a database connection from the DataSource with the given name.- Returns:
+- a database connection
+- Throws:
+- java.sql.SQLException- if an error occurs, or there is no DataSource with the given name.
+ 
+ - 
+getInstancepublic static DBConnectionManager getInstance() Get the class instance.- Returns:
+- an instance of this class
+ 
+ - 
+shutdownpublic void shutdown(java.lang.String dsName) throws java.sql.SQLExceptionShuts down database connections from the DataSource with the given name, if applicable for the underlying provider.- Throws:
+- java.sql.SQLException- if an error occurs, or there is no DataSource with the given name.
+ 
+ 
+- 
+ 
+-

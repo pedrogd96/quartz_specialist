@@ -1,0 +1,38 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/DefaultThreadExecutor.html
+TÍTULO: DefaultThreadExecutor (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.DefaultThreadExecutor
+ 
+- 
+- All Implemented Interfaces:
+- ThreadExecutor
+ 
+ public class DefaultThreadExecutor extends java.lang.Object implements ThreadExecutor Schedules work on a newly spawned thread. This is the default Quartz behavior.- Author:
+- matt.accola
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description DefaultThreadExecutor()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidexecute(java.lang.Thread thread)Submit a task for executionvoidinitialize()
+ 
+- 
+- 
+- 
+Method Detail- 
+initializepublic void initialize() - Specified by:
+- initializein interface- ThreadExecutor
+ 
+ - 
+executepublic void execute(java.lang.Thread thread) Submit a task for execution- Specified by:
+- executein interface- ThreadExecutor
+- Parameters:
+- thread- the thread to execute
+ 
+ 
+- 
+ 
+-

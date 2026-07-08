@@ -1,0 +1,435 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/StdJDBCConstants.html
+TÍTULO: StdJDBCConstants (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- Constants
+ - All Known Implementing Classes:
+- CacheDelegate,- CalendarIntervalTriggerPersistenceDelegate,- CronTriggerPersistenceDelegate,- CUBRIDDelegate,- DailyTimeIntervalTriggerPersistenceDelegate,- DB2v6Delegate,- DB2v7Delegate,- DB2v8Delegate,- DBSemaphore,- GaussDBDelegate,- HSQLDBDelegate,- MSSQLDelegate,- OracleDelegate,- PointbaseDelegate,- PostgreSQLDelegate,- SimplePropertiesTriggerPersistenceDelegateSupport,- SimpleTriggerPersistenceDelegate,- StdJDBCDelegate,- StdRowLockSemaphore,- SybaseDelegate,- UpdateLockRowSemaphore,- WebLogicDelegate,- WebLogicOracleDelegate
+ 
+ public interface StdJDBCConstants extends Constants This interface extends ConstantsStdJDBCDelegate- Author:
+- Jeffrey Wescott
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringCOUNT_MISFIRED_TRIGGERS_IN_STATEstatic java.lang.StringDELETE_ALL_BLOB_TRIGGERSstatic java.lang.StringDELETE_ALL_CALENDARSstatic java.lang.StringDELETE_ALL_CRON_TRIGGERSstatic java.lang.StringDELETE_ALL_JOB_DETAILSstatic java.lang.StringDELETE_ALL_PAUSED_TRIGGER_GRPSstatic java.lang.StringDELETE_ALL_SIMPLE_TRIGGERSstatic java.lang.StringDELETE_ALL_SIMPROP_TRIGGERSstatic java.lang.StringDELETE_ALL_TRIGGERSstatic java.lang.StringDELETE_BLOB_TRIGGERstatic java.lang.StringDELETE_CALENDARstatic java.lang.StringDELETE_CRON_TRIGGERstatic java.lang.StringDELETE_FIRED_TRIGGERstatic java.lang.StringDELETE_FIRED_TRIGGERSstatic java.lang.StringDELETE_INSTANCES_FIRED_TRIGGERSstatic java.lang.StringDELETE_JOB_DETAILstatic java.lang.StringDELETE_NO_RECOVERY_FIRED_TRIGGERSstatic java.lang.StringDELETE_PAUSED_TRIGGER_GROUPstatic java.lang.StringDELETE_PAUSED_TRIGGER_GROUPSstatic java.lang.StringDELETE_SCHEDULER_STATEstatic java.lang.StringDELETE_SIMPLE_TRIGGERstatic java.lang.StringDELETE_TRIGGERstatic java.lang.StringINSERT_BLOB_TRIGGERstatic java.lang.StringINSERT_CALENDARstatic java.lang.StringINSERT_CRON_TRIGGERstatic java.lang.StringINSERT_FIRED_TRIGGERstatic java.lang.StringINSERT_JOB_DETAILstatic java.lang.StringINSERT_PAUSED_TRIGGER_GROUPstatic java.lang.StringINSERT_SCHEDULER_STATEstatic java.lang.StringINSERT_SIMPLE_TRIGGERstatic java.lang.StringINSERT_TRIGGERstatic java.lang.StringSCHED_NAME_SUBSTstatic java.lang.StringSELECT_BLOB_TRIGGERstatic java.lang.StringSELECT_CALENDARstatic java.lang.StringSELECT_CALENDAR_EXISTENCEstatic java.lang.StringSELECT_CALENDARSstatic java.lang.StringSELECT_CRON_TRIGGERstatic java.lang.StringSELECT_FIRED_TRIGGERstatic java.lang.StringSELECT_FIRED_TRIGGER_GROUPstatic java.lang.StringSELECT_FIRED_TRIGGER_INSTANCE_NAMESstatic java.lang.StringSELECT_FIRED_TRIGGERSstatic java.lang.StringSELECT_FIRED_TRIGGERS_OF_JOBstatic java.lang.StringSELECT_FIRED_TRIGGERS_OF_JOB_GROUPstatic java.lang.StringSELECT_HAS_MISFIRED_TRIGGERS_IN_STATEstatic java.lang.StringSELECT_INSTANCES_FIRED_TRIGGERSstatic java.lang.StringSELECT_INSTANCES_RECOVERABLE_FIRED_TRIGGERSstatic java.lang.StringSELECT_JOB_DETAILstatic java.lang.StringSELECT_JOB_EXECUTION_COUNTstatic java.lang.StringSELECT_JOB_EXISTENCEstatic java.lang.StringSELECT_JOB_FOR_TRIGGERstatic java.lang.StringSELECT_JOB_GROUPSstatic java.lang.StringSELECT_JOB_NONCONCURRENTstatic java.lang.StringSELECT_JOBS_IN_GROUPstatic java.lang.StringSELECT_JOBS_IN_GROUP_LIKEstatic java.lang.StringSELECT_MISFIRED_TRIGGERSstatic java.lang.StringSELECT_MISFIRED_TRIGGERS_IN_GROUP_IN_STATEstatic java.lang.StringSELECT_MISFIRED_TRIGGERS_IN_STATEstatic java.lang.StringSELECT_NEXT_FIRE_TIMEstatic java.lang.StringSELECT_NEXT_TRIGGER_TO_ACQUIREstatic java.lang.StringSELECT_NUM_CALENDARSstatic java.lang.StringSELECT_NUM_JOBSstatic java.lang.StringSELECT_NUM_TRIGGERSstatic java.lang.StringSELECT_NUM_TRIGGERS_FOR_JOBstatic java.lang.StringSELECT_NUM_TRIGGERS_IN_GROUPstatic java.lang.StringSELECT_PAUSED_TRIGGER_GROUPstatic java.lang.StringSELECT_PAUSED_TRIGGER_GROUPSstatic java.lang.StringSELECT_REFERENCED_CALENDARstatic java.lang.StringSELECT_SCHEDULER_STATEstatic java.lang.StringSELECT_SCHEDULER_STATESstatic java.lang.StringSELECT_SIMPLE_TRIGGERstatic java.lang.StringSELECT_TRIGGERstatic java.lang.StringSELECT_TRIGGER_DATAstatic java.lang.StringSELECT_TRIGGER_EXISTENCEstatic java.lang.StringSELECT_TRIGGER_FOR_FIRE_TIMEstatic java.lang.StringSELECT_TRIGGER_GROUPSstatic java.lang.StringSELECT_TRIGGER_GROUPS_FILTEREDstatic java.lang.StringSELECT_TRIGGER_STATEstatic java.lang.StringSELECT_TRIGGER_STATUSstatic java.lang.StringSELECT_TRIGGERS_FOR_CALENDARstatic java.lang.StringSELECT_TRIGGERS_FOR_JOBstatic java.lang.StringSELECT_TRIGGERS_IN_GROUPstatic java.lang.StringSELECT_TRIGGERS_IN_GROUP_LIKEstatic java.lang.StringSELECT_TRIGGERS_IN_STATEstatic java.lang.StringTABLE_PREFIX_SUBSTstatic java.lang.StringUPDATE_BLOB_TRIGGERstatic java.lang.StringUPDATE_CALENDARstatic java.lang.StringUPDATE_CRON_TRIGGERstatic java.lang.StringUPDATE_FIRED_TRIGGERstatic java.lang.StringUPDATE_JOB_DATAstatic java.lang.StringUPDATE_JOB_DETAILstatic java.lang.StringUPDATE_JOB_TRIGGER_STATESstatic java.lang.StringUPDATE_JOB_TRIGGER_STATES_FROM_OTHER_STATEstatic java.lang.StringUPDATE_SCHEDULER_STATEstatic java.lang.StringUPDATE_SIMPLE_TRIGGERstatic java.lang.StringUPDATE_TRIGGERstatic java.lang.StringUPDATE_TRIGGER_GROUP_STATE_FROM_STATEstatic java.lang.StringUPDATE_TRIGGER_GROUP_STATE_FROM_STATESstatic java.lang.StringUPDATE_TRIGGER_SKIP_DATAstatic java.lang.StringUPDATE_TRIGGER_STATEstatic java.lang.StringUPDATE_TRIGGER_STATE_FROM_STATEstatic java.lang.StringUPDATE_TRIGGER_STATE_FROM_STATESstatic java.lang.StringUPDATE_TRIGGER_STATES_FROM_OTHER_STATES- 
+Fields inherited from interface org.quartz.impl.jdbcjobstore.ConstantsALIAS_COL_NEXT_FIRE_TIME, ALL_GROUPS_PAUSED, COL_BLOB, COL_CALENDAR, COL_CALENDAR_NAME, COL_CHECKIN_INTERVAL, COL_CRON_EXPRESSION, COL_DESCRIPTION, COL_END_TIME, COL_ENTRY_ID, COL_ENTRY_STATE, COL_FIRED_TIME, COL_INSTANCE_NAME, COL_IS_DURABLE, COL_IS_NONCONCURRENT, COL_IS_UPDATE_DATA, COL_IS_VOLATILE, COL_JOB_CLASS, COL_JOB_DATAMAP, COL_JOB_GROUP, COL_JOB_NAME, COL_LAST_CHECKIN_TIME, COL_LOCK_NAME, COL_MISFIRE_INSTRUCTION, COL_NEXT_FIRE_TIME, COL_PREV_FIRE_TIME, COL_PRIORITY, COL_REPEAT_COUNT, COL_REPEAT_INTERVAL, COL_REQUESTS_RECOVERY, COL_SCHED_TIME, COL_SCHEDULER_NAME, COL_START_TIME, COL_TIME_ZONE_ID, COL_TIMES_TRIGGERED, COL_TRIGGER_GROUP, COL_TRIGGER_NAME, COL_TRIGGER_STATE, COL_TRIGGER_TYPE, DEFAULT_TABLE_PREFIX, STATE_ACQUIRED, STATE_BLOCKED, STATE_COMPLETE, STATE_DELETED, STATE_ERROR, STATE_EXECUTING, STATE_MISFIRED, STATE_PAUSED, STATE_PAUSED_BLOCKED, STATE_WAITING, TABLE_BLOB_TRIGGERS, TABLE_CALENDARS, TABLE_CRON_TRIGGERS, TABLE_FIRED_TRIGGERS, TABLE_JOB_DETAILS, TABLE_LOCKS, TABLE_PAUSED_TRIGGERS, TABLE_SCHEDULER_STATE, TABLE_SIMPLE_TRIGGERS, TABLE_TRIGGERS, TTYPE_BLOB, TTYPE_CAL_INT, TTYPE_CRON, TTYPE_DAILY_TIME_INT, TTYPE_SIMPLE
+ 
+- 
+ 
+- 
+- 
+- 
+Field Detail- 
+TABLE_PREFIX_SUBSTstatic final java.lang.String TABLE_PREFIX_SUBST - See Also:
+- Constant Field Values
+ 
+ - 
+SCHED_NAME_SUBSTstatic final java.lang.String SCHED_NAME_SUBST - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_STATES_FROM_OTHER_STATESstatic final java.lang.String UPDATE_TRIGGER_STATES_FROM_OTHER_STATES - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_MISFIRED_TRIGGERSstatic final java.lang.String SELECT_MISFIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGERS_IN_STATEstatic final java.lang.String SELECT_TRIGGERS_IN_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_MISFIRED_TRIGGERS_IN_STATEstatic final java.lang.String SELECT_MISFIRED_TRIGGERS_IN_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+COUNT_MISFIRED_TRIGGERS_IN_STATEstatic final java.lang.String COUNT_MISFIRED_TRIGGERS_IN_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_HAS_MISFIRED_TRIGGERS_IN_STATEstatic final java.lang.String SELECT_HAS_MISFIRED_TRIGGERS_IN_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_MISFIRED_TRIGGERS_IN_GROUP_IN_STATEstatic final java.lang.String SELECT_MISFIRED_TRIGGERS_IN_GROUP_IN_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_FIRED_TRIGGERSstatic final java.lang.String DELETE_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_JOB_DETAILstatic final java.lang.String INSERT_JOB_DETAIL - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_JOB_DETAILstatic final java.lang.String UPDATE_JOB_DETAIL - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGERS_FOR_JOBstatic final java.lang.String SELECT_TRIGGERS_FOR_JOB - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGERS_FOR_CALENDARstatic final java.lang.String SELECT_TRIGGERS_FOR_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_JOB_DETAILstatic final java.lang.String DELETE_JOB_DETAIL - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOB_NONCONCURRENTstatic final java.lang.String SELECT_JOB_NONCONCURRENT - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOB_EXISTENCEstatic final java.lang.String SELECT_JOB_EXISTENCE - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_JOB_DATAstatic final java.lang.String UPDATE_JOB_DATA - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOB_DETAILstatic final java.lang.String SELECT_JOB_DETAIL - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NUM_JOBSstatic final java.lang.String SELECT_NUM_JOBS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOB_GROUPSstatic final java.lang.String SELECT_JOB_GROUPS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOBS_IN_GROUP_LIKEstatic final java.lang.String SELECT_JOBS_IN_GROUP_LIKE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOBS_IN_GROUPstatic final java.lang.String SELECT_JOBS_IN_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_TRIGGERstatic final java.lang.String INSERT_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_SIMPLE_TRIGGERstatic final java.lang.String INSERT_SIMPLE_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_CRON_TRIGGERstatic final java.lang.String INSERT_CRON_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_BLOB_TRIGGERstatic final java.lang.String INSERT_BLOB_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_SKIP_DATAstatic final java.lang.String UPDATE_TRIGGER_SKIP_DATA - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGERstatic final java.lang.String UPDATE_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_SIMPLE_TRIGGERstatic final java.lang.String UPDATE_SIMPLE_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_CRON_TRIGGERstatic final java.lang.String UPDATE_CRON_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_BLOB_TRIGGERstatic final java.lang.String UPDATE_BLOB_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_EXISTENCEstatic final java.lang.String SELECT_TRIGGER_EXISTENCE - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_STATEstatic final java.lang.String UPDATE_TRIGGER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_STATE_FROM_STATEstatic final java.lang.String UPDATE_TRIGGER_STATE_FROM_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_GROUP_STATE_FROM_STATEstatic final java.lang.String UPDATE_TRIGGER_GROUP_STATE_FROM_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_STATE_FROM_STATESstatic final java.lang.String UPDATE_TRIGGER_STATE_FROM_STATES - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_TRIGGER_GROUP_STATE_FROM_STATESstatic final java.lang.String UPDATE_TRIGGER_GROUP_STATE_FROM_STATES - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_JOB_TRIGGER_STATESstatic final java.lang.String UPDATE_JOB_TRIGGER_STATES - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_JOB_TRIGGER_STATES_FROM_OTHER_STATEstatic final java.lang.String UPDATE_JOB_TRIGGER_STATES_FROM_OTHER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_SIMPLE_TRIGGERstatic final java.lang.String DELETE_SIMPLE_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_CRON_TRIGGERstatic final java.lang.String DELETE_CRON_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_BLOB_TRIGGERstatic final java.lang.String DELETE_BLOB_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_TRIGGERstatic final java.lang.String DELETE_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NUM_TRIGGERS_FOR_JOBstatic final java.lang.String SELECT_NUM_TRIGGERS_FOR_JOB - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOB_FOR_TRIGGERstatic final java.lang.String SELECT_JOB_FOR_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGERstatic final java.lang.String SELECT_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_DATAstatic final java.lang.String SELECT_TRIGGER_DATA - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_STATEstatic final java.lang.String SELECT_TRIGGER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_STATUSstatic final java.lang.String SELECT_TRIGGER_STATUS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_SIMPLE_TRIGGERstatic final java.lang.String SELECT_SIMPLE_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_CRON_TRIGGERstatic final java.lang.String SELECT_CRON_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_BLOB_TRIGGERstatic final java.lang.String SELECT_BLOB_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NUM_TRIGGERSstatic final java.lang.String SELECT_NUM_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NUM_TRIGGERS_IN_GROUPstatic final java.lang.String SELECT_NUM_TRIGGERS_IN_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_GROUPSstatic final java.lang.String SELECT_TRIGGER_GROUPS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_GROUPS_FILTEREDstatic final java.lang.String SELECT_TRIGGER_GROUPS_FILTERED - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGERS_IN_GROUP_LIKEstatic final java.lang.String SELECT_TRIGGERS_IN_GROUP_LIKE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGERS_IN_GROUPstatic final java.lang.String SELECT_TRIGGERS_IN_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_CALENDARstatic final java.lang.String INSERT_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_CALENDARstatic final java.lang.String UPDATE_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_CALENDAR_EXISTENCEstatic final java.lang.String SELECT_CALENDAR_EXISTENCE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_CALENDARstatic final java.lang.String SELECT_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_REFERENCED_CALENDARstatic final java.lang.String SELECT_REFERENCED_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_CALENDARstatic final java.lang.String DELETE_CALENDAR - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NUM_CALENDARSstatic final java.lang.String SELECT_NUM_CALENDARS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_CALENDARSstatic final java.lang.String SELECT_CALENDARS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NEXT_FIRE_TIMEstatic final java.lang.String SELECT_NEXT_FIRE_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_TRIGGER_FOR_FIRE_TIMEstatic final java.lang.String SELECT_TRIGGER_FOR_FIRE_TIME - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_NEXT_TRIGGER_TO_ACQUIREstatic final java.lang.String SELECT_NEXT_TRIGGER_TO_ACQUIRE - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_FIRED_TRIGGERstatic final java.lang.String INSERT_FIRED_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_FIRED_TRIGGERstatic final java.lang.String UPDATE_FIRED_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_INSTANCES_FIRED_TRIGGERSstatic final java.lang.String SELECT_INSTANCES_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_INSTANCES_RECOVERABLE_FIRED_TRIGGERSstatic final java.lang.String SELECT_INSTANCES_RECOVERABLE_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_JOB_EXECUTION_COUNTstatic final java.lang.String SELECT_JOB_EXECUTION_COUNT - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_FIRED_TRIGGERSstatic final java.lang.String SELECT_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_FIRED_TRIGGERstatic final java.lang.String SELECT_FIRED_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_FIRED_TRIGGER_GROUPstatic final java.lang.String SELECT_FIRED_TRIGGER_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_FIRED_TRIGGERS_OF_JOBstatic final java.lang.String SELECT_FIRED_TRIGGERS_OF_JOB - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_FIRED_TRIGGERS_OF_JOB_GROUPstatic final java.lang.String SELECT_FIRED_TRIGGERS_OF_JOB_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_FIRED_TRIGGERstatic final java.lang.String DELETE_FIRED_TRIGGER - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_INSTANCES_FIRED_TRIGGERSstatic final java.lang.String DELETE_INSTANCES_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_NO_RECOVERY_FIRED_TRIGGERSstatic final java.lang.String DELETE_NO_RECOVERY_FIRED_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_SIMPLE_TRIGGERSstatic final java.lang.String DELETE_ALL_SIMPLE_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_SIMPROP_TRIGGERSstatic final java.lang.String DELETE_ALL_SIMPROP_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_CRON_TRIGGERSstatic final java.lang.String DELETE_ALL_CRON_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_BLOB_TRIGGERSstatic final java.lang.String DELETE_ALL_BLOB_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_TRIGGERSstatic final java.lang.String DELETE_ALL_TRIGGERS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_JOB_DETAILSstatic final java.lang.String DELETE_ALL_JOB_DETAILS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_CALENDARSstatic final java.lang.String DELETE_ALL_CALENDARS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_ALL_PAUSED_TRIGGER_GRPSstatic final java.lang.String DELETE_ALL_PAUSED_TRIGGER_GRPS - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_FIRED_TRIGGER_INSTANCE_NAMESstatic final java.lang.String SELECT_FIRED_TRIGGER_INSTANCE_NAMES - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_SCHEDULER_STATEstatic final java.lang.String INSERT_SCHEDULER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_SCHEDULER_STATEstatic final java.lang.String SELECT_SCHEDULER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_SCHEDULER_STATESstatic final java.lang.String SELECT_SCHEDULER_STATES - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_SCHEDULER_STATEstatic final java.lang.String DELETE_SCHEDULER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+UPDATE_SCHEDULER_STATEstatic final java.lang.String UPDATE_SCHEDULER_STATE - See Also:
+- Constant Field Values
+ 
+ - 
+INSERT_PAUSED_TRIGGER_GROUPstatic final java.lang.String INSERT_PAUSED_TRIGGER_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_PAUSED_TRIGGER_GROUPstatic final java.lang.String SELECT_PAUSED_TRIGGER_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+SELECT_PAUSED_TRIGGER_GROUPSstatic final java.lang.String SELECT_PAUSED_TRIGGER_GROUPS - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_PAUSED_TRIGGER_GROUPstatic final java.lang.String DELETE_PAUSED_TRIGGER_GROUP - See Also:
+- Constant Field Values
+ 
+ - 
+DELETE_PAUSED_TRIGGER_GROUPSstatic final java.lang.String DELETE_PAUSED_TRIGGER_GROUPS - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ 
+-

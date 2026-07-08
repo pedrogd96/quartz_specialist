@@ -1,0 +1,44 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/CounterManagerImpl.html
+TÍTULO: CounterManagerImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.CounterManagerImpl
+ 
+- 
+- All Implemented Interfaces:
+- CounterManager
+ 
+ public class CounterManagerImpl extends java.lang.Object implements CounterManager - Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description CounterManagerImpl(java.util.Timer timer)Constructor that accepts a timer that will be used for scheduling sampled counter if any is created
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description CountercreateCounter(CounterConfig config)Creates a Counter based on tha passed configvoidshutdown(boolean killTimer)Shuts down this counter managervoidshutdownCounter(Counter counter)Shuts down the counter
+ 
+- 
+- 
+- 
+Method Detail- 
+shutdownpublic void shutdown(boolean killTimer) Shuts down this counter manager- Specified by:
+- shutdownin interface- CounterManager
+ 
+ - 
+createCounterpublic Counter createCounter(CounterConfig config) Creates a Counter based on tha passed config- Specified by:
+- createCounterin interface- CounterManager
+- Returns:
+- The counter created and managed by this CounterManager
+ 
+ - 
+shutdownCounterpublic void shutdownCounter(Counter counter) Shuts down the counter- Specified by:
+- shutdownCounterin interface- CounterManager
+ 
+ 
+- 
+ 
+-

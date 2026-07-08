@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/EverythingMatcher.html
+TÍTULO: EverythingMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.EverythingMatcher<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ Matches on the complete key being equal (both name and group).- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Modifier Constructor Description protectedEverythingMatcher()
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description static EverythingMatcher<JobKey>allJobs()Create an EverythingMatcher that matches all jobs.static EverythingMatcher<TriggerKey>allTriggers()Create an EverythingMatcher that matches all triggers.booleanequals(java.lang.Object obj)inthashCode()booleanisMatch(T key)
+ 
+- 
+- 
+- 
+Method Detail- 
+allJobspublic static EverythingMatcher<JobKey> allJobs() Create an EverythingMatcher that matches all jobs.
+ - 
+allTriggerspublic static EverythingMatcher<TriggerKey> allTriggers() Create an EverythingMatcher that matches all triggers.
+ - 
+equalspublic boolean equals(java.lang.Object obj) 
+ 
+- 
+ 
+-

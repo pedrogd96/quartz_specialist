@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/package-summary.html
+TÍTULO: org.quartz.utils.counter (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.utils.counter
+- 
+Interface Summary Interface Description Counter A simple counterCounterManager A Counter Manager that accepts a config to create counters.
+- 
+Class Summary Class Description CounterConfig Config for a simple CounterCounterImpl A simple counter implementationCounterManagerImpl

@@ -1,0 +1,26 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/package-summary.html
+TÍTULO: org.quartz.spi (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+| ClassLoadHelper | An interface for classes wishing to provide the service of loading classes
+ and resources within the scheduler... | 
+| InstanceIdGenerator | 
+ An InstanceIdGenerator is responsible for generating the clusterwide unique 
+ instance id for a Schedulernode. | 
+| JobFactory | 
+ A JobFactory is responsible for producing instances of Jobclasses. | 
+| JobStore | 
+ The interface to be implemented by classes that want to provide a  Job
+ and  Trigger storage mechanism for the
+  QuartzScheduler's use. | 
+| MutableTrigger |  | 
+| OperableTrigger |  | 
+| SchedulerPlugin | 
+ Provides an interface for a class to become a "plugin" to Quartz. | 
+| SchedulerSignaler | An interface to be used by JobStoreinstances in order to
+ communicate signals back to theQuartzScheduler. | 
+| ThreadExecutor | Allows different strategies for scheduling threads. | 
+| ThreadPool | 
+ The interface to be implemented by classes that want to provide a thread
+ pool for the  QuartzScheduler's use. | 
+| TimeBroker | Deprecated. |

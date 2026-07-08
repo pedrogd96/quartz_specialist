@@ -1,0 +1,61 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/SampledRateCounterConfig.html
+TÍTULO: SampledRateCounterConfig (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.CounterConfig
+- 
+- org.quartz.utils.counter.sampled.SampledCounterConfig
+- 
+- org.quartz.utils.counter.sampled.SampledRateCounterConfig
+ 
+ 
+ 
+- 
+ public class SampledRateCounterConfig extends SampledCounterConfig - Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SampledRateCounterConfig(int intervalSecs, int historySize, boolean isResetOnSample)Constructor accepting the interval time in seconds, history-size and whether counters should reset on each sample or not.SampledRateCounterConfig(int intervalSecs, int historySize, boolean isResetOnSample, long initialNumeratorValue, long initialDenominatorValue)Constructor accepting the interval time in seconds, history-size and whether counters should reset on each sample or not.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description CountercreateCounter()Creates and returns a Counter based on the initial value- 
+Methods inherited from class org.quartz.utils.counter.sampled.SampledCounterConfiggetHistorySize, getIntervalSecs, isResetOnSample
+ - 
+Methods inherited from class org.quartz.utils.counter.CounterConfiggetInitialValue
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+SampledRateCounterConfigpublic SampledRateCounterConfig(int intervalSecs, int historySize, boolean isResetOnSample)Constructor accepting the interval time in seconds, history-size and whether counters should reset on each sample or not. Initial values of both numerator and denominator are zeroes- Parameters:
+- intervalSecs-
+- historySize-
+- isResetOnSample-
+ 
+ - 
+SampledRateCounterConfigpublic SampledRateCounterConfig(int intervalSecs, int historySize, boolean isResetOnSample, long initialNumeratorValue, long initialDenominatorValue)Constructor accepting the interval time in seconds, history-size and whether counters should reset on each sample or not. Also the initial values for the numerator and the denominator- Parameters:
+- intervalSecs-
+- historySize-
+- isResetOnSample-
+- initialNumeratorValue-
+- initialDenominatorValue-
+ 
+ 
+- 
+ - 
+Method Detail- 
+createCounterpublic Counter createCounter() Creates and returns a Counter based on the initial value- Overrides:
+- createCounterin class- SampledCounterConfig
+- Returns:
+- The counter created by this config
+ 
+ 
+- 
+ 
+-

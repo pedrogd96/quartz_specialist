@@ -1,0 +1,82 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/BroadcastTriggerListener.html
+TÍTULO: BroadcastTriggerListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.BroadcastTriggerListener
+ 
+- 
+- All Implemented Interfaces:
+- TriggerListener
+ 
+ public class BroadcastTriggerListener extends java.lang.Object implements TriggerListener Holds a List of references to TriggerListener instances and broadcasts all events to them (in order).The broadcasting behavior of this listener to delegate listeners may be more convenient than registering all of the listeners directly with the Scheduler, and provides the flexibility of easily changing which listeners get notified. - Author:
+- James House (jhouse AT revolition DOT net)
+- See Also:
+- addListener(org.quartz.TriggerListener),- removeListener(org.quartz.TriggerListener),- removeListener(String)
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description BroadcastTriggerListener(java.lang.String name)Construct an instance with the given name.BroadcastTriggerListener(java.lang.String name, java.util.List<TriggerListener> listeners)Construct an instance with the given name, and List of listeners.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddListener(TriggerListener listener)java.util.List<TriggerListener>getListeners()java.lang.StringgetName()Get the name of theTriggerListener.booleanremoveListener(java.lang.String listenerName)booleanremoveListener(TriggerListener listener)voidtriggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode)voidtriggerFired(Trigger trigger, JobExecutionContext context)voidtriggerMisfired(Trigger trigger)booleanvetoJobExecution(Trigger trigger, JobExecutionContext context)
+ 
+- 
+- 
+- 
+Constructor Detail- 
+BroadcastTriggerListenerpublic BroadcastTriggerListener(java.lang.String name) Construct an instance with the given name. (Remember to add some delegate listeners!)- Parameters:
+- name- the name of this instance
+ 
+ - 
+BroadcastTriggerListenerpublic BroadcastTriggerListener(java.lang.String name, java.util.List<TriggerListener> listeners)Construct an instance with the given name, and List of listeners.- Parameters:
+- name- the name of this instance
+- listeners- the initial List of TriggerListeners to broadcast to.
+ 
+ 
+- 
+ - 
+Method Detail- 
+getNamepublic java.lang.String getName() Get the name of the TriggerListener.- Specified by:
+- getNamein interface- TriggerListener
+ 
+ - 
+addListenerpublic void addListener(TriggerListener listener) 
+ - 
+removeListenerpublic boolean removeListener(TriggerListener listener) 
+ - 
+removeListenerpublic boolean removeListener(java.lang.String listenerName) 
+ - 
+getListenerspublic java.util.List<TriggerListener> getListeners() 
+ - 
+triggerFiredpublic void triggerFired(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailIt is called before the vetoJobExecution(..)method of this interface.- Specified by:
+- triggerFiredin interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ - 
+vetoJobExecutionpublic boolean vetoJobExecution(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailtrue), the job's execute method will not be called.It is called after the triggerFired(..)method of this interface.- Specified by:
+- vetoJobExecutionin interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ - 
+triggerMisfiredpublic void triggerMisfired(Trigger trigger) Called by the SchedulerTriggerConsideration should be given to how much time is spent in this method, as it will affect all triggers that are misfiring. If you have lots of triggers misfiring at once, it could be an issue it this method does a lot. - Specified by:
+- triggerMisfiredin interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat has misfired.
+ 
+ - 
+triggerCompletepublic void triggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode) Called by the SchedulerTriggerJobDetailtriggered(xx)method has been called.- Specified by:
+- triggerCompletein interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat was fired.
+- context- The- JobExecutionContextthat was passed to the- Job's- execute(xx)method.
+- triggerInstructionCode- the result of the call on the- Trigger's- triggered(xx)method.
+ 
+ 
+- 
+ 
+-

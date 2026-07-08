@@ -1,0 +1,37 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/package-tree.html
+TÍTULO: org.quartz.core Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.core.ListenerManagerImpl (implements org.quartz.ListenerManager)
+- org.quartz.core.NullSampledStatisticsImpl (implements org.quartz.core.SampledStatistics)
+- org.quartz.core.QuartzScheduler (implements org.quartz.core.RemotableQuartzScheduler)
+- org.quartz.core.QuartzSchedulerResources
+- org.quartz.listeners.SchedulerListenerSupport (implements org.quartz.SchedulerListener)
+- org.quartz.core.JobRunShell (implements java.lang.Runnable)
+- org.quartz.core.SampledStatisticsImpl (implements org.quartz.JobListener, org.quartz.core.SampledStatistics, org.quartz.SchedulerListener)
+ 
+- org.quartz.core.SchedulerSignalerImpl (implements org.quartz.spi.SchedulerSignaler)
+- javax.management.StandardMBean (implements javax.management.DynamicMBean, javax.management.MBeanRegistration)
+- org.quartz.core.QuartzSchedulerMBeanImpl (implements org.quartz.JobListener, javax.management.NotificationEmitter, org.quartz.core.jmx.QuartzSchedulerMBean, org.quartz.SchedulerListener)
+ 
+- java.lang.Thread (implements java.lang.Runnable)
+- org.quartz.core.QuartzSchedulerThread
+ 
+- java.lang.Throwable (implements java.io.Serializable)
+- java.lang.Exception
+- org.quartz.SchedulerException
+- org.quartz.core.JobExecutionProcessException
+ 
+ 
+- org.quartz.SchedulerException
+ 
+- java.lang.Exception
+ 
+Interface Hierarchy
+- org.quartz.core.JobRunShellFactory
+- java.rmi.Remote
+- org.quartz.core.RemotableQuartzScheduler
+ 
+- org.quartz.core.SampledStatistics

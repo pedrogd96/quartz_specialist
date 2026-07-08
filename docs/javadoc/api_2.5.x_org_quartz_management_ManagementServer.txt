@@ -1,0 +1,35 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/management/ManagementServer.html
+TÍTULO: ManagementServer (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+ public interface ManagementServerInterface implemented by management servers.- Author:
+- Ludovic Orban, brandony
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description booleanhasRegistered()Returns true if thisManagementServerhas any resources registered.voidregister(QuartzScheduler managedResource)Puts the submitted resource under the purview of thisManagementServer.voidstart()Start the management servervoidstop()Stop the management servervoidunregister(QuartzScheduler managedResource)Removes the submitted resource under the purview of thisManagementServer.
+ 
+- 
+- 
+- 
+Method Detail- 
+startvoid start() Start the management server
+ - 
+stopvoid stop() Stop the management server
+ - 
+registervoid register(QuartzScheduler managedResource) Puts the submitted resource under the purview of thisManagementServer.- Parameters:
+- managedResource- the resource to be managed
+ 
+ - 
+unregistervoid unregister(QuartzScheduler managedResource) Removes the submitted resource under the purview of thisManagementServer.- Parameters:
+- managedResource- the resource to be managed
+ 
+ - 
+hasRegisteredboolean hasRegistered() Returns true if thisManagementServerhas any resources registered.- Returns:
+- true if actively managing resources, false if not.
+ 
+ 
+- 
+ 
+-

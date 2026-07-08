@@ -1,0 +1,52 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/QuartzServer.html
+TÍTULO: QuartzServer (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.SchedulerListenerSupport
+- 
+- org.quartz.impl.QuartzServer
+ 
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerListener
+ 
+ public class QuartzServer extends SchedulerListenerSupport Instantiates an instance of Quartz Scheduler as a stand-alone program, if the scheduler is configured for RMI it will be made available. The main() method of this class currently accepts 0 or 1 arguments, if there is an argument, and its value is "console", then the program will print a short message on the console (std-out) and wait for the user to type "exit" - at which time the scheduler will be shutdown.Future versions of this server should allow additional configuration for responding to scheduler events by allowing the user to specify JobListenerTriggerListenerSchedulerListenerPlease read the Quartz FAQ entries about RMI before asking questions in the forums or mail-lists. - Author:
+- James House
+ 
+- 
+- 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description static voidmain(java.lang.String[] args)voidschedulerError(java.lang.String msg, SchedulerException cause)voidschedulerShutdown()voidserve(SchedulerFactory schedFact, boolean console)- 
+Methods inherited from class org.quartz.listeners.SchedulerListenerSupportgetLog, jobAdded, jobDeleted, jobPaused, jobResumed, jobScheduled, jobsPaused, jobsResumed, jobUnscheduled, schedulerInStandbyMode, schedulerShuttingdown, schedulerStarted, schedulerStarting, schedulingDataCleared, triggerFinalized, triggerPaused, triggerResumed, triggersPaused, triggersResumed
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+servepublic void serve(SchedulerFactory schedFact, boolean console) throws java.lang.Exception - Throws:
+- java.lang.Exception
+ 
+ - 
+schedulerErrorpublic void schedulerError(java.lang.String msg, SchedulerException cause)Called by the SchedulerJobStore, or the inability to instantiate aJobinstance when itsTriggerhas fired.The getErrorCode()method of the given SchedulerException can be used to determine more specific information about the type of error that was encountered.- Specified by:
+- schedulerErrorin interface- SchedulerListener
+- Overrides:
+- schedulerErrorin class- SchedulerListenerSupport
+ 
+ - 
+schedulerShutdownpublic void schedulerShutdown() - Specified by:
+- schedulerShutdownin interface- SchedulerListener
+- Overrides:
+- schedulerShutdownin class- SchedulerListenerSupport
+ 
+ - 
+mainpublic static void main(java.lang.String[] args) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ 
+- 
+ 
+-

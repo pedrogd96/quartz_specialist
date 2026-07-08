@@ -1,0 +1,14 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/UpdateJob.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Update an existing job
+Update an existing job
+   
+// Add the new job to the scheduler, instructing it to "replace"
+//  the existing job with the given name and group (if any)
+JobDetail job1 = newJob(MyJobClass.class)
+    .withIdentity("job1", "group1")
+    .build();
+// store, and set overwrite flag to 'true'     
+scheduler.addJob(job1, true);

@@ -1,0 +1,57 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/Trigger.TriggerState.html
+TÍTULO: Trigger.TriggerState (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Enum<Trigger.TriggerState>
+- 
+- org.quartz.Trigger.TriggerState
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Comparable<Trigger.TriggerState>
+ - Enclosing interface:
+- Trigger
+ 
+ public static enum Trigger.TriggerState extends java.lang.Enum<Trigger.TriggerState> 
+- 
+- 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static Trigger.TriggerStatevalueOf(java.lang.String name)Returns the enum constant of this type with the specified name.static Trigger.TriggerState[]values()Returns an array containing the constants of this enum type, in the order they are declared.
+ 
+- 
+- 
+- 
+Enum Constant Detail- 
+NONEpublic static final Trigger.TriggerState NONE 
+ - 
+NORMALpublic static final Trigger.TriggerState NORMAL 
+ - 
+PAUSEDpublic static final Trigger.TriggerState PAUSED 
+ - 
+COMPLETEpublic static final Trigger.TriggerState COMPLETE 
+ - 
+ERRORpublic static final Trigger.TriggerState ERROR 
+ - 
+BLOCKEDpublic static final Trigger.TriggerState BLOCKED 
+ 
+- 
+ - 
+Method Detail- 
+valuespublic static Trigger.TriggerState[] values() Returns an array containing the constants of this enum type, in the order they are declared. This method may be used to iterate over the constants as follows:for (Trigger.TriggerState c : Trigger.TriggerState.values()) System.out.println(c); - Returns:
+- an array containing the constants of this enum type, in the order they are declared
+ 
+ - 
+valueOfpublic static Trigger.TriggerState valueOf(java.lang.String name) Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)- Parameters:
+- name- the name of the enum constant to be returned.
+- Returns:
+- the enum constant with the specified name
+- Throws:
+- java.lang.IllegalArgumentException- if this enum type has no constant with the specified name
+- java.lang.NullPointerException- if the argument is null
+ 
+ 
+- 
+ 
+-

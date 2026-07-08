@@ -1,0 +1,11 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/interrupt/package-tree.html
+TÍTULO: org.quartz.plugins.interrupt Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.listeners.TriggerListenerSupport (implements org.quartz.TriggerListener)
+- org.quartz.plugins.interrupt.JobInterruptMonitorPlugin (implements org.quartz.spi.SchedulerPlugin)
+ 
+ 
+- org.quartz.listeners.TriggerListenerSupport (implements org.quartz.TriggerListener)

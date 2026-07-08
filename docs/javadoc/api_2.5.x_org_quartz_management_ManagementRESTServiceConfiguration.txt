@@ -1,0 +1,78 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/management/ManagementRESTServiceConfiguration.html
+TÍTULO: ManagementRESTServiceConfiguration (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.management.ManagementRESTServiceConfiguration
+ 
+- 
+ public class ManagementRESTServiceConfiguration extends java.lang.ObjectConfiguration class of management REST services.- Author:
+- Ludovic Orban TODO : could be merged with ehcache ManagementRESTServiceConfiguration in a common module
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringDEFAULT_BINDDefault bind value.static intDEFAULT_SECURITY_SVC_TIMEOUTDefault timeout for the connection to the configured security service
+ - 
+Constructor SummaryConstructors Constructor Description ManagementRESTServiceConfiguration()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.StringgetBind()Get the host:port pair to which the REST server should be bound.java.lang.StringgetHost()Get the host part of the host:port pair to which the REST server should be bound.intgetPort()Get the port part of the host:port pair to which the REST server should be bound.java.lang.StringgetSecurityServiceLocation()Returns the security service location required for trusted identity assertion to the embedded REST management service.intgetSecurityServiceTimeout()Returns the connection/read timeout value for the security service in milliseconds.booleanisEnabled()Check if the REST services should be enabled or not.voidsetBind(java.lang.String bind)Set the host:port pair to which the REST server should be bound.voidsetEnabled(boolean enabled)Set that the REST services should be enabled or disabled.voidsetSecurityServiceLocation(java.lang.String securityServiceURL)Sets the security service location required for trusted identity assertion to the embedded REST management service.voidsetSecurityServiceTimeout(int securityServiceTimeout)Sets the connection/read timeout value for the security service in milliseconds.
+ 
+- 
+- 
+- 
+Field Detail- 
+DEFAULT_BINDpublic static final java.lang.String DEFAULT_BIND Default bind value.- See Also:
+- Constant Field Values
+ 
+ - 
+DEFAULT_SECURITY_SVC_TIMEOUTpublic static final int DEFAULT_SECURITY_SVC_TIMEOUT Default timeout for the connection to the configured security service- See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+isEnabledpublic boolean isEnabled() Check if the REST services should be enabled or not.- Returns:
+- true if REST services should be enabled.
+ 
+ - 
+setEnabledpublic void setEnabled(boolean enabled) Set that the REST services should be enabled or disabled.- Parameters:
+- enabled- true if the REST services should be enabled.
+ 
+ - 
+getSecurityServiceLocationpublic java.lang.String getSecurityServiceLocation() Returns the security service location required for trusted identity assertion to the embedded REST management service. This feature is only available with an enterprise license.If this value is set, then this service will require secure dialog with the TMS or other 3rd party REST client implementations. The service furnished by the enterprise version of the TMC is located is provided at /api/assertIdentity. - Returns:
+- a string representing the URL of the security service.
+ 
+ - 
+setSecurityServiceLocationpublic void setSecurityServiceLocation(java.lang.String securityServiceURL) Sets the security service location required for trusted identity assertion to the embedded REST management service. This feature is only available with an enterprise license.If this value is set, then this service will require secure dialog with the TMS or other 3rd party REST client implementations. The service furnished by the enterprise version of the TMC is located is provided at /api/assertIdentity. - Parameters:
+- securityServiceURL- a string representing the URL of the security service.
+ 
+ - 
+getSecurityServiceTimeoutpublic int getSecurityServiceTimeout() Returns the connection/read timeout value for the security service in milliseconds.- Returns:
+- security service timeout
+ 
+ - 
+setSecurityServiceTimeoutpublic void setSecurityServiceTimeout(int securityServiceTimeout) Sets the connection/read timeout value for the security service in milliseconds.- Parameters:
+- securityServiceTimeout- milliseconds to timeout
+ 
+ - 
+getBindpublic java.lang.String getBind() Get the host:port pair to which the REST server should be bound. Format is: [IP address|host name]:[port number]- Returns:
+- the host:port pair to which the REST server should be bound.
+ 
+ - 
+getHostpublic java.lang.String getHost() Get the host part of the host:port pair to which the REST server should be bound.- Returns:
+- the host part of the host:port pair to which the REST server should be bound.
+ 
+ - 
+getPortpublic int getPort() Get the port part of the host:port pair to which the REST server should be bound.- Returns:
+- the port part of the host:port pair to which the REST server should be bound.
+ 
+ - 
+setBindpublic void setBind(java.lang.String bind) Set the host:port pair to which the REST server should be bound.- Parameters:
+- bind- host:port pair to which the REST server should be bound.
+ 
+ 
+- 
+ 
+-

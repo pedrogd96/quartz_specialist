@@ -1,0 +1,614 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/QuartzSchedulerMBeanImpl.html
+TÍTULO: QuartzSchedulerMBeanImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- javax.management.StandardMBean
+- 
+- org.quartz.core.QuartzSchedulerMBeanImpl
+ 
+ 
+- 
+- All Implemented Interfaces:
+- javax.management.DynamicMBean,- javax.management.MBeanRegistration,- javax.management.NotificationBroadcaster,- javax.management.NotificationEmitter,- QuartzSchedulerMBean,- JobListener,- SchedulerListener
+ 
+ public class QuartzSchedulerMBeanImpl extends javax.management.StandardMBean implements javax.management.NotificationEmitter, QuartzSchedulerMBean, JobListener, SchedulerListener 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected org.quartz.core.QuartzSchedulerMBeanImpl.Emitteremitteremitterprotected java.util.concurrent.atomic.AtomicLongsequenceNumbersequenceNumber- 
+Fields inherited from interface org.quartz.core.jmx.QuartzSchedulerMBeanJOB_ADDED, JOB_DELETED, JOB_EXECUTION_VETOED, JOB_SCHEDULED, JOB_TO_BE_EXECUTED, JOB_UNSCHEDULED, JOB_WAS_EXECUTED, JOBS_PAUSED, JOBS_RESUMED, SAMPLED_STATISTICS_ENABLED, SAMPLED_STATISTICS_RESET, SCHEDULER_ERROR, SCHEDULER_PAUSED, SCHEDULER_SHUTDOWN, SCHEDULER_STARTED, SCHEDULING_DATA_CLEARED, TRIGGER_FINALIZED, TRIGGERS_PAUSED, TRIGGERS_RESUMED
+ 
+- 
+ - 
+Constructor SummaryConstructors Modifier Constructor Description protectedQuartzSchedulerMBeanImpl(QuartzScheduler scheduler)QuartzSchedulerMBeanImpl
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, boolean replace)Adds a durable job described by abstractJobInfo, which must contain the fully-qualified JobDetail class name under the key "jobDetailClass." That JobDetail type must contain a no-arg constructor and have public access.voidaddJob(javax.management.openmbean.CompositeData jobDetail, boolean replace)voidaddNotificationListener(javax.management.NotificationListener listener, javax.management.NotificationFilter filter, java.lang.Object callBack)voidclear()voiddeleteCalendar(java.lang.String calendarName)booleandeleteJob(java.lang.String jobName, java.lang.String jobGroupName)javax.management.openmbean.TabularDatagetAllJobDetails()java.util.List<javax.management.openmbean.CompositeData>getAllTriggers()java.util.List<java.lang.String>getCalendarNames()javax.management.openmbean.TabularDatagetCurrentlyExecutingJobs()javax.management.openmbean.CompositeDatagetJobDetail(java.lang.String jobName, java.lang.String jobGroupName)java.util.List<java.lang.String>getJobGroupNames()java.util.List<java.lang.String>getJobNames(java.lang.String groupName)longgetJobsCompletedMostRecentSample()longgetJobsExecutedMostRecentSample()longgetJobsScheduledMostRecentSample()java.lang.StringgetJobStoreClassName()java.lang.StringgetName()Get the name of theJobListener.javax.management.MBeanNotificationInfo[]getNotificationInfo()java.util.Set<java.lang.String>getPausedTriggerGroups()java.util.Map<java.lang.String,java.lang.Long>getPerformanceMetrics()java.lang.StringgetSchedulerInstanceId()java.lang.StringgetSchedulerName()java.lang.StringgetThreadPoolClassName()intgetThreadPoolSize()javax.management.openmbean.CompositeDatagetTrigger(java.lang.String name, java.lang.String groupName)java.util.List<java.lang.String>getTriggerGroupNames()java.util.List<java.lang.String>getTriggerNames(java.lang.String groupName)java.util.List<javax.management.openmbean.CompositeData>getTriggersOfJob(java.lang.String jobName, java.lang.String jobGroupName)java.lang.StringgetTriggerState(java.lang.String triggerName, java.lang.String triggerGroupName)java.lang.StringgetVersion()booleaninterruptJob(java.lang.String fireInstanceId)booleaninterruptJob(java.lang.String jobName, java.lang.String jobGroupName)booleanisSampledStatisticsEnabled()booleanisShutdown()booleanisStandbyMode()booleanisStarted()voidjobAdded(JobDetail jobDetail)voidjobDeleted(JobKey jobKey)voidjobExecutionVetoed(JobExecutionContext context)voidjobPaused(JobKey jobKey)voidjobResumed(JobKey jobKey)voidjobScheduled(Trigger trigger)voidjobsPaused(java.lang.String jobGroup)voidjobsResumed(java.lang.String jobGroup)voidjobToBeExecuted(JobExecutionContext context)voidjobUnscheduled(TriggerKey triggerKey)voidjobWasExecuted(JobExecutionContext context, JobExecutionException jobException)voidpauseAllTriggers()voidpauseJob(java.lang.String jobName, java.lang.String jobGroup)voidpauseJobGroup(java.lang.String jobGroup)voidpauseJobs(GroupMatcher<JobKey> matcher)voidpauseJobsAll()Pause all jobs whose group is anythingvoidpauseJobsContaining(java.lang.String jobGroupToken)Pause all jobs whose group contains jobGroupTokenvoidpauseJobsEndingWith(java.lang.String jobGroupSuffix)Pause all jobs whose group ends with jobGroupSuffixvoidpauseJobsStartingWith(java.lang.String jobGroupPrefix)Pause all jobs whose group starts with jobGroupPrefixvoidpauseTrigger(java.lang.String triggerName, java.lang.String triggerGroup)voidpauseTriggerGroup(java.lang.String triggerGroup)voidpauseTriggersAll()Pause all triggers whose group is anythingvoidpauseTriggersContaining(java.lang.String triggerGroupToken)Pause all triggers whose group contains triggerGroupTokenvoidpauseTriggersEndingWith(java.lang.String triggerGroupSuffix)Pause all triggers whose group ends with triggerGroupSuffixvoidpauseTriggersStartingWith(java.lang.String triggerGroupPrefix)Pause all triggers whose group starts with triggerGroupPrefixvoidremoveNotificationListener(javax.management.NotificationListener listener)voidremoveNotificationListener(javax.management.NotificationListener listener, javax.management.NotificationFilter filter, java.lang.Object callBack)voidresumeAllTriggers()voidresumeJob(java.lang.String jobName, java.lang.String jobGroup)voidresumeJobGroup(java.lang.String jobGroup)Resume all jobs in the given groupvoidresumeJobs(GroupMatcher<JobKey> matcher)voidresumeJobsAll()Resume all jobs whose group is anythingvoidresumeJobsContaining(java.lang.String jobGroupToken)Resume all jobs whose group contains jobGroupTokenvoidresumeJobsEndingWith(java.lang.String jobGroupSuffix)Resume all jobs whose group ends with jobGroupSuffixvoidresumeJobsStartingWith(java.lang.String jobGroupPrefix)Resume all jobs whose group starts with jobGroupPrefixvoidresumeTrigger(java.lang.String triggerName, java.lang.String triggerGroup)voidresumeTriggerGroup(java.lang.String triggerGroup)voidresumeTriggersAll()Resume all triggers whose group is anythingvoidresumeTriggersContaining(java.lang.String triggerGroupToken)Resume all triggers whose group contains triggerGroupTokenvoidresumeTriggersEndingWith(java.lang.String triggerGroupSuffix)Resume all triggers whose group ends with triggerGroupSuffixvoidresumeTriggersStartingWith(java.lang.String triggerGroupPrefix)Resume all triggers whose group starts with triggerGroupPrefixvoidscheduleBasicJob(java.util.Map<java.lang.String,java.lang.Object> jobDetailInfo, java.util.Map<java.lang.String,java.lang.Object> triggerInfo)Schedules a job using the given Cron/Simple triggerInfo.java.util.DatescheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.lang.String triggerName, java.lang.String triggerGroup)Schedule an existing job with an existing trigger.voidscheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo)Schedules the specified job using a trigger described by abstractTriggerInfo, which must contain the fully-qualified trigger class name under the key "triggerClass." That trigger type must contain a no-arg constructor and have public access.voidscheduleJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo)Schedules an arbitrary job described by abstractJobInfo using a trigger specified by abstractTriggerInfo.voidschedulerError(java.lang.String msg, SchedulerException cause)voidschedulerInStandbyMode()voidschedulerShutdown()voidschedulerShuttingdown()voidschedulerStarted()voidschedulerStarting()voidschedulingDataCleared()voidsendNotification(java.lang.String eventType)sendNotificationvoidsendNotification(java.lang.String eventType, java.lang.Object data)sendNotificationvoidsendNotification(java.lang.String eventType, java.lang.Object data, java.lang.String msg)sendNotificationvoidsetSampledStatisticsEnabled(boolean enabled)voidshutdown()voidstandby()voidstart()voidtriggerFinalized(Trigger trigger)voidtriggerJob(java.lang.String jobName, java.lang.String jobGroup, java.util.Map<java.lang.String,java.lang.String> jobDataMap)voidtriggerJob(javax.management.openmbean.CompositeData trigger)voidtriggerPaused(TriggerKey triggerKey)voidtriggerResumed(TriggerKey triggerKey)voidtriggersPaused(java.lang.String triggerGroup)voidtriggersResumed(java.lang.String triggerGroup)booleanunscheduleJob(java.lang.String triggerName, java.lang.String triggerGroup)- 
+Methods inherited from class javax.management.StandardMBeancacheMBeanInfo, getAttribute, getAttributes, getCachedMBeanInfo, getClassName, getConstructors, getDescription, getDescription, getDescription, getDescription, getDescription, getDescription, getDescription, getImpact, getImplementation, getImplementationClass, getMBeanInfo, getMBeanInterface, getParameterName, getParameterName, invoke, postDeregister, postRegister, preDeregister, preRegister, setAttribute, setAttributes, setImplementation
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+QuartzSchedulerMBeanImplprotected QuartzSchedulerMBeanImpl(QuartzScheduler scheduler) throws javax.management.NotCompliantMBeanException QuartzSchedulerMBeanImpl- Throws:
+- javax.management.NotCompliantMBeanException
+ 
+ 
+- 
+ - 
+Method Detail- 
+getCurrentlyExecutingJobspublic javax.management.openmbean.TabularData getCurrentlyExecutingJobs() throws java.lang.Exception- Specified by:
+- getCurrentlyExecutingJobsin interface- QuartzSchedulerMBean
+- Returns:
+- TabularData of CompositeData:JobExecutionContext
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getAllJobDetailspublic javax.management.openmbean.TabularData getAllJobDetails() throws java.lang.Exception- Specified by:
+- getAllJobDetailsin interface- QuartzSchedulerMBean
+- Returns:
+- TabularData of CompositeData:JobDetail
+- Throws:
+- java.lang.Exception
+- See Also:
+- JobDetailSupport
+ 
+ - 
+getAllTriggerspublic java.util.List<javax.management.openmbean.CompositeData> getAllTriggers() throws java.lang.Exception- Specified by:
+- getAllTriggersin interface- QuartzSchedulerMBean
+- Returns:
+- List of CompositeData:[CronTrigger|SimpleTrigger]
+- Throws:
+- java.lang.Exception
+- See Also:
+- TriggerSupport
+ 
+ - 
+addJobpublic void addJob(javax.management.openmbean.CompositeData jobDetail, boolean replace) throws java.lang.Exception- Specified by:
+- addJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleBasicJobpublic void scheduleBasicJob(java.util.Map<java.lang.String,java.lang.Object> jobDetailInfo, java.util.Map<java.lang.String,java.lang.Object> triggerInfo) throws java.lang.ExceptionSchedules a job using the given Cron/Simple triggerInfo. The triggerInfo and jobDetailInfo must contain well-known attribute values. TriggerInfo attributes: name, group, description, calendarName, priority, CronExpression | (startTime, endTime, repeatCount, repeatInterval) JobDetailInfo attributes: name, group, description, jobClass, jobDataMap, durability, shouldRecover- Specified by:
+- scheduleBasicJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleJobpublic void scheduleJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo) throws java.lang.ExceptionSchedules an arbitrary job described by abstractJobInfo using a trigger specified by abstractTriggerInfo. AbstractTriggerInfo and AbstractJobInfo must contain the following String attributes. AbstractTriggerInfo: triggerClass, the fully-qualified class name of a concrete Trigger type AbstractJobInfo: jobDetailClass, the fully-qualified class name of a concrete JobDetail type If the Trigger and JobDetail can be successfully instantiated, the remaining attributes will be reflectively applied to those instances. The remaining attributes are limited to the types:Integer, Double, Float, String, Boolean, Date, Character, Map<String, Object>. Maps are further limited to containing values from the same set of types, less Map itself.- Specified by:
+- scheduleJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleJobpublic void scheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo) throws java.lang.ExceptionSchedules the specified job using a trigger described by abstractTriggerInfo, which must contain the fully-qualified trigger class name under the key "triggerClass." That trigger type must contain a no-arg constructor and have public access. Other attributes are applied reflectively and are limited to the types:Integer, Double, Float, String, Boolean, Date, Character, Map<String, Object>.Maps are limited to containing values from the same set of types, less Map itself.- Specified by:
+- scheduleJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+addJobpublic void addJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, boolean replace) throws java.lang.ExceptionAdds a durable job described by abstractJobInfo, which must contain the fully-qualified JobDetail class name under the key "jobDetailClass." That JobDetail type must contain a no-arg constructor and have public access. Other attributes are applied reflectively and are limited to the types:Integer, Double, Float, String, Boolean, Date, Character, Map<String, Object>.Maps are limited to containing values from the same set of types, less Map itself.- Specified by:
+- addJobin interface- QuartzSchedulerMBean
+- Parameters:
+- abstractJobInfo- map of attributes defining job
+- replace- whether or not to replace a preexisting job with the same key
+- Throws:
+- java.lang.Exception
+ 
+ - 
+deleteCalendarpublic void deleteCalendar(java.lang.String calendarName) throws java.lang.Exception- Specified by:
+- deleteCalendarin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+deleteJobpublic boolean deleteJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Specified by:
+- deleteJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getCalendarNamespublic java.util.List<java.lang.String> getCalendarNames() throws java.lang.Exception- Specified by:
+- getCalendarNamesin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getJobDetailpublic javax.management.openmbean.CompositeData getJobDetail(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Specified by:
+- getJobDetailin interface- QuartzSchedulerMBean
+- Returns:
+- CompositeData:JobDetail
+- Throws:
+- java.lang.Exception
+- See Also:
+- JobDetailSupport
+ 
+ - 
+getJobGroupNamespublic java.util.List<java.lang.String> getJobGroupNames() throws java.lang.Exception- Specified by:
+- getJobGroupNamesin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getJobNamespublic java.util.List<java.lang.String> getJobNames(java.lang.String groupName) throws java.lang.Exception- Specified by:
+- getJobNamesin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getJobStoreClassNamepublic java.lang.String getJobStoreClassName() - Specified by:
+- getJobStoreClassNamein interface- QuartzSchedulerMBean
+ 
+ - 
+getPausedTriggerGroupspublic java.util.Set<java.lang.String> getPausedTriggerGroups() throws java.lang.Exception- Specified by:
+- getPausedTriggerGroupsin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerpublic javax.management.openmbean.CompositeData getTrigger(java.lang.String name, java.lang.String groupName) throws java.lang.Exception- Specified by:
+- getTriggerin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerGroupNamespublic java.util.List<java.lang.String> getTriggerGroupNames() throws java.lang.Exception- Specified by:
+- getTriggerGroupNamesin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerNamespublic java.util.List<java.lang.String> getTriggerNames(java.lang.String groupName) throws java.lang.Exception- Specified by:
+- getTriggerNamesin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerStatepublic java.lang.String getTriggerState(java.lang.String triggerName, java.lang.String triggerGroupName) throws java.lang.Exception- Specified by:
+- getTriggerStatein interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggersOfJobpublic java.util.List<javax.management.openmbean.CompositeData> getTriggersOfJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Specified by:
+- getTriggersOfJobin interface- QuartzSchedulerMBean
+- Returns:
+- List of CompositeData:[CronTrigger|SimpleTrigger] for the specified job.
+- Throws:
+- java.lang.Exception
+- See Also:
+- TriggerSupport
+ 
+ - 
+interruptJobpublic boolean interruptJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Specified by:
+- interruptJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+interruptJobpublic boolean interruptJob(java.lang.String fireInstanceId) throws java.lang.Exception- Specified by:
+- interruptJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleJobpublic java.util.Date scheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.lang.String triggerName, java.lang.String triggerGroup) throws java.lang.ExceptionSchedule an existing job with an existing trigger.- Specified by:
+- scheduleJobin interface- QuartzSchedulerMBean
+- Returns:
+- date of nextFireTime
+- Throws:
+- java.lang.Exception
+ 
+ - 
+unscheduleJobpublic boolean unscheduleJob(java.lang.String triggerName, java.lang.String triggerGroup) throws java.lang.Exception- Specified by:
+- unscheduleJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+clearpublic void clear() throws java.lang.Exception- Specified by:
+- clearin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getVersionpublic java.lang.String getVersion() - Specified by:
+- getVersionin interface- QuartzSchedulerMBean
+ 
+ - 
+isShutdownpublic boolean isShutdown() - Specified by:
+- isShutdownin interface- QuartzSchedulerMBean
+ 
+ - 
+isStartedpublic boolean isStarted() - Specified by:
+- isStartedin interface- QuartzSchedulerMBean
+ 
+ - 
+startpublic void start() throws java.lang.Exception- Specified by:
+- startin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+shutdownpublic void shutdown() - Specified by:
+- shutdownin interface- QuartzSchedulerMBean
+ 
+ - 
+standbypublic void standby() - Specified by:
+- standbyin interface- QuartzSchedulerMBean
+ 
+ - 
+isStandbyModepublic boolean isStandbyMode() - Specified by:
+- isStandbyModein interface- QuartzSchedulerMBean
+ 
+ - 
+getSchedulerNamepublic java.lang.String getSchedulerName() - Specified by:
+- getSchedulerNamein interface- QuartzSchedulerMBean
+ 
+ - 
+getSchedulerInstanceIdpublic java.lang.String getSchedulerInstanceId() - Specified by:
+- getSchedulerInstanceIdin interface- QuartzSchedulerMBean
+ 
+ - 
+getThreadPoolClassNamepublic java.lang.String getThreadPoolClassName() - Specified by:
+- getThreadPoolClassNamein interface- QuartzSchedulerMBean
+ 
+ - 
+getThreadPoolSizepublic int getThreadPoolSize() - Specified by:
+- getThreadPoolSizein interface- QuartzSchedulerMBean
+ 
+ - 
+pauseJobpublic void pauseJob(java.lang.String jobName, java.lang.String jobGroup) throws java.lang.Exception- Specified by:
+- pauseJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobspublic void pauseJobs(GroupMatcher<JobKey> matcher) throws java.lang.Exception - Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobGrouppublic void pauseJobGroup(java.lang.String jobGroup) throws java.lang.Exception- Specified by:
+- pauseJobGroupin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsStartingWithpublic void pauseJobsStartingWith(java.lang.String jobGroupPrefix) throws java.lang.ExceptionPause all jobs whose group starts with jobGroupPrefix- Specified by:
+- pauseJobsStartingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsEndingWithpublic void pauseJobsEndingWith(java.lang.String jobGroupSuffix) throws java.lang.ExceptionPause all jobs whose group ends with jobGroupSuffix- Specified by:
+- pauseJobsEndingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsContainingpublic void pauseJobsContaining(java.lang.String jobGroupToken) throws java.lang.ExceptionPause all jobs whose group contains jobGroupToken- Specified by:
+- pauseJobsContainingin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsAllpublic void pauseJobsAll() throws java.lang.ExceptionPause all jobs whose group is anything- Specified by:
+- pauseJobsAllin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseAllTriggerspublic void pauseAllTriggers() throws java.lang.Exception- Specified by:
+- pauseAllTriggersin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggerGrouppublic void pauseTriggerGroup(java.lang.String triggerGroup) throws java.lang.Exception- Specified by:
+- pauseTriggerGroupin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersStartingWithpublic void pauseTriggersStartingWith(java.lang.String triggerGroupPrefix) throws java.lang.ExceptionPause all triggers whose group starts with triggerGroupPrefix- Specified by:
+- pauseTriggersStartingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersEndingWithpublic void pauseTriggersEndingWith(java.lang.String triggerGroupSuffix) throws java.lang.ExceptionPause all triggers whose group ends with triggerGroupSuffix- Specified by:
+- pauseTriggersEndingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersContainingpublic void pauseTriggersContaining(java.lang.String triggerGroupToken) throws java.lang.ExceptionPause all triggers whose group contains triggerGroupToken- Specified by:
+- pauseTriggersContainingin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersAllpublic void pauseTriggersAll() throws java.lang.ExceptionPause all triggers whose group is anything- Specified by:
+- pauseTriggersAllin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggerpublic void pauseTrigger(java.lang.String triggerName, java.lang.String triggerGroup) throws java.lang.Exception- Specified by:
+- pauseTriggerin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeAllTriggerspublic void resumeAllTriggers() throws java.lang.Exception- Specified by:
+- resumeAllTriggersin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobpublic void resumeJob(java.lang.String jobName, java.lang.String jobGroup) throws java.lang.Exception- Specified by:
+- resumeJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobspublic void resumeJobs(GroupMatcher<JobKey> matcher) throws java.lang.Exception - Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobGrouppublic void resumeJobGroup(java.lang.String jobGroup) throws java.lang.ExceptionResume all jobs in the given group- Specified by:
+- resumeJobGroupin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsStartingWithpublic void resumeJobsStartingWith(java.lang.String jobGroupPrefix) throws java.lang.ExceptionResume all jobs whose group starts with jobGroupPrefix- Specified by:
+- resumeJobsStartingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsEndingWithpublic void resumeJobsEndingWith(java.lang.String jobGroupSuffix) throws java.lang.ExceptionResume all jobs whose group ends with jobGroupSuffix- Specified by:
+- resumeJobsEndingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsContainingpublic void resumeJobsContaining(java.lang.String jobGroupToken) throws java.lang.ExceptionResume all jobs whose group contains jobGroupToken- Specified by:
+- resumeJobsContainingin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsAllpublic void resumeJobsAll() throws java.lang.ExceptionResume all jobs whose group is anything- Specified by:
+- resumeJobsAllin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggerpublic void resumeTrigger(java.lang.String triggerName, java.lang.String triggerGroup) throws java.lang.Exception- Specified by:
+- resumeTriggerin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggerGrouppublic void resumeTriggerGroup(java.lang.String triggerGroup) throws java.lang.Exception- Specified by:
+- resumeTriggerGroupin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersStartingWithpublic void resumeTriggersStartingWith(java.lang.String triggerGroupPrefix) throws java.lang.ExceptionResume all triggers whose group starts with triggerGroupPrefix- Specified by:
+- resumeTriggersStartingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersEndingWithpublic void resumeTriggersEndingWith(java.lang.String triggerGroupSuffix) throws java.lang.ExceptionResume all triggers whose group ends with triggerGroupSuffix- Specified by:
+- resumeTriggersEndingWithin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersContainingpublic void resumeTriggersContaining(java.lang.String triggerGroupToken) throws java.lang.ExceptionResume all triggers whose group contains triggerGroupToken- Specified by:
+- resumeTriggersContainingin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersAllpublic void resumeTriggersAll() throws java.lang.ExceptionResume all triggers whose group is anything- Specified by:
+- resumeTriggersAllin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+triggerJobpublic void triggerJob(java.lang.String jobName, java.lang.String jobGroup, java.util.Map<java.lang.String,java.lang.String> jobDataMap) throws java.lang.Exception- Specified by:
+- triggerJobin interface- QuartzSchedulerMBean
+- Throws:
+- java.lang.Exception
+ 
+ - 
+triggerJobpublic void triggerJob(javax.management.openmbean.CompositeData trigger) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+jobAddedpublic void jobAdded(JobDetail jobDetail) - Specified by:
+- jobAddedin interface- SchedulerListener
+ 
+ - 
+jobDeletedpublic void jobDeleted(JobKey jobKey) - Specified by:
+- jobDeletedin interface- SchedulerListener
+ 
+ - 
+jobScheduledpublic void jobScheduled(Trigger trigger) - Specified by:
+- jobScheduledin interface- SchedulerListener
+ 
+ - 
+jobUnscheduledpublic void jobUnscheduled(TriggerKey triggerKey) - Specified by:
+- jobUnscheduledin interface- SchedulerListener
+- See Also:
+- SchedulerListener.schedulingDataCleared()
+ 
+ - 
+schedulingDataClearedpublic void schedulingDataCleared() - Specified by:
+- schedulingDataClearedin interface- SchedulerListener
+ 
+ - 
+jobPausedpublic void jobPaused(JobKey jobKey) - Specified by:
+- jobPausedin interface- SchedulerListener
+ 
+ - 
+jobsPausedpublic void jobsPaused(java.lang.String jobGroup) - Specified by:
+- jobsPausedin interface- SchedulerListener
+- Parameters:
+- jobGroup- the paused group, or null if all were paused
+ 
+ - 
+jobsResumedpublic void jobsResumed(java.lang.String jobGroup) - Specified by:
+- jobsResumedin interface- SchedulerListener
+ 
+ - 
+jobResumedpublic void jobResumed(JobKey jobKey) - Specified by:
+- jobResumedin interface- SchedulerListener
+ 
+ - 
+schedulerErrorpublic void schedulerError(java.lang.String msg, SchedulerException cause)Called by the SchedulerJobStore, or the inability to instantiate aJobinstance when itsTriggerhas fired.The getErrorCode()method of the given SchedulerException can be used to determine more specific information about the type of error that was encountered.- Specified by:
+- schedulerErrorin interface- SchedulerListener
+ 
+ - 
+schedulerStartedpublic void schedulerStarted() - Specified by:
+- schedulerStartedin interface- SchedulerListener
+ 
+ - 
+schedulerStartingpublic void schedulerStarting() - Specified by:
+- schedulerStartingin interface- SchedulerListener
+ 
+ - 
+schedulerInStandbyModepublic void schedulerInStandbyMode() - Specified by:
+- schedulerInStandbyModein interface- SchedulerListener
+ 
+ - 
+schedulerShutdownpublic void schedulerShutdown() - Specified by:
+- schedulerShutdownin interface- SchedulerListener
+ 
+ - 
+schedulerShuttingdownpublic void schedulerShuttingdown() - Specified by:
+- schedulerShuttingdownin interface- SchedulerListener
+ 
+ - 
+triggerFinalizedpublic void triggerFinalized(Trigger trigger) - Specified by:
+- triggerFinalizedin interface- SchedulerListener
+ 
+ - 
+triggersPausedpublic void triggersPaused(java.lang.String triggerGroup) Called by the SchedulerTriggersIf all groups were paused then triggerGroup will be null - Specified by:
+- triggersPausedin interface- SchedulerListener
+- Parameters:
+- triggerGroup- the paused group, or null if all were paused
+ 
+ - 
+triggerPausedpublic void triggerPaused(TriggerKey triggerKey) - Specified by:
+- triggerPausedin interface- SchedulerListener
+ 
+ - 
+triggersResumedpublic void triggersResumed(java.lang.String triggerGroup) - Specified by:
+- triggersResumedin interface- SchedulerListener
+ 
+ - 
+triggerResumedpublic void triggerResumed(TriggerKey triggerKey) - Specified by:
+- triggerResumedin interface- SchedulerListener
+ 
+ - 
+getNamepublic java.lang.String getName() Get the name of the JobListener.- Specified by:
+- getNamein interface- JobListener
+ 
+ - 
+jobExecutionVetoedpublic void jobExecutionVetoed(JobExecutionContext context) Called by the SchedulerJobDetailTriggerTriggerListener- Specified by:
+- jobExecutionVetoedin interface- JobListener
+- See Also:
+- JobListener.jobToBeExecuted(JobExecutionContext)
+ 
+ - 
+jobToBeExecutedpublic void jobToBeExecuted(JobExecutionContext context) Called by the SchedulerJobDetailTriggerThis method will not be invoked if the execution of the Job was vetoed by a TriggerListener- Specified by:
+- jobToBeExecutedin interface- JobListener
+- See Also:
+- JobListener.jobExecutionVetoed(JobExecutionContext)
+ 
+ - 
+jobWasExecutedpublic void jobWasExecuted(JobExecutionContext context, JobExecutionException jobException) Called by the SchedulerJobDetailTrigger'striggered(xx)method has been called.- Specified by:
+- jobWasExecutedin interface- JobListener
+ 
+ - 
+sendNotificationpublic void sendNotification(java.lang.String eventType) sendNotification- Parameters:
+- eventType-
+ 
+ - 
+sendNotificationpublic void sendNotification(java.lang.String eventType, java.lang.Object data)sendNotification- Parameters:
+- eventType-
+- data-
+ 
+ - 
+sendNotificationpublic void sendNotification(java.lang.String eventType, java.lang.Object data, java.lang.String msg)sendNotification- Parameters:
+- eventType-
+- data-
+- msg-
+ 
+ - 
+addNotificationListenerpublic void addNotificationListener(javax.management.NotificationListener listener, javax.management.NotificationFilter filter, java.lang.Object callBack)- Specified by:
+- addNotificationListenerin interface- javax.management.NotificationBroadcaster
+- See Also:
+- NotificationBroadcaster.addNotificationListener(javax.management.NotificationListener, javax.management.NotificationFilter, java.lang.Object)
+ 
+ - 
+getNotificationInfopublic javax.management.MBeanNotificationInfo[] getNotificationInfo() - Specified by:
+- getNotificationInfoin interface- javax.management.NotificationBroadcaster
+- See Also:
+- NotificationBroadcaster.getNotificationInfo()
+ 
+ - 
+removeNotificationListenerpublic void removeNotificationListener(javax.management.NotificationListener listener) throws javax.management.ListenerNotFoundException- Specified by:
+- removeNotificationListenerin interface- javax.management.NotificationBroadcaster
+- Throws:
+- javax.management.ListenerNotFoundException
+- See Also:
+- NotificationBroadcaster.removeNotificationListener(javax.management.NotificationListener)
+ 
+ - 
+removeNotificationListenerpublic void removeNotificationListener(javax.management.NotificationListener listener, javax.management.NotificationFilter filter, java.lang.Object callBack) throws javax.management.ListenerNotFoundException- Specified by:
+- removeNotificationListenerin interface- javax.management.NotificationEmitter
+- Throws:
+- javax.management.ListenerNotFoundException
+- See Also:
+- NotificationEmitter.removeNotificationListener(javax.management.NotificationListener, javax.management.NotificationFilter, java.lang.Object)
+ 
+ - 
+isSampledStatisticsEnabledpublic boolean isSampledStatisticsEnabled() - Specified by:
+- isSampledStatisticsEnabledin interface- QuartzSchedulerMBean
+ 
+ - 
+setSampledStatisticsEnabledpublic void setSampledStatisticsEnabled(boolean enabled) - Specified by:
+- setSampledStatisticsEnabledin interface- QuartzSchedulerMBean
+ 
+ - 
+getJobsCompletedMostRecentSamplepublic long getJobsCompletedMostRecentSample() - Specified by:
+- getJobsCompletedMostRecentSamplein interface- QuartzSchedulerMBean
+ 
+ - 
+getJobsExecutedMostRecentSamplepublic long getJobsExecutedMostRecentSample() - Specified by:
+- getJobsExecutedMostRecentSamplein interface- QuartzSchedulerMBean
+ 
+ - 
+getJobsScheduledMostRecentSamplepublic long getJobsScheduledMostRecentSample() - Specified by:
+- getJobsScheduledMostRecentSamplein interface- QuartzSchedulerMBean
+ 
+ - 
+getPerformanceMetricspublic java.util.Map<java.lang.String,java.lang.Long> getPerformanceMetrics() - Specified by:
+- getPerformanceMetricsin interface- QuartzSchedulerMBean
+ 
+ 
+- 
+ 
+-

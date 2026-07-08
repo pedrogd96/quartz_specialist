@@ -1,0 +1,133 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/JobDataMap.html
+TÍTULO: JobDataMap (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.DirtyFlagMap<java.lang.String,java.lang.Object>
+- 
+- org.quartz.utils.StringKeyDirtyFlagMap
+- 
+- org.quartz.JobDataMap
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Cloneable,- java.util.Map<java.lang.String,java.lang.Object>
+ 
+ public class JobDataMap extends StringKeyDirtyFlagMap implements java.io.Serializable Holds state information forJobinstances.JobDataMapinstances are stored once when theJobis added to a scheduler. They are also re-persisted after every execution of jobs annotated with@PersistJobDataAfterExecution.JobDataMapinstances can also be stored with aTrigger. This can be useful in the case where you have a Job that is stored in the scheduler for regular/repeated use by multiple Triggers, yet with each independent triggering, you want to supply the Job with different data inputs.The JobExecutionContextpassed to a Job at execution time also contains a convenienceJobDataMapthat is the result of merging the contents of the trigger's JobDataMap (if any) over the Job's JobDataMap (if any).Update since 2.2.4 - We keep an dirty flag for this map so that whenever you modify(add/delete) any of the entries, it will set to "true". However if you create new instance using an existing map with JobDataMap(Map), then the dirty flag will NOT be set to "true" until you modify the instance.- Author:
+- James House
+- See Also:
+- Job,- PersistJobDataAfterExecution,- Trigger,- JobExecutionContext, Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobDataMap()Create an emptyJobDataMap.JobDataMap(java.util.Map<?,?> map)Create aJobDataMapwith the given data.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.BooleangetBooleanFromString(java.lang.String key)Retrieve the identifiedBooleanvalue from theJobDataMap.booleangetBooleanValue(java.lang.String key)Retrieve the identifiedbooleanvalue from theJobDataMap.booleangetBooleanValueFromString(java.lang.String key)Retrieve the identifiedbooleanvalue from theJobDataMap.java.lang.CharactergetCharacterFromString(java.lang.String key)Retrieve the identifiedCharactervalue from theJobDataMap.chargetCharFromString(java.lang.String key)Retrieve the identifiedcharvalue from theJobDataMap.java.lang.DoublegetDoubleFromString(java.lang.String key)Retrieve the identifiedDoublevalue from theJobDataMap.doublegetDoubleValue(java.lang.String key)Retrieve the identifieddoublevalue from theJobDataMap.doublegetDoubleValueFromString(java.lang.String key)Retrieve the identifieddoublevalue from theJobDataMap.java.lang.FloatgetFloatFromString(java.lang.String key)Retrieve the identifiedFloatvalue from theJobDataMap.floatgetFloatValue(java.lang.String key)Retrieve the identifiedfloatvalue from theJobDataMap.floatgetFloatValueFromString(java.lang.String key)Retrieve the identifiedfloatvalue from theJobDataMap.java.lang.IntegergetIntegerFromString(java.lang.String key)Retrieve the identifiedintvalue from theJobDataMap.intgetIntFromString(java.lang.String key)Retrieve the identifiedintvalue from theJobDataMap.intgetIntValue(java.lang.String key)Retrieve the identifiedintvalue from theJobDataMap.java.lang.LonggetLongFromString(java.lang.String key)Retrieve the identifiedLongvalue from theJobDataMap.longgetLongValue(java.lang.String key)Retrieve the identifiedlongvalue from theJobDataMap.longgetLongValueFromString(java.lang.String key)Retrieve the identifiedlongvalue from theJobDataMap.voidputAsString(java.lang.String key, boolean value)Adds the givenbooleanvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, char value)Adds the givencharvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, double value)Adds the givendoublevalue as a string version to theJob's data map.voidputAsString(java.lang.String key, float value)Adds the givenfloatvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, int value)Adds the givenintvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, long value)Adds the givenlongvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, java.lang.Boolean value)Adds the givenBooleanvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, java.lang.Character value)Adds the givenCharactervalue as a string version to theJob's data map.voidputAsString(java.lang.String key, java.lang.Double value)Adds the givenDoublevalue as a string version to theJob's data map.voidputAsString(java.lang.String key, java.lang.Float value)Adds the givenFloatvalue as a string version to theJob's data map.voidputAsString(java.lang.String key, java.lang.Integer value)Adds the givenIntegervalue as a string version to theJob's data map.voidputAsString(java.lang.String key, java.lang.Long value)Adds the givenLongvalue as a string version to theJob's data map.- 
+Methods inherited from class org.quartz.utils.StringKeyDirtyFlagMapcontainsTransientData, equals, getAllowsTransientData, getBoolean, getChar, getDouble, getFloat, getInt, getKeys, getLong, getString, hashCode, put, put, put, put, put, put, put, put, removeTransientData, setAllowsTransientData
+ - 
+Methods inherited from class org.quartz.utils.DirtyFlagMapclear, clearDirtyFlag, clone, containsKey, containsValue, entrySet, get, getWrappedMap, isDirty, isEmpty, keySet, putAll, remove, size, values
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+putAsStringpublic void putAsString(java.lang.String key, boolean value)Adds the given booleanvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, java.lang.Boolean value)Adds the given Booleanvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, char value)Adds the given charvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, java.lang.Character value)Adds the given Charactervalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, double value)Adds the given doublevalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, java.lang.Double value)Adds the given Doublevalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, float value)Adds the given floatvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, java.lang.Float value)Adds the given Floatvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, int value)Adds the given intvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, java.lang.Integer value)Adds the given Integervalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, long value)Adds the given longvalue as a string version to theJob's data map.
+ - 
+putAsStringpublic void putAsString(java.lang.String key, java.lang.Long value)Adds the given Longvalue as a string version to theJob's data map.
+ - 
+getIntFromStringpublic int getIntFromString(java.lang.String key) Retrieve the identified intvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getIntValuepublic int getIntValue(java.lang.String key) Retrieve the identified intvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String or Integer.
+ 
+ - 
+getIntegerFromStringpublic java.lang.Integer getIntegerFromString(java.lang.String key) Retrieve the identified intvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getBooleanValueFromStringpublic boolean getBooleanValueFromString(java.lang.String key) Retrieve the identified booleanvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getBooleanValuepublic boolean getBooleanValue(java.lang.String key) Retrieve the identified booleanvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String or Boolean.
+ 
+ - 
+getBooleanFromStringpublic java.lang.Boolean getBooleanFromString(java.lang.String key) Retrieve the identified Booleanvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getCharFromStringpublic char getCharFromString(java.lang.String key) Retrieve the identified charvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getCharacterFromStringpublic java.lang.Character getCharacterFromString(java.lang.String key) Retrieve the identified Charactervalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getDoubleValueFromStringpublic double getDoubleValueFromString(java.lang.String key) Retrieve the identified doublevalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getDoubleValuepublic double getDoubleValue(java.lang.String key) Retrieve the identified doublevalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String or Double.
+ 
+ - 
+getDoubleFromStringpublic java.lang.Double getDoubleFromString(java.lang.String key) Retrieve the identified Doublevalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getFloatValueFromStringpublic float getFloatValueFromString(java.lang.String key) Retrieve the identified floatvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getFloatValuepublic float getFloatValue(java.lang.String key) Retrieve the identified floatvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String or Float.
+ 
+ - 
+getFloatFromStringpublic java.lang.Float getFloatFromString(java.lang.String key) Retrieve the identified Floatvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getLongValueFromStringpublic long getLongValueFromString(java.lang.String key) Retrieve the identified longvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ - 
+getLongValuepublic long getLongValue(java.lang.String key) Retrieve the identified longvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String or Long.
+ 
+ - 
+getLongFromStringpublic java.lang.Long getLongFromString(java.lang.String key) Retrieve the identified Longvalue from theJobDataMap.- Throws:
+- java.lang.ClassCastException- if the identified object is not a String.
+ 
+ 
+- 
+ 
+-

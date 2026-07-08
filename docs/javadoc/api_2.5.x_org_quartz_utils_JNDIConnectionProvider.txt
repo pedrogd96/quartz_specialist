@@ -1,0 +1,68 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/JNDIConnectionProvider.html
+TÍTULO: JNDIConnectionProvider (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.JNDIConnectionProvider
+ 
+- 
+- All Implemented Interfaces:
+- ConnectionProvider
+ 
+ public class JNDIConnectionProvider extends java.lang.Object implements ConnectionProvider A ConnectionProviderthat provides connections from aDataSourcethat is managed by an application server, and made available via JNDI.- Author:
+- James House, Sharada Jambula, Mohammad Rezaei, Patrick Lightbody, Srinivas Venkatarangaiah
+- See Also:
+- DBConnectionManager,- ConnectionProvider,- PoolingConnectionProvider
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JNDIConnectionProvider(java.lang.String jndiUrl, boolean alwaysLookup)ConstructorJNDIConnectionProvider(java.lang.String jndiUrl, java.util.Properties jndiProps, boolean alwaysLookup)Constructor
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.sql.ConnectiongetConnection()protected org.slf4j.LoggergetLog()voidinitialize()booleanisAlwaysLookup()voidsetAlwaysLookup(boolean b)voidshutdown()
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JNDIConnectionProviderpublic JNDIConnectionProvider(java.lang.String jndiUrl, boolean alwaysLookup)Constructor- Parameters:
+- jndiUrl- The url for the datasource
+ 
+ - 
+JNDIConnectionProviderpublic JNDIConnectionProvider(java.lang.String jndiUrl, java.util.Properties jndiProps, boolean alwaysLookup)Constructor- Parameters:
+- jndiUrl- The URL for the DataSource
+- jndiProps- The JNDI properties to use when establishing the InitialContext for the lookup of the given URL.
+ 
+ 
+- 
+ - 
+Method Detail- 
+getLogprotected org.slf4j.Logger getLog() 
+ - 
+getConnectionpublic java.sql.Connection getConnection() throws java.sql.SQLException- Specified by:
+- getConnectionin interface- ConnectionProvider
+- Returns:
+- connection managed by this provider
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+isAlwaysLookuppublic boolean isAlwaysLookup() 
+ - 
+setAlwaysLookuppublic void setAlwaysLookup(boolean b) 
+ - 
+shutdownpublic void shutdown() throws java.sql.SQLException- Specified by:
+- shutdownin interface- ConnectionProvider
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+initializepublic void initialize() throws java.sql.SQLException- Specified by:
+- initializein interface- ConnectionProvider
+- Throws:
+- java.sql.SQLException
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,15 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jta/package-tree.html
+TÍTULO: org.quartz.ee.jta Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.ee.jta.JTAAnnotationAwareJobRunShellFactory (implements org.quartz.core.JobRunShellFactory)
+- org.quartz.ee.jta.JTAJobRunShellFactory (implements org.quartz.core.JobRunShellFactory)
+- org.quartz.listeners.SchedulerListenerSupport (implements org.quartz.SchedulerListener)
+- org.quartz.core.JobRunShell (implements java.lang.Runnable)
+- org.quartz.ee.jta.JTAJobRunShell
+ 
+ 
+- org.quartz.core.JobRunShell (implements java.lang.Runnable)
+- org.quartz.ee.jta.UserTransactionHelper

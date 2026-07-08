@@ -1,0 +1,45 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/TriggerStatus.html
+TÍTULO: TriggerStatus (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.TriggerStatus
+ 
+- 
+ public class TriggerStatus extends java.lang.ObjectObject representing a job or trigger key. - Author:
+- James House
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description TriggerStatus(java.lang.String status, java.util.Date nextFireTime)Construct a new TriggerStatus with the status name and nextFireTime.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description JobKeygetJobKey()TriggerKeygetKey()java.util.DategetNextFireTime()Get the group portion of the key.java.lang.StringgetStatus()Get the name portion of the key.voidsetJobKey(JobKey jobKey)voidsetKey(TriggerKey key)java.lang.StringtoString()Return the string representation of the TriggerStatus.
+ 
+- 
+- 
+- 
+Method Detail- 
+getJobKeypublic JobKey getJobKey() 
+ - 
+setJobKeypublic void setJobKey(JobKey jobKey) 
+ - 
+getKeypublic TriggerKey getKey() 
+ - 
+setKeypublic void setKey(TriggerKey key) 
+ - 
+getStatuspublic java.lang.String getStatus() Get the name portion of the key. - Returns:
+- the name
+ 
+ - 
+getNextFireTimepublic java.util.Date getNextFireTime() Get the group portion of the key. - Returns:
+- the group
+ 
+ - 
+toStringpublic java.lang.String toString() Return the string representation of the TriggerStatus. - Overrides:
+- toStringin class- java.lang.Object
+ 
+ 
+- 
+ 
+-

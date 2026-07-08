@@ -1,0 +1,52 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/QuartzSchedulerThread.html
+TÍTULO: QuartzSchedulerThread (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Thread
+- 
+- org.quartz.core.QuartzSchedulerThread
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.lang.Runnable
+ 
+ public class QuartzSchedulerThread extends java.lang.ThreadThe thread responsible for performing the work of firing TriggerQuartzScheduler- Author:
+- James House
+- See Also:
+- QuartzScheduler,- Job,- Trigger
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidclearSignaledSchedulingChange()org.slf4j.LoggergetLog()longgetSignaledNextFireTime()booleanisScheduleChanged()voidrun()The main processing loop of theQuartzSchedulerThread.voidsignalSchedulingChange(long candidateNewNextFireTime)Signals the main processing loop that a change in scheduling has been made - in order to interrupt any sleeping that may be occurring while waiting for the fire time to arrive.- 
+Methods inherited from class java.lang.ThreadactiveCount, checkAccess, clone, countStackFrames, currentThread, dumpStack, enumerate, getAllStackTraces, getContextClassLoader, getDefaultUncaughtExceptionHandler, getId, getName, getPriority, getStackTrace, getState, getThreadGroup, getUncaughtExceptionHandler, holdsLock, interrupt, interrupted, isAlive, isDaemon, isInterrupted, join, join, join, onSpinWait, resume, setContextClassLoader, setDaemon, setDefaultUncaughtExceptionHandler, setName, setPriority, setUncaughtExceptionHandler, sleep, sleep, start, stop, suspend, toString, yield
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+signalSchedulingChangepublic void signalSchedulingChange(long candidateNewNextFireTime) Signals the main processing loop that a change in scheduling has been made - in order to interrupt any sleeping that may be occurring while waiting for the fire time to arrive. - Parameters:
+- candidateNewNextFireTime- the time (in millis) when the newly scheduled trigger will fire. If this method is being called do to some other even (rather than scheduling a trigger), the caller should pass zero (0).
+ 
+ - 
+clearSignaledSchedulingChangepublic void clearSignaledSchedulingChange() 
+ - 
+isScheduleChangedpublic boolean isScheduleChanged() 
+ - 
+getSignaledNextFireTimepublic long getSignaledNextFireTime() 
+ - 
+runpublic void run() The main processing loop of the QuartzSchedulerThread.- Specified by:
+- runin interface- java.lang.Runnable
+- Overrides:
+- runin class- java.lang.Thread
+ 
+ - 
+getLogpublic org.slf4j.Logger getLog() 
+ 
+- 
+ 
+-

@@ -1,0 +1,70 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/FiredTriggerRecord.html
+TÍTULO: FiredTriggerRecord (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.FiredTriggerRecord
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class FiredTriggerRecord extends java.lang.Object implements java.io.SerializableConveys the state of a fired-trigger record. - Author:
+- James House
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description FiredTriggerRecord()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.StringgetFireInstanceId()java.lang.StringgetFireInstanceState()longgetFireTimestamp()JobKeygetJobKey()intgetPriority()java.lang.StringgetSchedulerInstanceId()longgetScheduleTimestamp()TriggerKeygetTriggerKey()booleanisJobDisallowsConcurrentExecution()booleanisJobRequestsRecovery()voidsetFireInstanceId(java.lang.String string)voidsetFireInstanceState(java.lang.String string)voidsetFireTimestamp(long l)voidsetJobDisallowsConcurrentExecution(boolean b)voidsetJobKey(JobKey key)voidsetJobRequestsRecovery(boolean b)voidsetPriority(int priority)voidsetSchedulerInstanceId(java.lang.String string)voidsetScheduleTimestamp(long l)voidsetTriggerKey(TriggerKey key)
+ 
+- 
+- 
+- 
+Method Detail- 
+getFireInstanceIdpublic java.lang.String getFireInstanceId() 
+ - 
+getFireTimestamppublic long getFireTimestamp() 
+ - 
+getScheduleTimestamppublic long getScheduleTimestamp() 
+ - 
+isJobDisallowsConcurrentExecutionpublic boolean isJobDisallowsConcurrentExecution() 
+ - 
+getJobKeypublic JobKey getJobKey() 
+ - 
+getSchedulerInstanceIdpublic java.lang.String getSchedulerInstanceId() 
+ - 
+getTriggerKeypublic TriggerKey getTriggerKey() 
+ - 
+getFireInstanceStatepublic java.lang.String getFireInstanceState() 
+ - 
+setFireInstanceIdpublic void setFireInstanceId(java.lang.String string) 
+ - 
+setFireTimestamppublic void setFireTimestamp(long l) 
+ - 
+setScheduleTimestamppublic void setScheduleTimestamp(long l) 
+ - 
+setJobDisallowsConcurrentExecutionpublic void setJobDisallowsConcurrentExecution(boolean b) 
+ - 
+setJobKeypublic void setJobKey(JobKey key) 
+ - 
+setSchedulerInstanceIdpublic void setSchedulerInstanceId(java.lang.String string) 
+ - 
+setTriggerKeypublic void setTriggerKey(TriggerKey key) 
+ - 
+setFireInstanceStatepublic void setFireInstanceState(java.lang.String string) 
+ - 
+isJobRequestsRecoverypublic boolean isJobRequestsRecovery() 
+ - 
+setJobRequestsRecoverypublic void setJobRequestsRecovery(boolean b) 
+ - 
+getPrioritypublic int getPriority() 
+ - 
+setPrioritypublic void setPriority(int priority) 
+ 
+- 
+ 
+-

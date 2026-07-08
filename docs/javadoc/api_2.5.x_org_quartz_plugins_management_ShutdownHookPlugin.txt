@@ -1,0 +1,59 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/management/ShutdownHookPlugin.html
+TÍTULO: ShutdownHookPlugin (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.plugins.management.ShutdownHookPlugin
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerPlugin
+ 
+ public class ShutdownHookPlugin extends java.lang.Object implements SchedulerPlugin This plugin catches the event of the JVM terminating (such as upon a CTRL-C) and tells the scheduler to shutdown.- Author:
+- James House
+- See Also:
+- Scheduler.shutdown(boolean)
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description ShutdownHookPlugin()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected org.slf4j.LoggergetLog()voidinitialize(java.lang.String name, Scheduler scheduler, ClassLoadHelper classLoadHelper)Called during creation of theSchedulerin order to give theSchedulerPlugina chance to initialize.booleanisCleanShutdown()Determine whether or not the plug-in is configured to cause a clean shutdown of the scheduler.voidsetCleanShutdown(boolean b)Set whether or not the plug-in is configured to cause a clean shutdown of the scheduler.voidshutdown()Called in order to inform theSchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.voidstart()Called when the associatedScheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.
+ 
+- 
+- 
+- 
+Method Detail- 
+isCleanShutdownpublic boolean isCleanShutdown() Determine whether or not the plug-in is configured to cause a clean shutdown of the scheduler.The default value is true.- See Also:
+- Scheduler.shutdown(boolean)
+ 
+ - 
+setCleanShutdownpublic void setCleanShutdown(boolean b) Set whether or not the plug-in is configured to cause a clean shutdown of the scheduler.The default value is true.- See Also:
+- Scheduler.shutdown(boolean)
+ 
+ - 
+getLogprotected org.slf4j.Logger getLog() 
+ - 
+initializepublic void initialize(java.lang.String name, Scheduler scheduler, ClassLoadHelper classLoadHelper) throws SchedulerExceptionCalled during creation of the Schedulerin order to give theSchedulerPlugina chance to initialize.- Specified by:
+- initializein interface- SchedulerPlugin
+- Parameters:
+- name- The name by which the plugin is identified.
+- scheduler- The scheduler to which the plugin is registered.
+- classLoadHelper- The classLoadHelper the- SchedulerFactoryis actually using
+- Throws:
+- SchedulerConfigException- if there is an error initializing.
+- SchedulerException
+ 
+ - 
+startpublic void start() Called when the associated Scheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.- Specified by:
+- startin interface- SchedulerPlugin
+ 
+ - 
+shutdownpublic void shutdown() Called in order to inform the SchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.- Specified by:
+- shutdownin interface- SchedulerPlugin
+ 
+ 
+- 
+ 
+-

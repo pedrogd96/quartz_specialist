@@ -1,0 +1,44 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/TimeStampedCounterValue.html
+TÍTULO: TimeStampedCounterValue (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.sampled.TimeStampedCounterValue
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class TimeStampedCounterValue extends java.lang.Object implements java.io.SerializableA counter value at a particular time instance- Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description TimeStampedCounterValue(long timestamp, long value)Constructor accepting the value of both timestamp and the counter value.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description longgetCounterValue()Get the counter valuelonggetTimestamp()Get value of the timestampjava.lang.StringtoString()
+ 
+- 
+- 
+- 
+Method Detail- 
+getCounterValuepublic long getCounterValue() Get the counter value- Returns:
+- The counter value
+ 
+ - 
+getTimestamppublic long getTimestamp() Get value of the timestamp- Returns:
+- the timestamp associated with the current value
+ 
+ - 
+toStringpublic java.lang.String toString() - Overrides:
+- toStringin class- java.lang.Object
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,70 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/SchedulerListener.html
+TÍTULO: SchedulerListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- BroadcastSchedulerListener,- JobRunShell,- JTAJobRunShell,- QuartzSchedulerMBeanImpl,- QuartzServer,- SampledStatisticsImpl,- SchedulerListenerSupport
+ 
+ public interface SchedulerListener- Author:
+- James House
+- See Also:
+- Scheduler,- JobListener,- TriggerListener
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidjobAdded(JobDetail jobDetail)voidjobDeleted(JobKey jobKey)voidjobPaused(JobKey jobKey)voidjobResumed(JobKey jobKey)voidjobScheduled(Trigger trigger)voidjobsPaused(java.lang.String jobGroup)voidjobsResumed(java.lang.String jobGroup)voidjobUnscheduled(TriggerKey triggerKey)voidschedulerError(java.lang.String msg, SchedulerException cause)voidschedulerInStandbyMode()voidschedulerShutdown()voidschedulerShuttingdown()voidschedulerStarted()voidschedulerStarting()voidschedulingDataCleared()voidtriggerFinalized(Trigger trigger)voidtriggerPaused(TriggerKey triggerKey)voidtriggerResumed(TriggerKey triggerKey)voidtriggersPaused(java.lang.String triggerGroup)voidtriggersResumed(java.lang.String triggerGroup)
+ 
+- 
+- 
+- 
+Method Detail- 
+jobScheduledvoid jobScheduled(Trigger trigger) 
+ - 
+jobUnscheduledvoid jobUnscheduled(TriggerKey triggerKey) - See Also:
+- schedulingDataCleared()
+ 
+ - 
+triggerFinalizedvoid triggerFinalized(Trigger trigger) 
+ - 
+triggerPausedvoid triggerPaused(TriggerKey triggerKey) 
+ - 
+triggersPausedvoid triggersPaused(java.lang.String triggerGroup) Called by the SchedulerTriggersIf all groups were paused then triggerGroup will be null - Parameters:
+- triggerGroup- the paused group, or null if all were paused
+ 
+ - 
+triggerResumedvoid triggerResumed(TriggerKey triggerKey) 
+ - 
+triggersResumedvoid triggersResumed(java.lang.String triggerGroup) 
+ - 
+jobAddedvoid jobAdded(JobDetail jobDetail) 
+ - 
+jobDeletedvoid jobDeleted(JobKey jobKey) 
+ - 
+jobPausedvoid jobPaused(JobKey jobKey) 
+ - 
+jobsPausedvoid jobsPaused(java.lang.String jobGroup) - Parameters:
+- jobGroup- the paused group, or null if all were paused
+ 
+ - 
+jobResumedvoid jobResumed(JobKey jobKey) 
+ - 
+jobsResumedvoid jobsResumed(java.lang.String jobGroup) 
+ - 
+schedulerErrorvoid schedulerError(java.lang.String msg, SchedulerException cause)Called by the SchedulerJobStore, or the inability to instantiate aJobinstance when itsTriggerhas fired.The getErrorCode()method of the given SchedulerException can be used to determine more specific information about the type of error that was encountered.
+ - 
+schedulerInStandbyModevoid schedulerInStandbyMode() 
+ - 
+schedulerStartedvoid schedulerStarted() 
+ - 
+schedulerStartingvoid schedulerStarting() 
+ - 
+schedulerShutdownvoid schedulerShutdown() 
+ - 
+schedulerShuttingdownvoid schedulerShuttingdown() 
+ - 
+schedulingDataClearedvoid schedulingDataCleared() 
+ 
+- 
+ 
+-

@@ -1,0 +1,35 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/JobExecutionContextSupport.html
+TÍTULO: JobExecutionContextSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.jmx.JobExecutionContextSupport
+ 
+- 
+ public class JobExecutionContextSupport extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobExecutionContextSupport()
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static javax.management.openmbean.CompositeDatatoCompositeData(JobExecutionContext jec)static javax.management.openmbean.TabularDatatoTabularData(java.util.List<JobExecutionContext> executingJobs)
+ 
+- 
+- 
+- 
+Method Detail- 
+toCompositeDatapublic static javax.management.openmbean.CompositeData toCompositeData(JobExecutionContext jec) throws SchedulerException - Returns:
+- composite data
+- Throws:
+- SchedulerException
+ 
+ - 
+toTabularDatapublic static javax.management.openmbean.TabularData toTabularData(java.util.List<JobExecutionContext> executingJobs) throws SchedulerException - Returns:
+- array of region statistics
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

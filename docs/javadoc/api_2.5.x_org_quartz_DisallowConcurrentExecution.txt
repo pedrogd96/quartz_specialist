@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/DisallowConcurrentExecution.html
+TÍTULO: DisallowConcurrentExecution (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+ @Documented @Retention(RUNTIME) @Target(TYPE) public @interface DisallowConcurrentExecutionAn annotation that marks aJobclass as one that must not have multiple instances executed concurrently (where instance is based-upon aJobDetaildefinition - or in other words based upon aJobKey).- Author:
+- jhouse
+- See Also:
+- PersistJobDataAfterExecution

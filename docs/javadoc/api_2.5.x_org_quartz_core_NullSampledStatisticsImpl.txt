@@ -1,0 +1,42 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/NullSampledStatisticsImpl.html
+TÍTULO: NullSampledStatisticsImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.NullSampledStatisticsImpl
+ 
+- 
+- All Implemented Interfaces:
+- SampledStatistics
+ 
+ public class NullSampledStatisticsImpl extends java.lang.Object implements SampledStatistics 
+- 
+- 
+Constructor SummaryConstructors Constructor Description NullSampledStatisticsImpl()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description longgetJobsCompletedMostRecentSample()longgetJobsExecutingMostRecentSample()longgetJobsScheduledMostRecentSample()voidshutdown()
+ 
+- 
+- 
+- 
+Method Detail- 
+getJobsCompletedMostRecentSamplepublic long getJobsCompletedMostRecentSample() - Specified by:
+- getJobsCompletedMostRecentSamplein interface- SampledStatistics
+ 
+ - 
+getJobsExecutingMostRecentSamplepublic long getJobsExecutingMostRecentSample() - Specified by:
+- getJobsExecutingMostRecentSamplein interface- SampledStatistics
+ 
+ - 
+getJobsScheduledMostRecentSamplepublic long getJobsScheduledMostRecentSample() - Specified by:
+- getJobsScheduledMostRecentSamplein interface- SampledStatistics
+ 
+ - 
+shutdownpublic void shutdown() - Specified by:
+- shutdownin interface- SampledStatistics
+ 
+ 
+- 
+ 
+-

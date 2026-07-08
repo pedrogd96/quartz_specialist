@@ -1,0 +1,47 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/JobChainingJobListener.html
+TÍTULO: JobChainingJobListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.JobListenerSupport
+- 
+- org.quartz.listeners.JobChainingJobListener
+ 
+ 
+- 
+- All Implemented Interfaces:
+- JobListener
+ 
+ public class JobChainingJobListener extends JobListenerSupport Keeps a collection of mappings of which Job to trigger after the completion of a given job. If this listener is notified of a job completing that has a mapping, then it will then attempt to trigger the follow-up job. This achieves "job chaining", or a "poor man's workflow".Generally an instance of this listener would be registered as a global job listener, rather than being registered directly to a given job. If for some reason there is a failure creating the trigger for the follow-up job (which would generally only be caused by a rare serious failure in the system, or the non-existence of the follow-up job), an error message is logged, but no other action is taken. If you need more rigorous handling of the error, consider scheduling the triggering of the flow-up job within your job itself. - Author:
+- James House (jhouse AT revolition DOT net)
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobChainingJobListener(java.lang.String name)Construct an instance with the given name.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddJobChainLink(JobKey firstJob, JobKey secondJob)Add a chain mapping - when the Job identified by the first key completes the job identified by the second key will be triggered.java.lang.StringgetName()Get the name of theJobListener.voidjobWasExecuted(JobExecutionContext context, JobExecutionException jobException)- 
+Methods inherited from class org.quartz.listeners.JobListenerSupportgetLog, jobExecutionVetoed, jobToBeExecuted
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+getNamepublic java.lang.String getName() Get the name of the JobListener.
+ - 
+addJobChainLinkAdd a chain mapping - when the Job identified by the first key completes the job identified by the second key will be triggered.- Parameters:
+- firstJob- a JobKey with the name and group of the first job
+- secondJob- a JobKey with the name and group of the follow-up job
+ 
+ - 
+jobWasExecutedpublic void jobWasExecuted(JobExecutionContext context, JobExecutionException jobException) Called by the SchedulerJobDetailTrigger'striggered(xx)method has been called.- Specified by:
+- jobWasExecutedin interface- JobListener
+- Overrides:
+- jobWasExecutedin class- JobListenerSupport
+ 
+ 
+- 
+ 
+-

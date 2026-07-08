@@ -1,0 +1,484 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/RemoteScheduler.html
+TÍTULO: RemoteScheduler (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.RemoteScheduler
+ 
+- 
+- All Implemented Interfaces:
+- Scheduler
+ 
+ public class RemoteScheduler extends java.lang.Object implements Scheduler An implementation of the Schedulerinterface that remotely proxies all method calls to the equivalent call on a givenQuartzSchedulerinstance, via RMI.- Author:
+- James House
+- See Also:
+- Scheduler,- QuartzScheduler
+ 
+- 
+- 
+Field Summary- 
+Fields inherited from interface org.quartz.SchedulerDEFAULT_FAIL_OVER_GROUP, DEFAULT_GROUP, DEFAULT_RECOVERY_GROUP, FAILED_JOB_ORIGINAL_TRIGGER_FIRETIME_IN_MILLISECONDS, FAILED_JOB_ORIGINAL_TRIGGER_GROUP, FAILED_JOB_ORIGINAL_TRIGGER_NAME, FAILED_JOB_ORIGINAL_TRIGGER_SCHEDULED_FIRETIME_IN_MILLISECONDS
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description RemoteScheduler(java.lang.String schedId, java.lang.String host, int port)Construct aRemoteSchedulerinstance to proxy the givenRemotableQuartzSchedulerinstance, and with the givenSchedulingContext.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers)Calls the equivalent method on the 'proxied'QuartzScheduler.voidaddJob(JobDetail jobDetail, boolean replace)Calls the equivalent method on the 'proxied'QuartzScheduler.voidaddJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling)Add the givenJobto the Scheduler - with no associatedTrigger.booleancheckExists(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.booleancheckExists(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidclear()Calls the equivalent method on the 'proxied'QuartzScheduler.booleandeleteCalendar(java.lang.String calName)Calls the equivalent method on the 'proxied'QuartzScheduler.booleandeleteJob(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.booleandeleteJobs(java.util.List<JobKey> jobKeys)Delete the identifiedJobs from the Scheduler - and any associatedTriggers.CalendargetCalendar(java.lang.String calName)Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.List<java.lang.String>getCalendarNames()Calls the equivalent method on the 'proxied'QuartzScheduler.SchedulerContextgetContext()Returns theSchedulerContextof theScheduler.java.util.List<JobExecutionContext>getCurrentlyExecutingJobs()Calls the equivalent method on the 'proxied'QuartzScheduler.JobDetailgetJobDetail(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.List<java.lang.String>getJobGroupNames()Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.Set<JobKey>getJobKeys(GroupMatcher<JobKey> matcher)Calls the equivalent method on the 'proxied'QuartzScheduler.ListenerManagergetListenerManager()Get a reference to the scheduler'sListenerManager, through which listeners may be registered.SchedulerMetaDatagetMetaData()Get aSchedulerMetaDataobject describing the settings and capabilities of the scheduler instance.java.util.Set<java.lang.String>getPausedTriggerGroups()protected RemotableQuartzSchedulergetRemoteScheduler()java.lang.StringgetSchedulerInstanceId()Returns the instance Id of theScheduler.java.lang.StringgetSchedulerName()Returns the name of theScheduler.TriggergetTrigger(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.List<java.lang.String>getTriggerGroupNames()Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.Set<TriggerKey>getTriggerKeys(GroupMatcher<TriggerKey> matcher)Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.List<? extends Trigger>getTriggersOfJob(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.Trigger.TriggerStategetTriggerState(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.booleaninterrupt(java.lang.String fireInstanceId)Request the interruption, within this Scheduler instance, of the identified executingJobinstance, which must be an implementor of theInterruptableJobinterface.booleaninterrupt(JobKey jobKey)Request the interruption, within this Scheduler instance, of all currently executing instances of the identifiedJob, which must be an implementor of theInterruptableJobinterface.protected SchedulerExceptioninvalidateHandleCreateException(java.lang.String msg, java.lang.Exception cause)booleanisInStandbyMode()Calls the equivalent method on the 'proxied'QuartzScheduler.booleanisShutdown()Calls the equivalent method on the 'proxied'QuartzScheduler.booleanisStarted()Whether the scheduler has been started.voidpauseAll()Calls the equivalent method on the 'proxied'QuartzScheduler.voidpauseJob(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidpauseJobs(GroupMatcher<JobKey> matcher)Calls the equivalent method on the 'proxied'QuartzScheduler.voidpauseTrigger(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidpauseTriggers(GroupMatcher<TriggerKey> matcher)Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.DaterescheduleJob(TriggerKey triggerKey, Trigger newTrigger)Calls the equivalent method on the 'proxied'QuartzScheduler.voidresetTriggerFromErrorState(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidresumeAll()Calls the equivalent method on the 'proxied'QuartzScheduler.voidresumeJob(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidresumeJobs(GroupMatcher<JobKey> matcher)Calls the equivalent method on the 'proxied'QuartzScheduler.voidresumeTrigger(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidresumeTriggers(GroupMatcher<TriggerKey> matcher)Calls the equivalent method on the 'proxied'QuartzScheduler.voidscheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace)Schedule the given job with the related set of triggers.java.util.DatescheduleJob(JobDetail jobDetail, Trigger trigger)Calls the equivalent method on the 'proxied'QuartzScheduler.java.util.DatescheduleJob(Trigger trigger)Calls the equivalent method on the 'proxied'QuartzScheduler.voidscheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace)Schedule all of the given jobs with the related set of triggers.voidsetJobFactory(JobFactory factory)Set theJobFactorythat will be responsible for producing instances ofJobclasses.voidshutdown()Calls the equivalent method on the 'proxied'QuartzScheduler.voidshutdown(boolean waitForJobsToComplete)Calls the equivalent method on the 'proxied'QuartzScheduler.voidstandby()Calls the equivalent method on the 'proxied'QuartzScheduler.voidstart()Calls the equivalent method on the 'proxied'QuartzScheduler.voidstartDelayed(int seconds)Calls the equivalent method on the 'proxied'QuartzScheduler.voidtriggerJob(JobKey jobKey)Calls the equivalent method on the 'proxied'QuartzScheduler.voidtriggerJob(JobKey jobKey, JobDataMap data)Calls the equivalent method on the 'proxied'QuartzScheduler.booleanunscheduleJob(TriggerKey triggerKey)Calls the equivalent method on the 'proxied'QuartzScheduler.booleanunscheduleJobs(java.util.List<TriggerKey> triggerKeys)
+ 
+- 
+- 
+- 
+Method Detail- 
+getRemoteSchedulerprotected RemotableQuartzScheduler getRemoteScheduler() throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+invalidateHandleCreateExceptionprotected SchedulerException invalidateHandleCreateException(java.lang.String msg, java.lang.Exception cause) 
+ - 
+getSchedulerNamepublic java.lang.String getSchedulerName() throws SchedulerExceptionReturns the name of the Scheduler.- Specified by:
+- getSchedulerNamein interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getSchedulerInstanceIdpublic java.lang.String getSchedulerInstanceId() throws SchedulerExceptionReturns the instance Id of the Scheduler.- Specified by:
+- getSchedulerInstanceIdin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getMetaDatapublic SchedulerMetaData getMetaData() throws SchedulerException Get aSchedulerMetaDataobject describing the settings and capabilities of the scheduler instance.Note that the data returned is an 'instantaneous' snap-shot, and that as soon as it's returned, the meta data values may be different. - Specified by:
+- getMetaDatain interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getContextpublic SchedulerContext getContext() throws SchedulerException Returns the SchedulerContextof theScheduler.- Specified by:
+- getContextin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+startpublic void start() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- startin interface- Scheduler
+- Throws:
+- SchedulerException- if- shutdown()has been called, or there is an error within the- Scheduler.
+- See Also:
+- Scheduler.startDelayed(int),- Scheduler.standby(),- Scheduler.shutdown()
+ 
+ - 
+startDelayedpublic void startDelayed(int seconds) throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- startDelayedin interface- Scheduler
+- Throws:
+- SchedulerException- if- shutdown()has been called, or there is an error within the- Scheduler.
+- See Also:
+- Scheduler.start(),- Scheduler.standby(),- Scheduler.shutdown()
+ 
+ - 
+standbypublic void standby() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- standbyin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.start(),- Scheduler.pauseAll()
+ 
+ - 
+isStartedpublic boolean isStarted() throws SchedulerExceptionWhether the scheduler has been started.Note: This only reflects whether start()trueeven if theScheduleris currently in standby mode or has been since shutdown.- Specified by:
+- isStartedin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- start(),- isShutdown(),- isInStandbyMode()
+ 
+ - 
+isInStandbyModepublic boolean isInStandbyMode() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- isInStandbyModein interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.standby(),- Scheduler.start()
+ 
+ - 
+shutdownpublic void shutdown() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- shutdownin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.shutdown(boolean)
+ 
+ - 
+shutdownpublic void shutdown(boolean waitForJobsToComplete) throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- shutdownin interface- Scheduler
+- Parameters:
+- waitForJobsToComplete- if- truethe scheduler will not allow this method to return until all currently executing jobs have completed.
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.shutdown()
+ 
+ - 
+isShutdownpublic boolean isShutdown() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- isShutdownin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getCurrentlyExecutingJobspublic java.util.List<JobExecutionContext> getCurrentlyExecutingJobs() throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getCurrentlyExecutingJobsin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- JobExecutionContext
+ 
+ - 
+scheduleJobpublic java.util.Date scheduleJob(JobDetail jobDetail, Trigger trigger) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- scheduleJobin interface- Scheduler
+- Throws:
+- SchedulerException- if the Job or Trigger cannot be added to the Scheduler, or there is an internal Scheduler error.
+ 
+ - 
+scheduleJobpublic java.util.Date scheduleJob(Trigger trigger) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- scheduleJobin interface- Scheduler
+- Throws:
+- SchedulerException- if the indicated Job does not exist, or the Trigger cannot be added to the Scheduler, or there is an internal Scheduler error.
+ 
+ - 
+addJobpublic void addJob(JobDetail jobDetail, boolean replace) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- addJobin interface- Scheduler
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or if the Job is not durable, or a Job with the same name already exists, and- replaceis- false.
+- See Also:
+- Scheduler.addJob(JobDetail, boolean, boolean)
+ 
+ - 
+addJobpublic void addJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling) throws SchedulerException Add the givenJobto the Scheduler - with no associatedTrigger. TheJobwill be 'dormant' until it is scheduled with aTrigger, orScheduler.triggerJob()is called for it.With the storeNonDurableWhileAwaitingSchedulingparameter set totrue, a non-durable job can be stored. Once it is scheduled, it will resume normal non-durable behavior (i.e. be deleted once there are no remaining associated triggers).- Specified by:
+- addJobin interface- Scheduler
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or if the Job is not durable, or a Job with the same name already exists, and- replaceis- false.
+ 
+ - 
+deleteJobspublic boolean deleteJobs(java.util.List<JobKey> jobKeys) throws SchedulerException Delete the identifiedJobs from the Scheduler - and any associatedTriggers.Note that while this bulk operation is likely more efficient than invoking deleteJob(JobKey jobKey)several times, it may have the adverse affect of holding data locks for a single long duration of time (rather than lots of small durations of time).- Specified by:
+- deleteJobsin interface- Scheduler
+- Returns:
+- true if all of the Jobs were found and deleted, false if one or more were not deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error.
+ 
+ - 
+scheduleJobspublic void scheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace) throws SchedulerException Schedule all of the given jobs with the related set of triggers.If any of the given jobs or triggers already exist (or more specifically, if the keys are not unique) and the replace parameter is not set to true then an exception will be thrown. - Specified by:
+- scheduleJobsin interface- Scheduler
+- Throws:
+- ObjectAlreadyExistsException- if the job/trigger keys are not unique and the replace flag is not set to true.
+- SchedulerException
+ 
+ - 
+scheduleJobpublic void scheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace) throws SchedulerException Schedule the given job with the related set of triggers.If any of the given job or triggers already exist (or more specifically, if the keys are not unique) and the replace parameter is not set to true then an exception will be thrown. - Specified by:
+- scheduleJobin interface- Scheduler
+- Throws:
+- ObjectAlreadyExistsException- if the job/trigger keys are not unique and the replace flag is not set to true.
+- SchedulerException
+ 
+ - 
+unscheduleJobspublic boolean unscheduleJobs(java.util.List<TriggerKey> triggerKeys) throws SchedulerException Remove all of the indicatedTriggerIf the related job does not have any other triggers, and the job is not durable, then the job will also be deleted. Note that while this bulk operation is likely more efficient than invoking unscheduleJob(TriggerKey triggerKey)several times, it may have the adverse affect of holding data locks for a single long duration of time (rather than lots of small durations of time).- Specified by:
+- unscheduleJobsin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+deleteJobpublic boolean deleteJob(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- deleteJobin interface- Scheduler
+- Returns:
+- true if the Job was found and deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error.
+ 
+ - 
+unscheduleJobpublic boolean unscheduleJob(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- unscheduleJobin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+rescheduleJobpublic java.util.Date rescheduleJob(TriggerKey triggerKey, Trigger newTrigger) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- rescheduleJobin interface- Scheduler
+- Parameters:
+- triggerKey- identity of the trigger to replace
+- newTrigger- The new- Triggerto be stored.
+- Returns:
+- nullif a- Triggerwith the given name and group was not found and removed from the store (and the new trigger is therefore not stored), otherwise the first fire time of the newly scheduled trigger is returned.
+- Throws:
+- SchedulerException
+ 
+ - 
+triggerJobpublic void triggerJob(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- triggerJobin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+triggerJobpublic void triggerJob(JobKey jobKey, JobDataMap data) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- triggerJobin interface- Scheduler
+- data- the (possibly- null) JobDataMap to be associated with the trigger that fires the job immediately.
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseTriggerpublic void pauseTrigger(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- pauseTriggerin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.resumeTrigger(TriggerKey)
+ 
+ - 
+pauseTriggerspublic void pauseTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- pauseTriggersin interface- Scheduler
+- Parameters:
+- matcher- The matcher to evaluate against know groups
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.resumeTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+pauseJobpublic void pauseJob(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- pauseJobin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.resumeJob(JobKey)
+ 
+ - 
+pauseJobspublic void pauseJobs(GroupMatcher<JobKey> matcher) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- pauseJobsin interface- Scheduler
+- Parameters:
+- matcher- The matcher to evaluate against know groups
+- Throws:
+- SchedulerException- On error
+- See Also:
+- Scheduler.resumeJobs(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+resumeTriggerpublic void resumeTrigger(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- resumeTriggerin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.pauseTrigger(TriggerKey)
+ 
+ - 
+resumeTriggerspublic void resumeTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- resumeTriggersin interface- Scheduler
+- Parameters:
+- matcher- The matcher to evaluate against know paused groups
+- Throws:
+- SchedulerException- On error
+- See Also:
+- Scheduler.pauseTriggers(org.quartz.impl.matchers.GroupMatcher)
+ 
+ - 
+resumeJobpublic void resumeJob(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- resumeJobin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.pauseJob(JobKey)
+ 
+ - 
+resumeJobspublic void resumeJobs(GroupMatcher<JobKey> matcher) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- resumeJobsin interface- Scheduler
+- Parameters:
+- matcher- The matcher to evaluate against known paused groups
+- Throws:
+- SchedulerException- On error
+- See Also:
+- Scheduler.pauseJobs(GroupMatcher)
+ 
+ - 
+pauseAllpublic void pauseAll() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- pauseAllin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.resumeAll(),- Scheduler.pauseTriggers(org.quartz.impl.matchers.GroupMatcher),- Scheduler.standby()
+ 
+ - 
+resumeAllpublic void resumeAll() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- resumeAllin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.pauseAll()
+ 
+ - 
+getJobGroupNamespublic java.util.List<java.lang.String> getJobGroupNames() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getJobGroupNamesin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getJobKeyspublic java.util.Set<JobKey> getJobKeys(GroupMatcher<JobKey> matcher) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getJobKeysin interface- Scheduler
+- Parameters:
+- matcher- Matcher to evaluate against known groups
+- Returns:
+- Set of all keys matching
+- Throws:
+- SchedulerException- On error
+ 
+ - 
+getTriggersOfJobpublic java.util.List<? extends Trigger> getTriggersOfJob(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getTriggersOfJobin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerGroupNamespublic java.util.List<java.lang.String> getTriggerGroupNames() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getTriggerGroupNamesin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerKeyspublic java.util.Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getTriggerKeysin interface- Scheduler
+- Parameters:
+- matcher- Matcher to evaluate against known groups
+- Returns:
+- List of all keys matching
+- Throws:
+- SchedulerException- On error
+ 
+ - 
+getJobDetailpublic JobDetail getJobDetail(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getJobDetailin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+checkExistspublic boolean checkExists(JobKey jobKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- checkExistsin interface- Scheduler
+- Parameters:
+- jobKey- the identifier to check for
+- Returns:
+- true if a Job exists with the given identifier
+- Throws:
+- SchedulerException
+ 
+ - 
+checkExistspublic boolean checkExists(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- checkExistsin interface- Scheduler
+- Parameters:
+- triggerKey- the identifier to check for
+- Returns:
+- true if a Trigger exists with the given identifier
+- Throws:
+- SchedulerException
+ 
+ - 
+clearpublic void clear() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- clearin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerpublic Trigger getTrigger(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getTriggerin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerStatepublic Trigger.TriggerState getTriggerState(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getTriggerStatein interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Trigger.TriggerState
+ 
+ - 
+resetTriggerFromErrorStatepublic void resetTriggerFromErrorState(TriggerKey triggerKey) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- resetTriggerFromErrorStatein interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Trigger.TriggerState
+ 
+ - 
+addCalendarpublic void addCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers) throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- addCalendarin interface- Scheduler
+- updateTriggers- whether or not to update existing triggers that referenced the already existing calendar so that they are 'correct' based on the new trigger.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or a Calendar with the same name already exists, and- replaceis- false.
+ 
+ - 
+deleteCalendarpublic boolean deleteCalendar(java.lang.String calName) throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- deleteCalendarin interface- Scheduler
+- Returns:
+- true if the Calendar was found and deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or one or more triggers reference the calendar
+ 
+ - 
+getCalendarpublic Calendar getCalendar(java.lang.String calName) throws SchedulerException Calls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getCalendarin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getCalendarNamespublic java.util.List<java.lang.String> getCalendarNames() throws SchedulerExceptionCalls the equivalent method on the 'proxied' QuartzScheduler.- Specified by:
+- getCalendarNamesin interface- Scheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getPausedTriggerGroupspublic java.util.Set<java.lang.String> getPausedTriggerGroups() throws SchedulerException- Specified by:
+- getPausedTriggerGroupsin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.getPausedTriggerGroups()
+ 
+ - 
+getListenerManagerpublic ListenerManager getListenerManager() throws SchedulerException Get a reference to the scheduler'sListenerManager, through which listeners may be registered.- Specified by:
+- getListenerManagerin interface- Scheduler
+- Returns:
+- the scheduler's ListenerManager
+- Throws:
+- SchedulerException- if the scheduler is not local
+- See Also:
+- ListenerManager,- JobListener,- TriggerListener,- SchedulerListener
+ 
+ - 
+interruptpublic boolean interrupt(JobKey jobKey) throws UnableToInterruptJobException Request the interruption, within this Scheduler instance, of all currently executing instances of the identifiedJob, which must be an implementor of theInterruptableJobinterface.If more than one instance of the identified job is currently executing, the InterruptableJob#interrupt()method will be called on each instance. However, there is a limitation that in the case thatinterrupt()on one instances throws an exception, all remaining instances (that have not yet been interrupted) will not have theirinterrupt()method called.This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster. - Specified by:
+- interruptin interface- Scheduler
+- Returns:
+- true if at least one instance of the identified job was found and interrupted.
+- Throws:
+- UnableToInterruptJobException- if the job does not implement- InterruptableJob, or there is an exception while interrupting the job.
+- See Also:
+- Scheduler.interrupt(JobKey)
+ 
+ - 
+interruptpublic boolean interrupt(java.lang.String fireInstanceId) throws UnableToInterruptJobExceptionRequest the interruption, within this Scheduler instance, of the identified executingJobinstance, which must be an implementor of theInterruptableJobinterface.This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster. - Specified by:
+- interruptin interface- Scheduler
+- Parameters:
+- fireInstanceId- the unique identifier of the job instance to be interrupted (see- JobExecutionContext.getFireInstanceId()
+- Returns:
+- true if the identified job instance was found and interrupted.
+- Throws:
+- UnableToInterruptJobException- if the job does not implement- InterruptableJob, or there is an exception while interrupting the job.
+- See Also:
+- InterruptableJob.interrupt(),- Scheduler.getCurrentlyExecutingJobs(),- JobExecutionContext.getFireInstanceId(),- Scheduler.interrupt(JobKey)
+ 
+ - 
+setJobFactorypublic void setJobFactory(JobFactory factory) throws SchedulerException Set theJobFactorythat will be responsible for producing instances ofJobclasses.JobFactories may be of use to those wishing to have their application produce Jobinstances via some special mechanism, such as to give the opportunity for dependency injection.- Specified by:
+- setJobFactoryin interface- Scheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Scheduler.setJobFactory(org.quartz.spi.JobFactory)
+ 
+ 
+- 
+ 
+-

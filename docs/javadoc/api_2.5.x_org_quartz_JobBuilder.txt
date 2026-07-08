@@ -1,0 +1,152 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/JobBuilder.html
+TÍTULO: JobBuilder (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.JobBuilder
+ 
+- 
+ public class JobBuilder extends java.lang.ObjectJobBuilderis used to instantiateJobDetails.The builder will always try to keep itself in a valid state, with reasonable defaults set for calling build() at any point. For instance if you do not invoke withIdentity(..) a job name will be generated for you. Quartz provides a builder-style API for constructing scheduling-related entities via a Domain-Specific Language (DSL). The DSL can best be utilized through the usage of static imports of the methods on the classes TriggerBuilder,JobBuilder,DateBuilder,JobKey,TriggerKeyand the variousScheduleBuilderimplementations.Client code can then use the DSL to write code such as this: JobDetail job = newJob(MyJob.class) .withIdentity("myJob") .build(); Trigger trigger = newTrigger() .withIdentity(triggerKey("myTrigger", "myTriggerGroup")) .withSchedule(simpleSchedule() .withIntervalInHours(1) .repeatForever()) .startAt(futureDate(10, MINUTES)) .build(); scheduler.scheduleJob(job, trigger);- See Also:
+- TriggerBuilder,- DateBuilder,- JobDetail
+ 
+- 
+- 
+Constructor SummaryConstructors Modifier Constructor Description protectedJobBuilder()
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description JobDetailbuild()Produce theJobDetailinstance defined by thisJobBuilder.static JobBuildernewJob()Create a JobBuilder with which to define aJobDetail.static JobBuildernewJob(java.lang.Class<? extends Job> jobClass)Create a JobBuilder with which to define aJobDetail, and set the class name of theJobto be executed.JobBuilderofType(java.lang.Class<? extends Job> jobClazz)Set the class which will be instantiated and executed when a Trigger fires that is associated with this JobDetail.JobBuilderrequestRecovery()Instructs theSchedulerwhether or not theJobshould be re-executed if a 'recovery' or 'fail-over' situation is encountered.JobBuilderrequestRecovery(boolean jobShouldRecover)Instructs theSchedulerwhether or not theJobshould be re-executed if a 'recovery' or 'fail-over' situation is encountered.JobBuildersetJobData(JobDataMap newJobDataMap)JobBuilderstoreDurably()JobBuilderstoreDurably(boolean jobDurability)JobBuilderusingJobData(java.lang.String dataKey, java.lang.Boolean value)JobBuilderusingJobData(java.lang.String dataKey, java.lang.Double value)JobBuilderusingJobData(java.lang.String dataKey, java.lang.Float value)JobBuilderusingJobData(java.lang.String dataKey, java.lang.Integer value)JobBuilderusingJobData(java.lang.String dataKey, java.lang.Long value)JobBuilderusingJobData(java.lang.String dataKey, java.lang.String value)JobBuilderusingJobData(JobDataMap newJobDataMap)JobBuilderwithDescription(java.lang.String jobDescription)Set the given (human-meaningful) description of the Job.JobBuilderwithIdentity(java.lang.String name)Use aJobKeywith the given name and default group to identify the JobDetail.JobBuilderwithIdentity(java.lang.String name, java.lang.String group)Use aJobKeywith the given name and group to identify the JobDetail.JobBuilderwithIdentity(JobKey jobKey)Use aJobKeyto identify the JobDetail.
+ 
+- 
+- 
+- 
+Method Detail- 
+newJobpublic static JobBuilder newJob() Create a JobBuilder with which to define aJobDetail.- Returns:
+- a new JobBuilder
+ 
+ - 
+newJobpublic static JobBuilder newJob(java.lang.Class<? extends Job> jobClass) Create a JobBuilder with which to define aJobDetail, and set the class name of theJobto be executed.- Returns:
+- a new JobBuilder
+ 
+ - 
+buildpublic JobDetail build() Produce theJobDetailinstance defined by thisJobBuilder.- Returns:
+- the defined JobDetail.
+ 
+ - 
+withIdentitypublic JobBuilder withIdentity(java.lang.String name) Use aJobKeywith the given name and default group to identify the JobDetail.If none of the 'withIdentity' methods are set on the JobBuilder, then a random, unique JobKey will be generated. - Parameters:
+- name- the name element for the Job's JobKey
+- Returns:
+- the updated JobBuilder
+- See Also:
+- JobKey,- JobDetail.getKey()
+ 
+ - 
+withIdentitypublic JobBuilder withIdentity(java.lang.String name, java.lang.String group) Use aJobKeywith the given name and group to identify the JobDetail.If none of the 'withIdentity' methods are set on the JobBuilder, then a random, unique JobKey will be generated. - Parameters:
+- name- the name element for the Job's JobKey
+- group- the group element for the Job's JobKey
+- Returns:
+- the updated JobBuilder
+- See Also:
+- JobKey,- JobDetail.getKey()
+ 
+ - 
+withIdentitypublic JobBuilder withIdentity(JobKey jobKey) Use aJobKeyto identify the JobDetail.If none of the 'withIdentity' methods are set on the JobBuilder, then a random, unique JobKey will be generated. - Parameters:
+- jobKey- the Job's JobKey
+- Returns:
+- the updated JobBuilder
+- See Also:
+- JobKey,- JobDetail.getKey()
+ 
+ - 
+withDescriptionpublic JobBuilder withDescription(java.lang.String jobDescription) Set the given (human-meaningful) description of the Job.- Parameters:
+- jobDescription- the description for the Job
+- Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getDescription()
+ 
+ - 
+ofTypepublic JobBuilder ofType(java.lang.Class<? extends Job> jobClazz) Set the class which will be instantiated and executed when a Trigger fires that is associated with this JobDetail.- Parameters:
+- jobClazz- a class implementing the Job interface.
+- Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobClass()
+ 
+ - 
+requestRecoverypublic JobBuilder requestRecovery() Instructs theSchedulerwhether or not theJobshould be re-executed if a 'recovery' or 'fail-over' situation is encountered.If not explicitly set, the default value is false. - this method sets the value totrue.- Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.requestsRecovery()
+ 
+ - 
+requestRecoverypublic JobBuilder requestRecovery(boolean jobShouldRecover) Instructs theSchedulerwhether or not theJobshould be re-executed if a 'recovery' or 'fail-over' situation is encountered.If not explicitly set, the default value is false.- Parameters:
+- jobShouldRecover- the desired setting
+- Returns:
+- the updated JobBuilder
+ 
+ - 
+storeDurablypublic JobBuilder storeDurably() Whether or not theJobshould remain stored after it is orphaned (noTriggersIf not explicitly set, the default value is false- this method sets the value totrue.- Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.isDurable()
+ 
+ - 
+storeDurablypublic JobBuilder storeDurably(boolean jobDurability) Whether or not theJobshould remain stored after it is orphaned (noTriggersIf not explicitly set, the default value is false.- Parameters:
+- jobDurability- the value to set for the durability property.
+- Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.isDurable()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(java.lang.String dataKey, java.lang.String value) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(java.lang.String dataKey, java.lang.Integer value) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(java.lang.String dataKey, java.lang.Long value) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(java.lang.String dataKey, java.lang.Float value) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(java.lang.String dataKey, java.lang.Double value) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(java.lang.String dataKey, java.lang.Boolean value) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+usingJobDatapublic JobBuilder usingJobData(JobDataMap newJobDataMap) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ - 
+setJobDatapublic JobBuilder setJobData(JobDataMap newJobDataMap) - Returns:
+- the updated JobBuilder
+- See Also:
+- JobDetail.getJobDataMap()
+ 
+ 
+- 
+ 
+-

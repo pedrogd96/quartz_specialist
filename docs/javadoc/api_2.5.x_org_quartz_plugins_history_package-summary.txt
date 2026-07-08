@@ -1,0 +1,11 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/history/package-summary.html
+TÍTULO: org.quartz.plugins.history (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.plugins.history
+- 
+Class Summary Class Description LoggingJobHistoryPlugin Logs a history of all job executions (and execution vetoes) via the slf4j.LoggingTriggerHistoryPlugin Logs a history of all trigger firings via slf4j.
+| Class | Description | 
+|---|---|
+| LoggingJobHistoryPlugin | Logs a history of all job executions (and execution vetoes) via the slf4j. | 
+| LoggingTriggerHistoryPlugin | Logs a history of all trigger firings via slf4j. |

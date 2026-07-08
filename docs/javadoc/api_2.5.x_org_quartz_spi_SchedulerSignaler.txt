@@ -1,0 +1,32 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/SchedulerSignaler.html
+TÍTULO: SchedulerSignaler (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- SchedulerSignalerImpl
+ 
+ public interface SchedulerSignalerAn interface to be used byJobStoreinstances in order to communicate signals back to theQuartzScheduler.- Author:
+- jhouse
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidnotifySchedulerListenersError(java.lang.String string, SchedulerException jpe)voidnotifySchedulerListenersFinalized(Trigger trigger)voidnotifySchedulerListenersJobDeleted(JobKey jobKey)voidnotifyTriggerListenersMisfired(Trigger trigger)voidsignalSchedulingChange(long candidateNewNextFireTime)
+ 
+- 
+- 
+- 
+Method Detail- 
+notifyTriggerListenersMisfiredvoid notifyTriggerListenersMisfired(Trigger trigger) 
+ - 
+notifySchedulerListenersFinalizedvoid notifySchedulerListenersFinalized(Trigger trigger) 
+ - 
+notifySchedulerListenersJobDeletedvoid notifySchedulerListenersJobDeleted(JobKey jobKey) 
+ - 
+signalSchedulingChangevoid signalSchedulingChange(long candidateNewNextFireTime) 
+ - 
+notifySchedulerListenersErrorvoid notifySchedulerListenersError(java.lang.String string, SchedulerException jpe)
+ 
+- 
+ 
+-

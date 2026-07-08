@@ -1,0 +1,38 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/StdJobRunShellFactory.html
+TÍTULO: StdJobRunShellFactory (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.StdJobRunShellFactory
+ 
+- 
+- All Implemented Interfaces:
+- JobRunShellFactory
+ 
+ public class StdJobRunShellFactory extends java.lang.Object implements JobRunShellFactory Responsible for creating the instances of JobRunShellQuartzScheduler- Author:
+- James House
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description StdJobRunShellFactory()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description JobRunShellcreateJobRunShell(TriggerFiredBundle bundle)voidinitialize(Scheduler sched)Initialize the factory, providing a handle to theSchedulerthat should be made available within theJobRunShelland theJobExecutionContexts within it.
+ 
+- 
+- 
+- 
+Method Detail- 
+initializepublic void initialize(Scheduler sched) Initialize the factory, providing a handle to the Schedulerthat should be made available within theJobRunShelland theJobExecutionContexts within it.- Specified by:
+- initializein interface- JobRunShellFactory
+ 
+ - 
+createJobRunShellpublic JobRunShell createJobRunShell(TriggerFiredBundle bundle) throws SchedulerException - Specified by:
+- createJobRunShellin interface- JobRunShellFactory
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

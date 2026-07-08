@@ -1,0 +1,139 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/JobDetailImpl.html
+TÍTULO: JobDetailImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.JobDetailImpl
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Cloneable,- JobDetail
+ 
+ public class JobDetailImpl extends java.lang.Object implements java.lang.Cloneable, java.io.Serializable, JobDetail Conveys the detail properties of a given Jobinstance.Quartz does not store an actual instance of a Jobclass, but instead allows you to define an instance of one, through the use of aJobDetail.Jobs have a name and group associated with them, which should uniquely identify them within a singleSchedulerTriggers are the 'mechanism' by whichJobs are scheduled. ManyTriggers can point to the sameJob, but a singleTriggercan only point to oneJob.- Author:
+- James House, Sharada Jambula
+- See Also:
+- Job,- StatefulJob,- JobDataMap,- Trigger, Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobDetailImpl()Create aJobDetailwith no specified name or group, and the default settings of all the other properties.JobDetailImpl(java.lang.String name, java.lang.Class<? extends Job> jobClass)JobDetailImpl(java.lang.String name, java.lang.String group, java.lang.Class<? extends Job> jobClass)JobDetailImpl(java.lang.String name, java.lang.String group, java.lang.Class<? extends Job> jobClass, boolean durability, boolean recover)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.Objectclone()booleanequals(java.lang.Object obj)java.lang.StringgetDescription()Return the description given to theJobinstance by its creator (if any).java.lang.StringgetFullName()Returns the 'full name' of theJobDetailin the format "group.name".java.lang.StringgetGroup()Get the group of thisJob.JobBuildergetJobBuilder()java.lang.Class<? extends Job>getJobClass()Get the instance ofJobthat will be executed.JobDataMapgetJobDataMap()Get theJobDataMapthat is associated with theJob.JobKeygetKey()java.lang.StringgetName()Get the name of thisJob.inthashCode()booleanisConcurrentExecutionDisallowed()booleanisDurable()booleanisPersistJobDataAfterExecution()booleanrequestsRecovery()Instructs theSchedulerwhether or not theJobshould be re-executed if a 'recovery' or 'fail-over' situation is encountered.voidsetDescription(java.lang.String description)Set a description for theJobinstance - may be useful for remembering/displaying the purpose of the job, though the description has no meaning to Quartz.voidsetDurability(boolean durability)voidsetGroup(java.lang.String group)Set the group of thisJob.voidsetJobClass(java.lang.Class<? extends Job> jobClass)Set the instance ofJobthat will be executed.voidsetJobDataMap(JobDataMap jobDataMap)Set theJobDataMapto be associated with theJob.voidsetKey(JobKey key)voidsetName(java.lang.String name)Set the name of thisJob.voidsetRequestsRecovery(boolean shouldRecover)Set whether or not theSchedulershould re-execute theJobif a 'recovery' or 'fail-over' situation is encountered.java.lang.StringtoString()Return a simple string representation of this object.
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JobDetailImplpublic JobDetailImpl() Create a JobDetailwith no specified name or group, and the default settings of all the other properties.Note that the setName(String),setGroup(String)andsetJobClass(Class)methods must be called before the job can be placed into aScheduler
+ - 
+JobDetailImpl@Deprecated public JobDetailImpl(java.lang.String name, java.lang.Class<? extends Job> jobClass)Create a JobDetailwith the given name, given class, default group, and the default settings of all the other properties.- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty, or the group is an empty string.
+ 
+ - 
+JobDetailImpl@Deprecated public JobDetailImpl(java.lang.String name, java.lang.String group, java.lang.Class<? extends Job> jobClass)Create a JobDetailwith the given name, group and class, and the default settings of all the other properties.- Parameters:
+- group- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty, or the group is an empty string.
+ 
+ - 
+JobDetailImpl@Deprecated public JobDetailImpl(java.lang.String name, java.lang.String group, java.lang.Class<? extends Job> jobClass, boolean durability, boolean recover)Create a JobDetailwith the given name, and group, and the given settings of all the other properties.- Parameters:
+- group- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty, or the group is an empty string.
+ 
+ 
+- 
+ - 
+Method Detail- 
+getNamepublic java.lang.String getName() Get the name of this Job.
+ - 
+setNamepublic void setName(java.lang.String name) Set the name of this Job.- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty.
+ 
+ - 
+getGrouppublic java.lang.String getGroup() Get the group of this Job.
+ - 
+setGrouppublic void setGroup(java.lang.String group) Set the group of this Job.- Parameters:
+- group- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if the group is an empty string.
+ 
+ - 
+getFullNamepublic java.lang.String getFullName() Returns the 'full name' of the JobDetailin the format "group.name".
+ - 
+setKeypublic void setKey(JobKey key) 
+ - 
+getDescriptionpublic java.lang.String getDescription() Return the description given to the Jobinstance by its creator (if any).- Specified by:
+- getDescriptionin interface- JobDetail
+- Returns:
+- null if no description was set.
+ 
+ - 
+setDescriptionpublic void setDescription(java.lang.String description) Set a description for the Jobinstance - may be useful for remembering/displaying the purpose of the job, though the description has no meaning to Quartz.
+ - 
+getJobClasspublic java.lang.Class<? extends Job> getJobClass() Get the instance of Jobthat will be executed.- Specified by:
+- getJobClassin interface- JobDetail
+ 
+ - 
+setJobClasspublic void setJobClass(java.lang.Class<? extends Job> jobClass) Set the instance of Jobthat will be executed.- Throws:
+- java.lang.IllegalArgumentException- if jobClass is null or the class is not a- Job.
+ 
+ - 
+getJobDataMappublic JobDataMap getJobDataMap() Get the JobDataMapthat is associated with theJob.- Specified by:
+- getJobDataMapin interface- JobDetail
+ 
+ - 
+setJobDataMappublic void setJobDataMap(JobDataMap jobDataMap) Set the JobDataMapto be associated with theJob.
+ - 
+setDurabilitypublic void setDurability(boolean durability) 
+ - 
+setRequestsRecoverypublic void setRequestsRecovery(boolean shouldRecover) Set whether or not the Schedulershould re-execute theJobif a 'recovery' or 'fail-over' situation is encountered.If not explicitly set, the default value is false.- See Also:
+- JobExecutionContext.isRecovering()
+ 
+ - 
+isDurablepublic boolean isDurable() 
+ - 
+isPersistJobDataAfterExecutionpublic boolean isPersistJobDataAfterExecution() - Specified by:
+- isPersistJobDataAfterExecutionin interface- JobDetail
+- Returns:
+- whether the associated Job class carries the PersistJobDataAfterExecutionannotation.
+- See Also:
+- PersistJobDataAfterExecution
+ 
+ - 
+isConcurrentExecutionDisallowedpublic boolean isConcurrentExecutionDisallowed() - Specified by:
+- isConcurrentExecutionDisallowedin interface- JobDetail
+- Returns:
+- whether the associated Job class carries the DisallowConcurrentExecutionannotation.
+- See Also:
+- DisallowConcurrentExecution
+ 
+ - 
+requestsRecoverypublic boolean requestsRecovery() Instructs the Schedulerwhether or not theJobshould be re-executed if a 'recovery' or 'fail-over' situation is encountered.If not explicitly set, the default value is false.- Specified by:
+- requestsRecoveryin interface- JobDetail
+- See Also:
+- JobExecutionContext.isRecovering()
+ 
+ - 
+toStringpublic java.lang.String toString() Return a simple string representation of this object. - Overrides:
+- toStringin class- java.lang.Object
+ 
+ - 
+equalspublic boolean equals(java.lang.Object obj) - Overrides:
+- equalsin class- java.lang.Object
+ 
+ - 
+hashCodepublic int hashCode() - Overrides:
+- hashCodein class- java.lang.Object
+ 
+ - 
+clonepublic java.lang.Object clone() 
+ - 
+getJobBuilderpublic JobBuilder getJobBuilder() - Specified by:
+- getJobBuilderin interface- JobDetail
+ 
+ 
+- 
+ 
+-

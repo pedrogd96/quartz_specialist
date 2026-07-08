@@ -1,0 +1,68 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/package-summary.html
+TÍTULO: org.quartz.impl.jdbcjobstore (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+| AttributeRestoringConnectionInvocationHandler | 
+ Protects a 's attributes from being permanently modified.Connection | 
+| CacheDelegate | 
+ This is a driver delegate for InterSystems Caché database. | 
+| CalendarIntervalTriggerPersistenceDelegate |  | 
+| CronTriggerPersistenceDelegate |  | 
+| CUBRIDDelegate |  This is a driver delegate for the CUBRID JDBC driver. | 
+| DailyTimeIntervalTriggerPersistenceDelegate | Persist a DailyTimeIntervalTrigger by converting internal fields to and from
+ SimplePropertiesTriggerProperties. | 
+| DB2v6Delegate | Quartz JDBC delegate for DB2 v6 databases. | 
+| DB2v7Delegate | Quartz JDBC delegate for DB2 v7 databases. | 
+| DB2v8Delegate | Quartz JDBC delegate for DB2 v8 databases. | 
+| DBSemaphore | Base class for database based lock handlers for providing thread/resource locking 
+ in order to protect resources from being altered by multiple threads at the 
+ same time. | 
+| FiredTriggerRecord | 
+ Conveys the state of a fired-trigger record. | 
+| GaussDBDelegate | 
+ This is a driver delegate for the GaussDB JDBC driver. | 
+| HSQLDBDelegate | 
+ This is a driver delegate for the HSQLDB database. | 
+| JobStoreCMT | 
+ JobStoreCMTis meant to be used in an application-server
+ environment that provides container-managed-transactions. | 
+| JobStoreSupport | 
+ Contains base functionality for JDBC-based JobStore implementations. | 
+| JobStoreSupport.RecoverMisfiredJobsResult | Helper class for returning the composite result of trying
+ to recover misfired jobs. | 
+| JobStoreTX | 
+ JobStoreTXis meant to be used in a standalone environment. | 
+| JTANonClusteredSemaphore | Provides in memory thread/resource locking that is JTA 
+ aware.Transaction | 
+| MSSQLDelegate | 
+ This is a driver delegate for the MSSQL JDBC driver. | 
+| PointbaseDelegate | 
+ This is a driver delegate for the Pointbase JDBC driver. | 
+| PostgreSQLDelegate | 
+ This is a driver delegate for the PostgreSQL JDBC driver. | 
+| SchedulerStateRecord | 
+ Conveys a scheduler-instance state record. | 
+| SimplePropertiesTriggerPersistenceDelegateSupport |  | 
+| SimplePropertiesTriggerProperties |  | 
+| SimpleSemaphore | Internal in-memory lock handler for providing thread/resource locking in 
+ order to protect resources from being altered by multiple threads at the 
+ same time. | 
+| SimpleTriggerPersistenceDelegate |  | 
+| StdJDBCDelegate | 
+ This is meant to be an abstract base class for most, if not all,  DriverDelegate
+ implementations. | 
+| StdRowLockSemaphore | Internal database based lock handler for providing thread/resource locking 
+ in order to protect resources from being altered by multiple threads at the 
+ same time. | 
+| SybaseDelegate | 
+ This is a driver delegate for the Sybase database. | 
+| TriggerPersistenceDelegate.TriggerPropertyBundle |  | 
+| TriggerStatus | 
+ Object representing a job or trigger key. | 
+| UpdateLockRowSemaphore | Provide thread/resource locking in order to protect
+ resources from being altered by multiple threads at the same time using
+ a db row update. | 
+| Util | 
+ This class contains utility functions for use in all delegate classes. | 
+| WebLogicDelegate | 
+ This is a driver delegate for the WebLogic JDBC driver. |

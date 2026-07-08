@@ -1,0 +1,40 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/ConnectionProvider.html
+TÍTULO: ConnectionProvider (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Subinterfaces:
+- PoolingConnectionProvider
+ - All Known Implementing Classes:
+- C3p0PoolingConnectionProvider,- HikariCpPoolingConnectionProvider,- JNDIConnectionProvider,- WeblogicConnectionProvider
+ 
+ public interface ConnectionProviderImplementations of this interface used byDBConnectionManagerto provide connections from various sources.- Author:
+- Mohammad Rezaei
+- See Also:
+- DBConnectionManager,- PoolingConnectionProvider,- JNDIConnectionProvider
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.sql.ConnectiongetConnection()voidinitialize()voidshutdown()
+ 
+- 
+- 
+- 
+Method Detail- 
+getConnectionjava.sql.Connection getConnection() throws java.sql.SQLException- Returns:
+- connection managed by this provider
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+shutdownvoid shutdown() throws java.sql.SQLException- Throws:
+- java.sql.SQLException
+ 
+ - 
+initializevoid initialize() throws java.sql.SQLException- Throws:
+- java.sql.SQLException
+ 
+ 
+- 
+ 
+-

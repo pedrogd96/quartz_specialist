@@ -1,0 +1,118 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/SchedulerListenerSupport.html
+TÍTULO: SchedulerListenerSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.SchedulerListenerSupport
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerListener
+ - Direct Known Subclasses:
+- JobRunShell,- QuartzServer,- SampledStatisticsImpl
+ 
+ public abstract class SchedulerListenerSupport extends java.lang.Object implements SchedulerListener A helpful abstract base class for implementors ofSchedulerListenerThe methods in this class are empty so you only need to override the subset for the SchedulerListener- See Also:
+- SchedulerListener
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SchedulerListenerSupport()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected org.slf4j.LoggergetLog()Get theLoggervoidjobAdded(JobDetail jobDetail)voidjobDeleted(JobKey jobKey)voidjobPaused(JobKey jobKey)voidjobResumed(JobKey jobKey)voidjobScheduled(Trigger trigger)voidjobsPaused(java.lang.String jobGroup)voidjobsResumed(java.lang.String jobGroup)voidjobUnscheduled(TriggerKey triggerKey)voidschedulerError(java.lang.String msg, SchedulerException cause)voidschedulerInStandbyMode()voidschedulerShutdown()voidschedulerShuttingdown()voidschedulerStarted()voidschedulerStarting()voidschedulingDataCleared()voidtriggerFinalized(Trigger trigger)voidtriggerPaused(TriggerKey triggerKey)voidtriggerResumed(TriggerKey triggerKey)voidtriggersPaused(java.lang.String triggerGroup)voidtriggersResumed(java.lang.String triggerGroup)
+ 
+- 
+- 
+- 
+Method Detail- 
+getLogprotected org.slf4j.Logger getLog() Get theLogger
+ - 
+jobAddedpublic void jobAdded(JobDetail jobDetail) - Specified by:
+- jobAddedin interface- SchedulerListener
+ 
+ - 
+jobDeletedpublic void jobDeleted(JobKey jobKey) - Specified by:
+- jobDeletedin interface- SchedulerListener
+ 
+ - 
+jobPausedpublic void jobPaused(JobKey jobKey) - Specified by:
+- jobPausedin interface- SchedulerListener
+ 
+ - 
+jobResumedpublic void jobResumed(JobKey jobKey) - Specified by:
+- jobResumedin interface- SchedulerListener
+ 
+ - 
+jobScheduledpublic void jobScheduled(Trigger trigger) - Specified by:
+- jobScheduledin interface- SchedulerListener
+ 
+ - 
+jobsPausedpublic void jobsPaused(java.lang.String jobGroup) - Specified by:
+- jobsPausedin interface- SchedulerListener
+- Parameters:
+- jobGroup- the paused group, or null if all were paused
+ 
+ - 
+jobsResumedpublic void jobsResumed(java.lang.String jobGroup) - Specified by:
+- jobsResumedin interface- SchedulerListener
+ 
+ - 
+jobUnscheduledpublic void jobUnscheduled(TriggerKey triggerKey) - Specified by:
+- jobUnscheduledin interface- SchedulerListener
+- See Also:
+- SchedulerListener.schedulingDataCleared()
+ 
+ - 
+schedulerErrorpublic void schedulerError(java.lang.String msg, SchedulerException cause)Called by the SchedulerJobStore, or the inability to instantiate aJobinstance when itsTriggerhas fired.The getErrorCode()method of the given SchedulerException can be used to determine more specific information about the type of error that was encountered.- Specified by:
+- schedulerErrorin interface- SchedulerListener
+ 
+ - 
+schedulerInStandbyModepublic void schedulerInStandbyMode() - Specified by:
+- schedulerInStandbyModein interface- SchedulerListener
+ 
+ - 
+schedulerShutdownpublic void schedulerShutdown() - Specified by:
+- schedulerShutdownin interface- SchedulerListener
+ 
+ - 
+schedulerShuttingdownpublic void schedulerShuttingdown() - Specified by:
+- schedulerShuttingdownin interface- SchedulerListener
+ 
+ - 
+schedulerStartedpublic void schedulerStarted() - Specified by:
+- schedulerStartedin interface- SchedulerListener
+ 
+ - 
+schedulerStartingpublic void schedulerStarting() - Specified by:
+- schedulerStartingin interface- SchedulerListener
+ 
+ - 
+triggerFinalizedpublic void triggerFinalized(Trigger trigger) - Specified by:
+- triggerFinalizedin interface- SchedulerListener
+ 
+ - 
+triggerPausedpublic void triggerPaused(TriggerKey triggerKey) - Specified by:
+- triggerPausedin interface- SchedulerListener
+ 
+ - 
+triggerResumedpublic void triggerResumed(TriggerKey triggerKey) - Specified by:
+- triggerResumedin interface- SchedulerListener
+ 
+ - 
+triggersPausedpublic void triggersPaused(java.lang.String triggerGroup) Called by the SchedulerTriggersIf all groups were paused then triggerGroup will be null - Specified by:
+- triggersPausedin interface- SchedulerListener
+- Parameters:
+- triggerGroup- the paused group, or null if all were paused
+ 
+ - 
+triggersResumedpublic void triggersResumed(java.lang.String triggerGroup) - Specified by:
+- triggersResumedin interface- SchedulerListener
+ 
+ - 
+schedulingDataClearedpublic void schedulingDataCleared() - Specified by:
+- schedulingDataClearedin interface- SchedulerListener
+ 
+ 
+- 
+ 
+-

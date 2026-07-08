@@ -1,0 +1,7 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jta/package-summary.html
+TÍTULO: org.quartz.ee.jta (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+An extension of JobRunShell that
+begins an XA transaction before executing the Job, and commits (or
+rolls-back) the transaction after execution completes.

@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jmx/jboss/package-summary.html
+TÍTULO: org.quartz.ee.jmx.jboss (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.ee.jmx.jboss
+- 
+Interface Summary Interface Description QuartzServiceMBean Interface exposed via JMX for MBean for configuring, starting, and binding to JNDI a Quartz Scheduler instance.
+- 
+Class Summary Class Description JBoss4RMIRemoteMBeanScheduler An implementation of theSchedulerinterface that remotely proxies all method calls to the equivalent call on a givenQuartzSchedulerinstance, via JBoss's JMX RMIAdaptor.QuartzService JBoss specific MBean implementation for configuring, starting, and binding to JNDI a Quartz Scheduler instance.

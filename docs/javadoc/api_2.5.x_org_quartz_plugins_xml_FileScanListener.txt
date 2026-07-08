@@ -1,0 +1,15 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/xml/FileScanListener.html
+TÍTULO: FileScanListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- XMLSchedulingDataProcessorPlugin
+ 
+ public interface FileScanListenerInterface for objects wishing to receive a 'call-back' from aFileScanJob.- Author:
+- jhouse
+- See Also:
+- FileScanJob
+ 
+XMLSchedulingDataProcessorPluginpublic interface FileScanListener
+FileScanJob.FileScanJob

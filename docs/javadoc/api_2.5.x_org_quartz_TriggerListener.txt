@@ -1,0 +1,46 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/TriggerListener.html
+TÍTULO: TriggerListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- BroadcastTriggerListener,- JobInterruptMonitorPlugin,- LoggingTriggerHistoryPlugin,- TriggerListenerSupport
+ 
+ public interface TriggerListenerThe interface to be implemented by classes that want to be informed when aTriggerSchedulerwill not have use for this mechanism.- Author:
+- James House
+- See Also:
+- ListenerManager.addTriggerListener(TriggerListener, Matcher),- Matcher,- Trigger,- JobListener,- JobExecutionContext
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.lang.StringgetName()Get the name of theTriggerListener.voidtriggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode)voidtriggerFired(Trigger trigger, JobExecutionContext context)voidtriggerMisfired(Trigger trigger)booleanvetoJobExecution(Trigger trigger, JobExecutionContext context)
+ 
+- 
+- 
+- 
+Method Detail- 
+getNamejava.lang.String getName() Get the name of the TriggerListener.
+ - 
+triggerFiredvoid triggerFired(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailIt is called before the vetoJobExecution(..)method of this interface.- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ - 
+vetoJobExecutionboolean vetoJobExecution(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailtrue), the job's execute method will not be called.It is called after the triggerFired(..)method of this interface.- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ - 
+triggerMisfiredvoid triggerMisfired(Trigger trigger) Called by the SchedulerTriggerConsideration should be given to how much time is spent in this method, as it will affect all triggers that are misfiring. If you have lots of triggers misfiring at once, it could be an issue it this method does a lot. - Parameters:
+- trigger- The- Triggerthat has misfired.
+ 
+ - 
+triggerCompletevoid triggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode) Called by the SchedulerTriggerJobDetailtriggered(xx)method has been called.- Parameters:
+- trigger- The- Triggerthat was fired.
+- context- The- JobExecutionContextthat was passed to the- Job's- execute(xx)method.
+- triggerInstructionCode- the result of the call on the- Trigger's- triggered(xx)method.
+ 
+ 
+- 
+ 
+-

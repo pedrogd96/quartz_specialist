@@ -1,0 +1,120 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/simpl/SimpleThreadPool.html
+TÍTULO: SimpleThreadPool (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.simpl.SimpleThreadPool
+ 
+- 
+- All Implemented Interfaces:
+- ThreadPool
+ 
+ public class SimpleThreadPool extends java.lang.Object implements ThreadPool This is class is a simple implementation of a thread pool, based on the ThreadPoolRunnableobjects are sent to the pool with therunInThread(Runnable)Threadbecomes available.The pool has a fixed number of Threads, and does not grow or shrink based on demand.- Author:
+- James House, Juergen Donnerstag
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SimpleThreadPool()Create a new (unconfigured)SimpleThreadPool.SimpleThreadPool(int threadCount, int threadPriority)Create a newSimpleThreadPoolwith the specified number ofThreads that have the given priority.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description intblockForAvailableThreads()Determines the number of threads that are currently available in in the pool.protected voidclearFromBusyWorkersList(org.quartz.simpl.SimpleThreadPool.WorkerThread wt)protected java.util.List<org.quartz.simpl.SimpleThreadPool.WorkerThread>createWorkerThreads(int createCount)org.slf4j.LoggergetLog()intgetPoolSize()Get the current number of threads in theThreadPool.intgetThreadCount()Get the number of worker threads in the pool.java.lang.StringgetThreadNamePrefix()intgetThreadPriority()Get the thread priority of worker threads in the pool.voidinitialize()Must be called before theThreadPoolis used, in order to give the it a chance to initialize.booleanisMakeThreadsDaemons()booleanisThreadsInheritContextClassLoaderOfInitializingThread()booleanisThreadsInheritGroupOfInitializingThread()protected voidmakeAvailable(org.quartz.simpl.SimpleThreadPool.WorkerThread wt)booleanrunInThread(java.lang.Runnable runnable)Run the givenRunnableobject in the next availableThread.voidsetInstanceId(java.lang.String schedInstId)Inform theThreadPoolof the Scheduler instance's Id, prior to initialize being invoked.voidsetInstanceName(java.lang.String schedName)Inform theThreadPoolof the Scheduler instance's name, prior to initialize being invoked.voidsetMakeThreadsDaemons(boolean makeThreadsDaemons)voidsetThreadCount(int count)Set the number of worker threads in the pool - has no effect afterinitialize()has been called.voidsetThreadNamePrefix(java.lang.String prefix)voidsetThreadPriority(int prio)Set the thread priority of worker threads in the pool - has no effect afterinitialize()has been called.voidsetThreadsInheritContextClassLoaderOfInitializingThread(boolean inheritLoader)voidsetThreadsInheritGroupOfInitializingThread(boolean inheritGroup)voidshutdown()Terminate any worker threads in this thread group.voidshutdown(boolean waitForJobsToComplete)Terminate any worker threads in this thread group.
+ 
+- 
+- 
+- 
+Constructor Detail- 
+SimpleThreadPoolpublic SimpleThreadPool() Create a new (unconfigured) SimpleThreadPool.- See Also:
+- setThreadCount(int),- setThreadPriority(int)
+ 
+ - 
+SimpleThreadPoolpublic SimpleThreadPool(int threadCount, int threadPriority)Create a new SimpleThreadPoolwith the specified number ofThreads that have the given priority.- Parameters:
+- threadCount- the number of worker- Threadsin the pool, must be > 0.
+- threadPriority- the thread priority for the worker threads.
+- See Also:
+- Thread
+ 
+ 
+- 
+ - 
+Method Detail- 
+getLogpublic org.slf4j.Logger getLog() 
+ - 
+getPoolSizepublic int getPoolSize() Get the current number of threads in the ThreadPool.- Specified by:
+- getPoolSizein interface- ThreadPool
+ 
+ - 
+setThreadCountpublic void setThreadCount(int count) Set the number of worker threads in the pool - has no effect after initialize()has been called.
+ - 
+getThreadCountpublic int getThreadCount() Get the number of worker threads in the pool. 
+ - 
+setThreadPrioritypublic void setThreadPriority(int prio) Set the thread priority of worker threads in the pool - has no effect after initialize()has been called.
+ - 
+getThreadPrioritypublic int getThreadPriority() Get the thread priority of worker threads in the pool. 
+ - 
+setThreadNamePrefixpublic void setThreadNamePrefix(java.lang.String prefix) 
+ - 
+getThreadNamePrefixpublic java.lang.String getThreadNamePrefix() 
+ - 
+isThreadsInheritContextClassLoaderOfInitializingThreadpublic boolean isThreadsInheritContextClassLoaderOfInitializingThread() - Returns:
+- Returns the threadsInheritContextClassLoaderOfInitializingThread.
+ 
+ - 
+setThreadsInheritContextClassLoaderOfInitializingThreadpublic void setThreadsInheritContextClassLoaderOfInitializingThread(boolean inheritLoader) - Parameters:
+- inheritLoader- The threadsInheritContextClassLoaderOfInitializingThread to set.
+ 
+ - 
+isThreadsInheritGroupOfInitializingThreadpublic boolean isThreadsInheritGroupOfInitializingThread() 
+ - 
+setThreadsInheritGroupOfInitializingThreadpublic void setThreadsInheritGroupOfInitializingThread(boolean inheritGroup) 
+ - 
+isMakeThreadsDaemonspublic boolean isMakeThreadsDaemons() - Returns:
+- Returns the value of makeThreadsDaemons.
+ 
+ - 
+setMakeThreadsDaemonspublic void setMakeThreadsDaemons(boolean makeThreadsDaemons) - Parameters:
+- makeThreadsDaemons- The value of makeThreadsDaemons to set.
+ 
+ - 
+setInstanceIdpublic void setInstanceId(java.lang.String schedInstId) Inform the ThreadPoolof the Scheduler instance's Id, prior to initialize being invoked.- Specified by:
+- setInstanceIdin interface- ThreadPool
+ 
+ - 
+setInstanceNamepublic void setInstanceName(java.lang.String schedName) Inform the ThreadPoolof the Scheduler instance's name, prior to initialize being invoked.- Specified by:
+- setInstanceNamein interface- ThreadPool
+ 
+ - 
+initializepublic void initialize() throws SchedulerConfigExceptionMust be called before the ThreadPoolis used, in order to give the it a chance to initialize.Typically called by the SchedulerFactory.- Specified by:
+- initializein interface- ThreadPool
+- Throws:
+- SchedulerConfigException
+ 
+ - 
+createWorkerThreadsprotected java.util.List<org.quartz.simpl.SimpleThreadPool.WorkerThread> createWorkerThreads(int createCount) 
+ - 
+shutdownpublic void shutdown() Terminate any worker threads in this thread group. Jobs currently in progress will complete. 
+ - 
+shutdownpublic void shutdown(boolean waitForJobsToComplete) Terminate any worker threads in this thread group. Jobs currently in progress will complete. - Specified by:
+- shutdownin interface- ThreadPool
+ 
+ - 
+runInThreadpublic boolean runInThread(java.lang.Runnable runnable) Run the given Runnableobject in the next availableThread. If while waiting the thread pool is asked to shut down, the Runnable is executed immediately within a new additional thread.- Specified by:
+- runInThreadin interface- ThreadPool
+- Parameters:
+- runnable- the- Runnableto be added.
+- Returns:
+- true, if the runnable was assigned to run on a Thread.
+ 
+ - 
+blockForAvailableThreadspublic int blockForAvailableThreads() Determines the number of threads that are currently available in in the pool. Useful for determining the number of times runInThread(Runnable)can be called before returning false.The implementation of this method should block until there is at least one available thread. - Specified by:
+- blockForAvailableThreadsin interface- ThreadPool
+- Returns:
+- the number of currently available threads
+ 
+ - 
+makeAvailableprotected void makeAvailable(org.quartz.simpl.SimpleThreadPool.WorkerThread wt) 
+ - 
+clearFromBusyWorkersListprotected void clearFromBusyWorkersList(org.quartz.simpl.SimpleThreadPool.WorkerThread wt) 
+ 
+- 
+ 
+-

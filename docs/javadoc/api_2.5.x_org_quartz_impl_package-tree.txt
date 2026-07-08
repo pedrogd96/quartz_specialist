@@ -1,0 +1,19 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/package-tree.html
+TÍTULO: org.quartz.impl Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.impl.DefaultThreadExecutor (implements org.quartz.spi.ThreadExecutor)
+- org.quartz.impl.DirectSchedulerFactory (implements org.quartz.SchedulerFactory)
+- org.quartz.impl.JobDetailImpl (implements java.lang.Cloneable, org.quartz.JobDetail, java.io.Serializable)
+- org.quartz.impl.JobExecutionContextImpl (implements org.quartz.JobExecutionContext, java.io.Serializable)
+- org.quartz.impl.RemoteMBeanScheduler (implements org.quartz.Scheduler)
+- org.quartz.impl.RemoteScheduler (implements org.quartz.Scheduler)
+- org.quartz.listeners.SchedulerListenerSupport (implements org.quartz.SchedulerListener)
+- org.quartz.impl.QuartzServer
+ 
+- org.quartz.impl.SchedulerRepository
+- org.quartz.impl.StdJobRunShellFactory (implements org.quartz.core.JobRunShellFactory)
+- org.quartz.impl.StdScheduler (implements org.quartz.Scheduler)
+- org.quartz.impl.StdSchedulerFactory (implements org.quartz.SchedulerFactory)

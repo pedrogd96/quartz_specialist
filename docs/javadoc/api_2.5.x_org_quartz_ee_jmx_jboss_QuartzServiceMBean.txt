@@ -1,0 +1,38 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jmx/jboss/QuartzServiceMBean.html
+TÍTULO: QuartzServiceMBean (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- org.jboss.system.Service,- org.jboss.system.ServiceMBean
+ - All Known Implementing Classes:
+- QuartzService
+ 
+ public interface QuartzServiceMBean extends org.jboss.system.ServiceMBeanInterface exposed via JMX for MBean for configuring, starting, and binding to JNDI a Quartz Scheduler instance.Sample MBean deployment descriptor: quartz-service.xml Note: The Scheduler instance bound to JNDI is not Serializable, so you will get a null reference back if you try to retrieve it from outside the JBoss server in which it was bound. If you have a need for remote access to a Scheduler instance you may want to consider using Quartz's RMI support instead. - Author:
+- Andrew Collins
+- See Also:
+- QuartzService
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.lang.StringgetJndiName()voidsetJndiName(java.lang.String jndiName)voidsetProperties(java.lang.String properties)voidsetPropertiesFile(java.lang.String propertiesFile)voidsetStartScheduler(boolean startScheduler)
+ 
+- 
+- 
+- 
+Method Detail- 
+setJndiNamevoid setJndiName(java.lang.String jndiName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getJndiNamejava.lang.String getJndiName() 
+ - 
+setPropertiesvoid setProperties(java.lang.String properties) 
+ - 
+setPropertiesFilevoid setPropertiesFile(java.lang.String propertiesFile) 
+ - 
+setStartSchedulervoid setStartScheduler(boolean startScheduler) 
+ 
+- 
+ 
+-

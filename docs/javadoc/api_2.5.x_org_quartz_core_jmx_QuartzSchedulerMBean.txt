@@ -1,0 +1,374 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/QuartzSchedulerMBean.html
+TÍTULO: QuartzSchedulerMBean (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringJOB_ADDEDstatic java.lang.StringJOB_DELETEDstatic java.lang.StringJOB_EXECUTION_VETOEDstatic java.lang.StringJOB_SCHEDULEDstatic java.lang.StringJOB_TO_BE_EXECUTEDstatic java.lang.StringJOB_UNSCHEDULEDstatic java.lang.StringJOB_WAS_EXECUTEDstatic java.lang.StringJOBS_PAUSEDstatic java.lang.StringJOBS_RESUMEDstatic java.lang.StringSAMPLED_STATISTICS_ENABLEDstatic java.lang.StringSAMPLED_STATISTICS_RESETstatic java.lang.StringSCHEDULER_ERRORstatic java.lang.StringSCHEDULER_PAUSEDstatic java.lang.StringSCHEDULER_SHUTDOWNstatic java.lang.StringSCHEDULER_STARTEDstatic java.lang.StringSCHEDULING_DATA_CLEAREDstatic java.lang.StringTRIGGER_FINALIZEDstatic java.lang.StringTRIGGERS_PAUSEDstatic java.lang.StringTRIGGERS_RESUMED
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidaddJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, boolean replace)Adds a durable job described by abstractJobInfo, which must contain the fully-qualified JobDetail class name under the key "jobDetailClass." That JobDetail type must contain a no-arg constructor and have public access.voidaddJob(javax.management.openmbean.CompositeData jobDetail, boolean replace)voidclear()voiddeleteCalendar(java.lang.String name)booleandeleteJob(java.lang.String jobName, java.lang.String jobGroupName)javax.management.openmbean.TabularDatagetAllJobDetails()java.util.List<javax.management.openmbean.CompositeData>getAllTriggers()java.util.List<java.lang.String>getCalendarNames()javax.management.openmbean.TabularDatagetCurrentlyExecutingJobs()javax.management.openmbean.CompositeDatagetJobDetail(java.lang.String jobName, java.lang.String jobGroupName)java.util.List<java.lang.String>getJobGroupNames()java.util.List<java.lang.String>getJobNames(java.lang.String groupName)longgetJobsCompletedMostRecentSample()longgetJobsExecutedMostRecentSample()longgetJobsScheduledMostRecentSample()java.lang.StringgetJobStoreClassName()java.util.Set<java.lang.String>getPausedTriggerGroups()java.util.Map<java.lang.String,java.lang.Long>getPerformanceMetrics()java.lang.StringgetSchedulerInstanceId()java.lang.StringgetSchedulerName()java.lang.StringgetThreadPoolClassName()intgetThreadPoolSize()javax.management.openmbean.CompositeDatagetTrigger(java.lang.String triggerName, java.lang.String triggerGroupName)java.util.List<java.lang.String>getTriggerGroupNames()java.util.List<java.lang.String>getTriggerNames(java.lang.String triggerGroupName)java.util.List<javax.management.openmbean.CompositeData>getTriggersOfJob(java.lang.String jobName, java.lang.String jobGroupName)java.lang.StringgetTriggerState(java.lang.String triggerName, java.lang.String triggerGroupName)java.lang.StringgetVersion()booleaninterruptJob(java.lang.String fireInstanceId)booleaninterruptJob(java.lang.String jobName, java.lang.String jobGroupName)booleanisSampledStatisticsEnabled()booleanisShutdown()booleanisStandbyMode()booleanisStarted()voidpauseAllTriggers()voidpauseJob(java.lang.String jobName, java.lang.String groupName)voidpauseJobGroup(java.lang.String jobGroup)voidpauseJobsAll()Pause all jobs whose group is anythingvoidpauseJobsContaining(java.lang.String jobGroupToken)Pause all jobs whose group contains jobGroupTokenvoidpauseJobsEndingWith(java.lang.String jobGroupSuffix)Pause all jobs whose group ends with jobGroupSuffixvoidpauseJobsStartingWith(java.lang.String jobGroupPrefix)Pause all jobs whose group starts with jobGroupPrefixvoidpauseTrigger(java.lang.String triggerName, java.lang.String triggerGroupName)voidpauseTriggerGroup(java.lang.String triggerGroup)voidpauseTriggersAll()Pause all triggers whose group is anythingvoidpauseTriggersContaining(java.lang.String triggerGroupToken)Pause all triggers whose group contains triggerGroupTokenvoidpauseTriggersEndingWith(java.lang.String suffix)Pause all triggers whose group ends with triggerGroupSuffixvoidpauseTriggersStartingWith(java.lang.String triggerGroupPrefix)Pause all triggers whose group starts with triggerGroupPrefixvoidresumeAllTriggers()voidresumeJob(java.lang.String jobName, java.lang.String jobGroupName)voidresumeJobGroup(java.lang.String jobGroup)Resume all jobs in the given groupvoidresumeJobsAll()Resume all jobs whose group is anythingvoidresumeJobsContaining(java.lang.String jobGroupToken)Resume all jobs whose group contains jobGroupTokenvoidresumeJobsEndingWith(java.lang.String jobGroupSuffix)Resume all jobs whose group ends with jobGroupSuffixvoidresumeJobsStartingWith(java.lang.String jobGroupPrefix)Resume all jobs whose group starts with jobGroupPrefixvoidresumeTrigger(java.lang.String triggerName, java.lang.String triggerGroupName)voidresumeTriggerGroup(java.lang.String triggerGroup)voidresumeTriggersAll()Resume all triggers whose group is anythingvoidresumeTriggersContaining(java.lang.String triggerGroupToken)Resume all triggers whose group contains triggerGroupTokenvoidresumeTriggersEndingWith(java.lang.String triggerGroupSuffix)Resume all triggers whose group ends with triggerGroupSuffixvoidresumeTriggersStartingWith(java.lang.String triggerGroupPrefix)Resume all triggers whose group starts with triggerGroupPrefixvoidscheduleBasicJob(java.util.Map<java.lang.String,java.lang.Object> jobDetailInfo, java.util.Map<java.lang.String,java.lang.Object> triggerInfo)Schedules a job using the given Cron/Simple triggerInfo.java.util.DatescheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.lang.String triggerName, java.lang.String triggerGroup)Schedule an existing job with an existing trigger.voidscheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo)Schedules the specified job using a trigger described by abstractTriggerInfo, which must contain the fully-qualified trigger class name under the key "triggerClass." That trigger type must contain a no-arg constructor and have public access.voidscheduleJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo)Schedules an arbitrary job described by abstractJobInfo using a trigger specified by abstractTriggerInfo.voidsetSampledStatisticsEnabled(boolean enabled)voidshutdown()voidstandby()voidstart()voidtriggerJob(java.lang.String jobName, java.lang.String jobGroupName, java.util.Map<java.lang.String,java.lang.String> jobDataMap)booleanunscheduleJob(java.lang.String triggerName, java.lang.String triggerGroup)
+ 
+- 
+- 
+- 
+Field Detail- 
+SCHEDULER_STARTEDstatic final java.lang.String SCHEDULER_STARTED - See Also:
+- Constant Field Values
+ 
+ - 
+SCHEDULER_PAUSEDstatic final java.lang.String SCHEDULER_PAUSED - See Also:
+- Constant Field Values
+ 
+ - 
+SCHEDULER_SHUTDOWNstatic final java.lang.String SCHEDULER_SHUTDOWN - See Also:
+- Constant Field Values
+ 
+ - 
+SCHEDULER_ERRORstatic final java.lang.String SCHEDULER_ERROR - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_ADDEDstatic final java.lang.String JOB_ADDED - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_DELETEDstatic final java.lang.String JOB_DELETED - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_SCHEDULEDstatic final java.lang.String JOB_SCHEDULED - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_UNSCHEDULEDstatic final java.lang.String JOB_UNSCHEDULED - See Also:
+- Constant Field Values
+ 
+ - 
+JOBS_PAUSEDstatic final java.lang.String JOBS_PAUSED - See Also:
+- Constant Field Values
+ 
+ - 
+JOBS_RESUMEDstatic final java.lang.String JOBS_RESUMED - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_EXECUTION_VETOEDstatic final java.lang.String JOB_EXECUTION_VETOED - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_TO_BE_EXECUTEDstatic final java.lang.String JOB_TO_BE_EXECUTED - See Also:
+- Constant Field Values
+ 
+ - 
+JOB_WAS_EXECUTEDstatic final java.lang.String JOB_WAS_EXECUTED - See Also:
+- Constant Field Values
+ 
+ - 
+TRIGGER_FINALIZEDstatic final java.lang.String TRIGGER_FINALIZED - See Also:
+- Constant Field Values
+ 
+ - 
+TRIGGERS_PAUSEDstatic final java.lang.String TRIGGERS_PAUSED - See Also:
+- Constant Field Values
+ 
+ - 
+TRIGGERS_RESUMEDstatic final java.lang.String TRIGGERS_RESUMED - See Also:
+- Constant Field Values
+ 
+ - 
+SCHEDULING_DATA_CLEAREDstatic final java.lang.String SCHEDULING_DATA_CLEARED - See Also:
+- Constant Field Values
+ 
+ - 
+SAMPLED_STATISTICS_ENABLEDstatic final java.lang.String SAMPLED_STATISTICS_ENABLED - See Also:
+- Constant Field Values
+ 
+ - 
+SAMPLED_STATISTICS_RESETstatic final java.lang.String SAMPLED_STATISTICS_RESET - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+getSchedulerNamejava.lang.String getSchedulerName() 
+ - 
+getSchedulerInstanceIdjava.lang.String getSchedulerInstanceId() 
+ - 
+isStandbyModeboolean isStandbyMode() 
+ - 
+isShutdownboolean isShutdown() 
+ - 
+getVersionjava.lang.String getVersion() 
+ - 
+getJobStoreClassNamejava.lang.String getJobStoreClassName() 
+ - 
+getThreadPoolClassNamejava.lang.String getThreadPoolClassName() 
+ - 
+getThreadPoolSizeint getThreadPoolSize() 
+ - 
+getJobsScheduledMostRecentSamplelong getJobsScheduledMostRecentSample() 
+ - 
+getJobsExecutedMostRecentSamplelong getJobsExecutedMostRecentSample() 
+ - 
+getJobsCompletedMostRecentSamplelong getJobsCompletedMostRecentSample() 
+ - 
+getPerformanceMetricsjava.util.Map<java.lang.String,java.lang.Long> getPerformanceMetrics() 
+ - 
+getCurrentlyExecutingJobsjavax.management.openmbean.TabularData getCurrentlyExecutingJobs() throws java.lang.Exception- Returns:
+- TabularData of CompositeData:JobExecutionContext
+- Throws:
+- java.lang.Exception
+ 
+ - 
+getAllJobDetailsjavax.management.openmbean.TabularData getAllJobDetails() throws java.lang.Exception- Returns:
+- TabularData of CompositeData:JobDetail
+- Throws:
+- java.lang.Exception
+- See Also:
+- JobDetailSupport
+ 
+ - 
+getAllTriggersjava.util.List<javax.management.openmbean.CompositeData> getAllTriggers() throws java.lang.Exception- Returns:
+- List of CompositeData:[CronTrigger|SimpleTrigger]
+- Throws:
+- java.lang.Exception
+- See Also:
+- TriggerSupport
+ 
+ - 
+getJobGroupNamesjava.util.List<java.lang.String> getJobGroupNames() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getJobNamesjava.util.List<java.lang.String> getJobNames(java.lang.String groupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getJobDetailjavax.management.openmbean.CompositeData getJobDetail(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Returns:
+- CompositeData:JobDetail
+- Throws:
+- java.lang.Exception
+- See Also:
+- JobDetailSupport
+ 
+ - 
+isStartedboolean isStarted() 
+ - 
+startvoid start() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+shutdownvoid shutdown() 
+ - 
+standbyvoid standby() 
+ - 
+clearvoid clear() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleJobjava.util.Date scheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.lang.String triggerName, java.lang.String triggerGroup) throws java.lang.ExceptionSchedule an existing job with an existing trigger.- Parameters:
+- jobName-
+- jobGroup-
+- triggerName-
+- triggerGroup-
+- Returns:
+- date of nextFireTime
+- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleBasicJobvoid scheduleBasicJob(java.util.Map<java.lang.String,java.lang.Object> jobDetailInfo, java.util.Map<java.lang.String,java.lang.Object> triggerInfo) throws java.lang.ExceptionSchedules a job using the given Cron/Simple triggerInfo. The triggerInfo and jobDetailInfo must contain well-known attribute values. TriggerInfo attributes: name, group, description, calendarName, priority, CronExpression | (startTime, endTime, repeatCount, repeatInterval) JobDetailInfo attributes: name, group, description, jobClass, jobDataMap, durability, shouldRecover- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleJobvoid scheduleJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo) throws java.lang.ExceptionSchedules an arbitrary job described by abstractJobInfo using a trigger specified by abstractTriggerInfo. AbstractTriggerInfo and AbstractJobInfo must contain the following String attributes. AbstractTriggerInfo: triggerClass, the fully-qualified class name of a concrete Trigger type AbstractJobInfo: jobDetailClass, the fully-qualified class name of a concrete JobDetail type If the Trigger and JobDetail can be successfully instantiated, the remaining attributes will be reflectively applied to those instances. The remaining attributes are limited to the types:Integer, Double, Float, String, Boolean, Date, Character, Map<String, Object>. Maps are further limited to containing values from the same set of types, less Map itself.- Throws:
+- java.lang.Exception
+ 
+ - 
+scheduleJobvoid scheduleJob(java.lang.String jobName, java.lang.String jobGroup, java.util.Map<java.lang.String,java.lang.Object> abstractTriggerInfo) throws java.lang.ExceptionSchedules the specified job using a trigger described by abstractTriggerInfo, which must contain the fully-qualified trigger class name under the key "triggerClass." That trigger type must contain a no-arg constructor and have public access. Other attributes are applied reflectively and are limited to the types:Integer, Double, Float, String, Boolean, Date, Character, Map<String, Object>.Maps are limited to containing values from the same set of types, less Map itself.- Parameters:
+- jobName-
+- jobGroup-
+- abstractTriggerInfo-
+- Throws:
+- java.lang.Exception
+ 
+ - 
+unscheduleJobboolean unscheduleJob(java.lang.String triggerName, java.lang.String triggerGroup) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+interruptJobboolean interruptJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+interruptJobboolean interruptJob(java.lang.String fireInstanceId) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+triggerJobvoid triggerJob(java.lang.String jobName, java.lang.String jobGroupName, java.util.Map<java.lang.String,java.lang.String> jobDataMap) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+deleteJobboolean deleteJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+addJobvoid addJob(javax.management.openmbean.CompositeData jobDetail, boolean replace) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+addJobvoid addJob(java.util.Map<java.lang.String,java.lang.Object> abstractJobInfo, boolean replace) throws java.lang.ExceptionAdds a durable job described by abstractJobInfo, which must contain the fully-qualified JobDetail class name under the key "jobDetailClass." That JobDetail type must contain a no-arg constructor and have public access. Other attributes are applied reflectively and are limited to the types:Integer, Double, Float, String, Boolean, Date, Character, Map<String, Object>.Maps are limited to containing values from the same set of types, less Map itself.- Parameters:
+- abstractJobInfo- map of attributes defining job
+- replace- whether or not to replace a preexisting job with the same key
+- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobGroupvoid pauseJobGroup(java.lang.String jobGroup) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsStartingWithvoid pauseJobsStartingWith(java.lang.String jobGroupPrefix) throws java.lang.ExceptionPause all jobs whose group starts with jobGroupPrefix- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsEndingWithvoid pauseJobsEndingWith(java.lang.String jobGroupSuffix) throws java.lang.ExceptionPause all jobs whose group ends with jobGroupSuffix- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsContainingvoid pauseJobsContaining(java.lang.String jobGroupToken) throws java.lang.ExceptionPause all jobs whose group contains jobGroupToken- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobsAllvoid pauseJobsAll() throws java.lang.ExceptionPause all jobs whose group is anything- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobGroupvoid resumeJobGroup(java.lang.String jobGroup) throws java.lang.ExceptionResume all jobs in the given group- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsStartingWithvoid resumeJobsStartingWith(java.lang.String jobGroupPrefix) throws java.lang.ExceptionResume all jobs whose group starts with jobGroupPrefix- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsEndingWithvoid resumeJobsEndingWith(java.lang.String jobGroupSuffix) throws java.lang.ExceptionResume all jobs whose group ends with jobGroupSuffix- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsContainingvoid resumeJobsContaining(java.lang.String jobGroupToken) throws java.lang.ExceptionResume all jobs whose group contains jobGroupToken- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobsAllvoid resumeJobsAll() throws java.lang.ExceptionResume all jobs whose group is anything- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseJobvoid pauseJob(java.lang.String jobName, java.lang.String groupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeJobvoid resumeJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerGroupNamesjava.util.List<java.lang.String> getTriggerGroupNames() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerNamesjava.util.List<java.lang.String> getTriggerNames(java.lang.String triggerGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerjavax.management.openmbean.CompositeData getTrigger(java.lang.String triggerName, java.lang.String triggerGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggerStatejava.lang.String getTriggerState(java.lang.String triggerName, java.lang.String triggerGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getTriggersOfJobjava.util.List<javax.management.openmbean.CompositeData> getTriggersOfJob(java.lang.String jobName, java.lang.String jobGroupName) throws java.lang.Exception- Returns:
+- List of CompositeData:[CronTrigger|SimpleTrigger] for the specified job.
+- Throws:
+- java.lang.Exception
+- See Also:
+- TriggerSupport
+ 
+ - 
+getPausedTriggerGroupsjava.util.Set<java.lang.String> getPausedTriggerGroups() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseAllTriggersvoid pauseAllTriggers() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeAllTriggersvoid resumeAllTriggers() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggerGroupvoid pauseTriggerGroup(java.lang.String triggerGroup) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersStartingWithvoid pauseTriggersStartingWith(java.lang.String triggerGroupPrefix) throws java.lang.ExceptionPause all triggers whose group starts with triggerGroupPrefix- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersEndingWithvoid pauseTriggersEndingWith(java.lang.String suffix) throws java.lang.ExceptionPause all triggers whose group ends with triggerGroupSuffix- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersContainingvoid pauseTriggersContaining(java.lang.String triggerGroupToken) throws java.lang.ExceptionPause all triggers whose group contains triggerGroupToken- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggersAllvoid pauseTriggersAll() throws java.lang.ExceptionPause all triggers whose group is anything- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggerGroupvoid resumeTriggerGroup(java.lang.String triggerGroup) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersStartingWithvoid resumeTriggersStartingWith(java.lang.String triggerGroupPrefix) throws java.lang.ExceptionResume all triggers whose group starts with triggerGroupPrefix- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersEndingWithvoid resumeTriggersEndingWith(java.lang.String triggerGroupSuffix) throws java.lang.ExceptionResume all triggers whose group ends with triggerGroupSuffix- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersContainingvoid resumeTriggersContaining(java.lang.String triggerGroupToken) throws java.lang.ExceptionResume all triggers whose group contains triggerGroupToken- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggersAllvoid resumeTriggersAll() throws java.lang.ExceptionResume all triggers whose group is anything- Throws:
+- java.lang.Exception
+ 
+ - 
+pauseTriggervoid pauseTrigger(java.lang.String triggerName, java.lang.String triggerGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+resumeTriggervoid resumeTrigger(java.lang.String triggerName, java.lang.String triggerGroupName) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+getCalendarNamesjava.util.List<java.lang.String> getCalendarNames() throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+deleteCalendarvoid deleteCalendar(java.lang.String name) throws java.lang.Exception- Throws:
+- java.lang.Exception
+ 
+ - 
+setSampledStatisticsEnabledvoid setSampledStatisticsEnabled(boolean enabled) 
+ - 
+isSampledStatisticsEnabledboolean isSampledStatisticsEnabled() 
+ 
+- 
+ 
+-

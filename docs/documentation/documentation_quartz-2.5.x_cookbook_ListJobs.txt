@@ -1,0 +1,14 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/ListJobs.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Listing Jobs in the Scheduler
+Listing all Jobs in the scheduler
+   
+// enumerate each job group
+for(String group: sched.getJobGroupNames()) {
+    // enumerate each job in group
+    for(JobKey jobKey : sched.getJobKeys(groupEquals(group))) {
+        System.out.println("Found job identified by: " + jobKey);
+    }
+}

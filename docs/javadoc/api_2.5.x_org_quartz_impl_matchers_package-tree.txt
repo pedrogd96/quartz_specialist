@@ -1,0 +1,23 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/package-tree.html
+TÍTULO: org.quartz.impl.matchers Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.impl.matchers.AndMatcher<T> (implements org.quartz.Matcher<T>)
+- org.quartz.impl.matchers.EverythingMatcher<T> (implements org.quartz.Matcher<T>)
+- org.quartz.impl.matchers.KeyMatcher<T> (implements org.quartz.Matcher<T>)
+- org.quartz.impl.matchers.NotMatcher<T> (implements org.quartz.Matcher<T>)
+- org.quartz.impl.matchers.OrMatcher<T> (implements org.quartz.Matcher<T>)
+- org.quartz.impl.matchers.StringMatcher<T> (implements org.quartz.Matcher<T>)
+- org.quartz.impl.matchers.GroupMatcher<T>
+- org.quartz.impl.matchers.NameMatcher<T>
+ 
+ 
+Enum Hierarchy
+- java.lang.Object
+- java.lang.Enum<E> (implements java.lang.Comparable<T>, java.io.Serializable)
+- org.quartz.impl.matchers.StringMatcher.StringOperatorName
+ 
+ 
+- java.lang.Enum<E> (implements java.lang.Comparable<T>, java.io.Serializable)

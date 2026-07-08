@@ -1,0 +1,48 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/TriggerPersistenceDelegate.html
+TÍTULO: TriggerPersistenceDelegate (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- CalendarIntervalTriggerPersistenceDelegate,- CronTriggerPersistenceDelegate,- DailyTimeIntervalTriggerPersistenceDelegate,- SimplePropertiesTriggerPersistenceDelegateSupport,- SimpleTriggerPersistenceDelegate
+ 
+ public interface TriggerPersistenceDelegateAn interface which provides an implementation for storing a particular type ofTrigger's extended properties.- Author:
+- jhouse
+ 
+- 
+- 
+Nested Class SummaryNested Classes Modifier and Type Interface Description static classTriggerPersistenceDelegate.TriggerPropertyBundle
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description booleancanHandleTriggerType(OperableTrigger trigger)intdeleteExtendedTriggerProperties(java.sql.Connection conn, TriggerKey triggerKey)java.lang.StringgetHandledTriggerTypeDiscriminator()voidinitialize(java.lang.String tablePrefix, java.lang.String schedulerName)intinsertExtendedTriggerProperties(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail)TriggerPersistenceDelegate.TriggerPropertyBundleloadExtendedTriggerProperties(java.sql.Connection conn, TriggerKey triggerKey)intupdateExtendedTriggerProperties(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail)
+ 
+- 
+- 
+- 
+Method Detail- 
+initializevoid initialize(java.lang.String tablePrefix, java.lang.String schedulerName)
+ - 
+canHandleTriggerTypeboolean canHandleTriggerType(OperableTrigger trigger) 
+ - 
+getHandledTriggerTypeDiscriminatorjava.lang.String getHandledTriggerTypeDiscriminator() 
+ - 
+insertExtendedTriggerPropertiesint insertExtendedTriggerProperties(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail) throws java.sql.SQLException, java.io.IOException- Throws:
+- java.sql.SQLException
+- java.io.IOException
+ 
+ - 
+updateExtendedTriggerPropertiesint updateExtendedTriggerProperties(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail) throws java.sql.SQLException, java.io.IOException- Throws:
+- java.sql.SQLException
+- java.io.IOException
+ 
+ - 
+deleteExtendedTriggerPropertiesint deleteExtendedTriggerProperties(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLException- Throws:
+- java.sql.SQLException
+ 
+ - 
+loadExtendedTriggerPropertiesTriggerPersistenceDelegate.TriggerPropertyBundle loadExtendedTriggerProperties(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLException - Throws:
+- java.sql.SQLException
+ 
+ 
+- 
+ 
+-

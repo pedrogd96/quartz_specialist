@@ -1,0 +1,50 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/weblogic/WeblogicConnectionProvider.html
+TÍTULO: WeblogicConnectionProvider (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.weblogic.WeblogicConnectionProvider
+ 
+- 
+- All Implemented Interfaces:
+- ConnectionProvider
+ 
+ public class WeblogicConnectionProvider extends java.lang.Object implements ConnectionProvider Provides connections via Weblogic's JTS driver. - Author:
+- Mohammad Rezaei, James House
+- See Also:
+- ConnectionProvider,- DBConnectionManager
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description WeblogicConnectionProvider(java.lang.String poolName)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.sql.ConnectiongetConnection()voidinitialize()voidshutdown()
+ 
+- 
+- 
+- 
+Method Detail- 
+getConnectionpublic java.sql.Connection getConnection() throws java.sql.SQLException- Specified by:
+- getConnectionin interface- ConnectionProvider
+- Returns:
+- connection managed by this provider
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+initializepublic void initialize() throws java.sql.SQLException- Specified by:
+- initializein interface- ConnectionProvider
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+shutdownpublic void shutdown() throws java.sql.SQLException- Specified by:
+- shutdownin interface- ConnectionProvider
+- Throws:
+- java.sql.SQLException
+ 
+ 
+- 
+ 
+-

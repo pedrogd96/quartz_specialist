@@ -1,0 +1,38 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/package-summary.html
+TÍTULO: org.quartz (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+| Calendar | An interface to be implemented by objects that define spaces of time during 
+ which an associated  Trigger may (not) fire. | 
+| CalendarIntervalTrigger | A concrete  Trigger that is used to fire a  JobDetail
+ based upon repeating calendar time intervals. | 
+| CronTrigger | The public interface for inspecting settings specific to a CronTrigger, . | 
+| DailyTimeIntervalTrigger | A  Trigger that is used to fire a  JobDetail
+ based upon daily repeating time intervals. | 
+| InterruptableJob | The interface to be implemented by  Jobs that provide a 
+ mechanism for having their execution interrupted. | 
+| Job | 
+ The interface to be implemented by classes which represent a 'job' to be
+ performed. | 
+| JobDetail | Conveys the detail properties of a given Jobinstance. | 
+| JobExecutionContext | A context bundle containing handles to various environment information, that
+ is given to a  JobDetail instance as it is
+ executed, and to a  Trigger instance after the
+ execution completes. | 
+| JobListener | The interface to be implemented by classes that want to be informed when a
+  JobDetail executes. | 
+| ListenerManager | Client programs may be interested in the 'listener' interfaces that are
+ available from Quartz. | 
+| Matcher<T extends Key<?>> | Matchers can be used in various  Scheduler API methods to 
+ select the entities that should be operated upon. | 
+| Scheduler | This is the main interface of a Quartz Scheduler. | 
+| SchedulerFactory | Provides a mechanism for obtaining client-usable handles to Schedulerinstances. | 
+| SchedulerListener | The interface to be implemented by classes that want to be informed of major
+  Scheduler events. | 
+| SimpleTrigger | A  Trigger that is used to fire a  Job
+ at a given moment in time, and optionally repeated at a specified interval. | 
+| StatefulJob | Deprecated. | 
+| Trigger | The base interface with properties common to all  Triggers -
+ use  TriggerBuilder to instantiate an actual Trigger. | 
+| TriggerListener | The interface to be implemented by classes that want to be informed when a
+  Trigger fires. |

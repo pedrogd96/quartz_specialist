@@ -1,0 +1,42 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/SampledCounter.html
+TÍTULO: SampledCounter (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- Counter
+ - All Known Subinterfaces:
+- SampledRateCounter
+ - All Known Implementing Classes:
+- SampledCounterImpl,- SampledRateCounterImpl
+ 
+ public interface SampledCounter extends Counter Interface of a sampled counter -- a counter that keeps sampled values- Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description TimeStampedCounterValue[]getAllSampleValues()Returns all samples in historylonggetAndReset()Returns the current value of the counter and resets it to 0TimeStampedCounterValuegetMostRecentSample()Returns the most recent sampled valuevoidshutdown()Shutdown this counter
+ 
+- 
+- 
+- 
+Method Detail- 
+shutdownvoid shutdown() Shutdown this counter
+ - 
+getMostRecentSampleTimeStampedCounterValue getMostRecentSample() Returns the most recent sampled value- Returns:
+- Value of the most recent sampled value
+ 
+ - 
+getAllSampleValuesTimeStampedCounterValue[] getAllSampleValues() Returns all samples in history- Returns:
+- An array containing the TimeStampedCounterValue's
+ 
+ - 
+getAndResetlong getAndReset() Returns the current value of the counter and resets it to 0- Returns:
+- current value of the counter
+ 
+ 
+- 
+ 
+-

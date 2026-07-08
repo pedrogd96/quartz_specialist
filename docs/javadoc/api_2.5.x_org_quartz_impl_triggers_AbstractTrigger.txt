@@ -1,0 +1,226 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/triggers/AbstractTrigger.html
+TÍTULO: AbstractTrigger (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.triggers.AbstractTrigger<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- java.lang.Cloneable,- java.lang.Comparable<Trigger>,- MutableTrigger,- OperableTrigger,- Trigger
+ - Direct Known Subclasses:
+- CalendarIntervalTriggerImpl,- CronTriggerImpl,- DailyTimeIntervalTriggerImpl,- SimpleTriggerImpl
+ 
+ public abstract class AbstractTrigger<T extends Trigger> extends java.lang.Object implements OperableTrigger The base abstract class to be extended by all Triggers.Triggerss have a name and group associated with them, which should uniquely identify them within a singleSchedulerTriggers are the 'mechanism' by whichJobs are scheduled. ManyTriggers can point to the sameJob, but a singleTriggercan only point to oneJob.Triggers can 'send' parameters/data to Jobs by placing contents into theJobDataMapon theTrigger.- Author:
+- James House, Sharada Jambula
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from interface org.quartz.TriggerTrigger.CompletedExecutionInstruction, Trigger.TriggerState, Trigger.TriggerTimeComparator
+ 
+- 
+ - 
+Field Summary- 
+Fields inherited from interface org.quartz.TriggerDEFAULT_PRIORITY, MISFIRE_INSTRUCTION_IGNORE_MISFIRE_POLICY, MISFIRE_INSTRUCTION_SMART_POLICY
+ 
+- 
+ - 
+Constructor SummaryConstructors Modifier Constructor Description protectedAbstractTrigger()protectedAbstractTrigger(java.lang.String name)Create aTriggerwith the given name, and default group.protectedAbstractTrigger(java.lang.String name, java.lang.String group)Create aTriggerwith the given name, and group.protectedAbstractTrigger(java.lang.String name, java.lang.String group, java.lang.String jobName, java.lang.String jobGroup)Create aTriggerwith the given name, and group.
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Concrete Methods Modifier and Type Method Description java.lang.Objectclone()intcompareTo(Trigger other)Compare the next fire time of thisTriggerto that of another by comparing their keys, or in other words, sorts them according to the natural (i.e.booleanequals(java.lang.Object o)Trigger equality is based upon the equality of the TriggerKey.Trigger.CompletedExecutionInstructionexecutionComplete(JobExecutionContext context, JobExecutionException result)This method should not be used by the Quartz client.java.lang.StringgetCalendarName()java.lang.StringgetDescription()Return the description given to theTriggerinstance by its creator (if any).java.lang.StringgetFireInstanceId()This method should not be used by the Quartz client.java.lang.StringgetFullJobName()Returns the 'full name' of theJobthat theTriggerpoints to, in the format "group.name".java.lang.StringgetFullName()Returns the 'full name' of theTriggerin the format "group.name".java.lang.StringgetGroup()Get the group of thisTrigger.JobDataMapgetJobDataMap()Get theJobDataMapthat is associated with theTrigger.java.lang.StringgetJobGroup()JobKeygetJobKey()java.lang.StringgetJobName()TriggerKeygetKey()intgetMisfireInstruction()Get the instruction theSchedulershould be given for handling misfire situations for thisTrigger- the concreteTriggertype that you are using will have defined a set of additionalMISFIRE_INSTRUCTION_XXXconstants that may be passed to this method.java.lang.StringgetName()Get the name of thisTrigger.intgetPriority()The priority of aTriggeracts as a tiebreaker such that if twoTriggers have the same scheduled fire time, then the one with the higher priority will get first access to a worker thread.abstract ScheduleBuilder<T>getScheduleBuilder()TriggerBuilder<T>getTriggerBuilder()inthashCode()voidsetCalendarName(java.lang.String calendarName)voidsetDescription(java.lang.String description)Set a description for theTriggerinstance - may be useful for remembering/displaying the purpose of the trigger, though the description has no meaning to Quartz.voidsetFireInstanceId(java.lang.String id)This method should not be used by the Quartz client.voidsetGroup(java.lang.String group)Set the name of thisTrigger.voidsetJobDataMap(JobDataMap jobDataMap)Set theJobDataMapto be associated with theTrigger.voidsetJobGroup(java.lang.String jobGroup)voidsetJobKey(JobKey key)voidsetJobName(java.lang.String jobName)voidsetKey(TriggerKey key)voidsetMisfireInstruction(int misfireInstruction)Set the instruction theSchedulershould be given for handling misfire situations for thisTrigger- the concreteTriggertype that you are using will have defined a set of additionalMISFIRE_INSTRUCTION_XXXconstants that may be passed to this method.voidsetName(java.lang.String name)Set the name of thisTrigger.voidsetPriority(int priority)The priority of aTriggeracts as a tie breaker such that if twoTriggers have the same scheduled fire time, then Quartz will do its best to give the one with the higher priority first access to a worker thread.java.lang.StringtoString()Return a simple string representation of this object.voidvalidate()Validates whether the properties of theJobDetailare valid for submission into aScheduler.protected abstract booleanvalidateMisfireInstruction(int candidateMisfireInstruction)- 
+Methods inherited from class java.lang.Objectfinalize, getClass, notify, notifyAll, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.spi.MutableTriggersetEndTime, setStartTime
+ - 
+Methods inherited from interface org.quartz.spi.OperableTriggercomputeFirstFireTime, setNextFireTime, setPreviousFireTime, triggered, updateAfterMisfire, updateWithNewCalendar
+ - 
+Methods inherited from interface org.quartz.TriggergetEndTime, getFinalFireTime, getFireTimeAfter, getNextFireTime, getPreviousFireTime, getStartTime, mayFireAgain
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+AbstractTriggerprotected AbstractTrigger() Create a Triggerwith no specified name, group, orJobDetailNote that the setName(String),setGroup(String)and thesetJobName(String)andsetJobGroup(String)methods must be called before theTriggercan be placed into aScheduler.
+ - 
+AbstractTriggerprotected AbstractTrigger(java.lang.String name) Create a Triggerwith the given name, and default group.Note that the setJobName(String)andsetJobGroup(String)methods must be called before theTriggercan be placed into aScheduler.- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty, or the group is an empty string.
+ 
+ - 
+AbstractTriggerprotected AbstractTrigger(java.lang.String name, java.lang.String group)Create a Triggerwith the given name, and group.Note that the setJobName(String)andsetJobGroup(String)methods must be called before theTriggercan be placed into aScheduler.- Parameters:
+- group- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty, or the group is an empty string.
+ 
+ - 
+AbstractTriggerprotected AbstractTrigger(java.lang.String name, java.lang.String group, java.lang.String jobName, java.lang.String jobGroup)Create a Triggerwith the given name, and group.- Parameters:
+- group- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty, or the group is an empty string.
+ 
+ 
+- 
+ - 
+Method Detail- 
+getNamepublic java.lang.String getName() Get the name of this Trigger.
+ - 
+setNamepublic void setName(java.lang.String name) Set the name of this Trigger.- Throws:
+- java.lang.IllegalArgumentException- if name is null or empty.
+ 
+ - 
+getGrouppublic java.lang.String getGroup() Get the group of this Trigger.
+ - 
+setGrouppublic void setGroup(java.lang.String group) Set the name of this Trigger.- Parameters:
+- group- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if group is an empty string.
+ 
+ - 
+setKeypublic void setKey(TriggerKey key) - Specified by:
+- setKeyin interface- MutableTrigger
+ 
+ - 
+getJobNamepublic java.lang.String getJobName() 
+ - 
+setJobNamepublic void setJobName(java.lang.String jobName) - Throws:
+- java.lang.IllegalArgumentException- if jobName is null or empty.
+ 
+ - 
+getJobGrouppublic java.lang.String getJobGroup() 
+ - 
+setJobGrouppublic void setJobGroup(java.lang.String jobGroup) - Parameters:
+- jobGroup- if- null, Scheduler.DEFAULT_GROUP will be used.
+- Throws:
+- java.lang.IllegalArgumentException- if group is an empty string.
+ 
+ - 
+setJobKeypublic void setJobKey(JobKey key) - Specified by:
+- setJobKeyin interface- MutableTrigger
+ 
+ - 
+getFullNamepublic java.lang.String getFullName() Returns the 'full name' of the Triggerin the format "group.name".
+ - 
+getKeypublic TriggerKey getKey() 
+ - 
+getFullJobNamepublic java.lang.String getFullJobName() Returns the 'full name' of the Jobthat theTriggerpoints to, in the format "group.name".
+ - 
+getDescriptionpublic java.lang.String getDescription() Return the description given to the Triggerinstance by its creator (if any).- Specified by:
+- getDescriptionin interface- Trigger
+- Returns:
+- null if no description was set.
+ 
+ - 
+setDescriptionpublic void setDescription(java.lang.String description) Set a description for the Triggerinstance - may be useful for remembering/displaying the purpose of the trigger, though the description has no meaning to Quartz.- Specified by:
+- setDescriptionin interface- MutableTrigger
+ 
+ - 
+setCalendarNamepublic void setCalendarName(java.lang.String calendarName) - Specified by:
+- setCalendarNamein interface- MutableTrigger
+- Parameters:
+- calendarName- use- nullto dis-associate a Calendar.
+ 
+ - 
+getCalendarNamepublic java.lang.String getCalendarName() - Specified by:
+- getCalendarNamein interface- Trigger
+- Returns:
+- nullif there is no associated Calendar.
+ 
+ - 
+getJobDataMappublic JobDataMap getJobDataMap() Get the JobDataMapthat is associated with theTrigger.Changes made to this map during job execution are not re-persisted, and in fact typically result in an IllegalStateException.- Specified by:
+- getJobDataMapin interface- Trigger
+ 
+ - 
+setJobDataMappublic void setJobDataMap(JobDataMap jobDataMap) Set the JobDataMapto be associated with theTrigger.- Specified by:
+- setJobDataMapin interface- MutableTrigger
+ 
+ - 
+getPrioritypublic int getPriority() The priority of aTriggeracts as a tiebreaker such that if twoTriggers have the same scheduled fire time, then the one with the higher priority will get first access to a worker thread.If not explicitly set, the default value is 5.- Specified by:
+- getPriorityin interface- Trigger
+- See Also:
+- Trigger.DEFAULT_PRIORITY
+ 
+ - 
+setPrioritypublic void setPriority(int priority) The priority of aTriggeracts as a tie breaker such that if twoTriggers have the same scheduled fire time, then Quartz will do its best to give the one with the higher priority first access to a worker thread.If not explicitly set, the default value is 5.- Specified by:
+- setPriorityin interface- MutableTrigger
+- See Also:
+- Trigger.DEFAULT_PRIORITY
+ 
+ - 
+executionCompletepublic Trigger.CompletedExecutionInstruction executionComplete(JobExecutionContext context, JobExecutionException result) This method should not be used by the Quartz client. Called after the SchedulerJobDetailTriggerin order to get the final instruction code from the trigger.- Specified by:
+- executionCompletein interface- OperableTrigger
+- Parameters:
+- context- is the- JobExecutionContextthat was used by the- Job's- execute(xx)method.
+- result- is the- JobExecutionExceptionthrown by the- Job, if any (may be null).
+- Returns:
+- one of the CompletedExecutionInstruction constants.
+- See Also:
+- Trigger.CompletedExecutionInstruction,- OperableTrigger.triggered(Calendar)
+ 
+ - 
+setMisfireInstructionpublic void setMisfireInstruction(int misfireInstruction) Set the instruction the Schedulershould be given for handling misfire situations for thisTrigger- the concreteTriggertype that you are using will have defined a set of additionalMISFIRE_INSTRUCTION_XXXconstants that may be passed to this method.If not explicitly set, the default value is MISFIRE_INSTRUCTION_SMART_POLICY.- Specified by:
+- setMisfireInstructionin interface- MutableTrigger
+- See Also:
+- Trigger.MISFIRE_INSTRUCTION_SMART_POLICY,- OperableTrigger.updateAfterMisfire(Calendar),- SimpleTrigger,- CronTrigger
+ 
+ - 
+validateMisfireInstructionprotected abstract boolean validateMisfireInstruction(int candidateMisfireInstruction) 
+ - 
+getMisfireInstructionpublic int getMisfireInstruction() Get the instruction the Schedulershould be given for handling misfire situations for thisTrigger- the concreteTriggertype that you are using will have defined a set of additionalMISFIRE_INSTRUCTION_XXXconstants that may be passed to this method.If not explicitly set, the default value is MISFIRE_INSTRUCTION_SMART_POLICY.- Specified by:
+- getMisfireInstructionin interface- Trigger
+- See Also:
+- Trigger.MISFIRE_INSTRUCTION_SMART_POLICY,- OperableTrigger.updateAfterMisfire(Calendar),- SimpleTrigger,- CronTrigger
+ 
+ - 
+validatepublic void validate() throws SchedulerExceptionValidates whether the properties of the JobDetailare valid for submission into aScheduler.- Specified by:
+- validatein interface- OperableTrigger
+- Throws:
+- java.lang.IllegalStateException- if a required property (such as Name, Group, Class) is not set.
+- SchedulerException
+ 
+ - 
+setFireInstanceIdpublic void setFireInstanceId(java.lang.String id) This method should not be used by the Quartz client. Usable by JobStoreTriggers as their jobs complete execution.- Specified by:
+- setFireInstanceIdin interface- OperableTrigger
+ 
+ - 
+getFireInstanceIdpublic java.lang.String getFireInstanceId() This method should not be used by the Quartz client. - Specified by:
+- getFireInstanceIdin interface- OperableTrigger
+ 
+ - 
+toStringpublic java.lang.String toString() Return a simple string representation of this object. - Overrides:
+- toStringin class- java.lang.Object
+ 
+ - 
+compareTopublic int compareTo(Trigger other) Compare the next fire time of this Triggerto that of another by comparing their keys, or in other words, sorts them according to the natural (i.e. alphabetical) order of their keys.
+ - 
+equalspublic boolean equals(java.lang.Object o) Trigger equality is based upon the equality of the TriggerKey.
+ - 
+hashCodepublic int hashCode() - Overrides:
+- hashCodein class- java.lang.Object
+ 
+ - 
+clonepublic java.lang.Object clone() - Specified by:
+- clonein interface- MutableTrigger
+- Overrides:
+- clonein class- java.lang.Object
+ 
+ - 
+getTriggerBuilderpublic TriggerBuilder<T> getTriggerBuilder() - Specified by:
+- getTriggerBuilderin interface- Trigger
+- See Also:
+- Trigger.getScheduleBuilder()
+ 
+ - 
+getScheduleBuilderpublic abstract ScheduleBuilder<T> getScheduleBuilder() Get aScheduleBuilderthat is configured to produce a schedule identical to this trigger's schedule.- Specified by:
+- getScheduleBuilderin interface- Trigger
+- See Also:
+- Trigger.getTriggerBuilder()
+ 
+ 
+- 
+ 
+-

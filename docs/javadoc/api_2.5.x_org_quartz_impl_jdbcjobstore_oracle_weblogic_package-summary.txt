@@ -1,0 +1,7 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/oracle/weblogic/package-summary.html
+TÍTULO: org.quartz.impl.jdbcjobstore.oracle.weblogic (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.impl.jdbcjobstore.oracle.weblogic
+- 
+Class Summary Class Description WebLogicOracleDelegate Handle Blobs correctly when Oracle is being used inside of Weblogic 8.1, as discussed at: http://edocs.bea.com/wls/docs81/jdbc/thirdparty.html#1043705

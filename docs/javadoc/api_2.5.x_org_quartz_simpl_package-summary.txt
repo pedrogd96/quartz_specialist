@@ -1,0 +1,41 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/simpl/package-summary.html
+TÍTULO: org.quartz.simpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+| CascadingClassLoadHelper | A ClassLoadHelperuses all of theClassLoadHelpertypes that are found in this package in its attempts to load a class, when
+ one scheme is found to work, it is promoted to the scheme that will be used
+ first the next time a class is loaded (in order to improve performance). | 
+| HostnameInstanceIdGenerator | 
+ InstanceIdGeneratorthat names the scheduler instance using 
+ just the machine hostname. | 
+| InitThreadContextClassLoadHelper | A ClassLoadHelperthat uses either the context class loader
+ of the thread that initialized Quartz. | 
+| LoadingLoaderClassLoadHelper | A ClassLoadHelperthat uses either the loader of it's own
+ class (this.getClass().getClassLoader().loadClass( .. | 
+| PropertySettingJobFactory | A JobFactory that instantiates the Job instance (using the default no-arg
+ constructor, or more specifically: class.newInstance()), and
+ then attempts to set all values from theSchedulerContextand
+ theJobExecutionContext's mergedJobDataMaponto 
+ bean properties of theJob. | 
+| RAMJobStore | 
+ This class implements a  JobStore that
+ utilizes RAM as its storage device. | 
+| SimpleClassLoadHelper | A ClassLoadHelperthat simply callsClass.forName(..). | 
+| SimpleInstanceIdGenerator | The default InstanceIdGenerator used by Quartz when instance id is to be
+ automatically generated. | 
+| SimpleJobFactory | The default JobFactory used by Quartz - simply calls 
+ newInstance()on the job class. | 
+| SimpleThreadPool | 
+ This is class is a simple implementation of a thread pool, based on the
+  ThreadPool interface. | 
+| SimpleTimeBroker | 
+ The interface to be implemented by classes that want to provide a mechanism
+ by which the  QuartzScheduler can
+ reliably determine the current time. | 
+| SystemPropertyInstanceIdGenerator | InstanceIdGenerator that will use a  system property
+ to configure the scheduler. | 
+| ThreadContextClassLoadHelper | A ClassLoadHelperthat uses either the current thread's
+ context class loader (Thread.currentThread().getContextClassLoader().loadClass( .. | 
+| ZeroSizeThreadPool | 
+ This is class is a simple implementation of a zero size thread pool, based on the
+  ThreadPool interface. |

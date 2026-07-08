@@ -1,0 +1,43 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/SimpleSemaphore.html
+TÍTULO: SimpleSemaphore (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.SimpleSemaphore
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SimpleSemaphore()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected org.slf4j.LoggergetLog()booleanisLockOwner(java.lang.String lockName)Determine whether the calling thread owns a lock on the identified resource.booleanobtainLock(java.sql.Connection conn, java.lang.String lockName)Grants a lock on the identified resource to the calling thread (blocking until it is available).voidreleaseLock(java.lang.String lockName)Release the lock on the identified resource if it is held by the calling thread.booleanrequiresConnection()This Semaphore implementation does not use the database.
+ 
+- 
+- 
+- 
+Method Detail- 
+getLogprotected org.slf4j.Logger getLog() 
+ - 
+obtainLockpublic boolean obtainLock(java.sql.Connection conn, java.lang.String lockName)Grants a lock on the identified resource to the calling thread (blocking until it is available).- Specified by:
+- obtainLockin interface- Semaphore
+- Parameters:
+- conn- Database connection used to establish lock. Can be null if- Semaphore.requiresConnection()
+- Returns:
+- true if the lock was obtained.
+ 
+ - 
+releaseLockpublic void releaseLock(java.lang.String lockName) Release the lock on the identified resource if it is held by the calling thread.- Specified by:
+- releaseLockin interface- Semaphore
+ 
+ - 
+isLockOwnerpublic boolean isLockOwner(java.lang.String lockName) Determine whether the calling thread owns a lock on the identified resource.
+ - 
+requiresConnectionpublic boolean requiresConnection() This Semaphore implementation does not use the database.- Specified by:
+- requiresConnectionin interface- Semaphore
+- See Also:
+- Semaphore.obtainLock(Connection, String),- Semaphore.releaseLock(String)
+ 
+ 
+- 
+ 
+-

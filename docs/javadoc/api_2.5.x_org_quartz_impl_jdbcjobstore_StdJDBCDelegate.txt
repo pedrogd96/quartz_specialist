@@ -1,0 +1,991 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/StdJDBCDelegate.html
+TÍTULO: StdJDBCDelegate (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.StdJDBCDelegate
+ 
+- 
+- All Implemented Interfaces:
+- Constants,- DriverDelegate,- StdJDBCConstants
+ - Direct Known Subclasses:
+- CacheDelegate,- CUBRIDDelegate,- DB2v6Delegate,- DB2v7Delegate,- DB2v8Delegate,- GaussDBDelegate,- HSQLDBDelegate,- MSSQLDelegate,- OracleDelegate,- PointbaseDelegate,- PostgreSQLDelegate,- SybaseDelegate,- WebLogicDelegate
+ 
+ public class StdJDBCDelegate extends java.lang.Object implements DriverDelegate, StdJDBCConstants This is meant to be an abstract base class for most, if not all, DriverDelegate- Author:
+- Jeffrey Wescott, James House, Eric Mueller
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description protected ClassLoadHelperclassLoadHelperprotected java.lang.StringinstanceIdprotected org.slf4j.Loggerloggerprotected java.lang.StringschedNameprotected java.lang.StringtablePrefixprotected java.util.List<TriggerPersistenceDelegate>triggerPersistenceDelegatesprotected booleanuseProperties- 
+Fields inherited from interface org.quartz.impl.jdbcjobstore.ConstantsALIAS_COL_NEXT_FIRE_TIME, ALL_GROUPS_PAUSED, COL_BLOB, COL_CALENDAR, COL_CALENDAR_NAME, COL_CHECKIN_INTERVAL, COL_CRON_EXPRESSION, COL_DESCRIPTION, COL_END_TIME, COL_ENTRY_ID, COL_ENTRY_STATE, COL_FIRED_TIME, COL_INSTANCE_NAME, COL_IS_DURABLE, COL_IS_NONCONCURRENT, COL_IS_UPDATE_DATA, COL_IS_VOLATILE, COL_JOB_CLASS, COL_JOB_DATAMAP, COL_JOB_GROUP, COL_JOB_NAME, COL_LAST_CHECKIN_TIME, COL_LOCK_NAME, COL_MISFIRE_INSTRUCTION, COL_NEXT_FIRE_TIME, COL_PREV_FIRE_TIME, COL_PRIORITY, COL_REPEAT_COUNT, COL_REPEAT_INTERVAL, COL_REQUESTS_RECOVERY, COL_SCHED_TIME, COL_SCHEDULER_NAME, COL_START_TIME, COL_TIME_ZONE_ID, COL_TIMES_TRIGGERED, COL_TRIGGER_GROUP, COL_TRIGGER_NAME, COL_TRIGGER_STATE, COL_TRIGGER_TYPE, DEFAULT_TABLE_PREFIX, STATE_ACQUIRED, STATE_BLOCKED, STATE_COMPLETE, STATE_DELETED, STATE_ERROR, STATE_EXECUTING, STATE_MISFIRED, STATE_PAUSED, STATE_PAUSED_BLOCKED, STATE_WAITING, TABLE_BLOB_TRIGGERS, TABLE_CALENDARS, TABLE_CRON_TRIGGERS, TABLE_FIRED_TRIGGERS, TABLE_JOB_DETAILS, TABLE_LOCKS, TABLE_PAUSED_TRIGGERS, TABLE_SCHEDULER_STATE, TABLE_SIMPLE_TRIGGERS, TABLE_TRIGGERS, TTYPE_BLOB, TTYPE_CAL_INT, TTYPE_CRON, TTYPE_DAILY_TIME_INT, TTYPE_SIMPLE
+ - 
+Fields inherited from interface org.quartz.impl.jdbcjobstore.StdJDBCConstantsCOUNT_MISFIRED_TRIGGERS_IN_STATE, DELETE_ALL_BLOB_TRIGGERS, DELETE_ALL_CALENDARS, DELETE_ALL_CRON_TRIGGERS, DELETE_ALL_JOB_DETAILS, DELETE_ALL_PAUSED_TRIGGER_GRPS, DELETE_ALL_SIMPLE_TRIGGERS, DELETE_ALL_SIMPROP_TRIGGERS, DELETE_ALL_TRIGGERS, DELETE_BLOB_TRIGGER, DELETE_CALENDAR, DELETE_CRON_TRIGGER, DELETE_FIRED_TRIGGER, DELETE_FIRED_TRIGGERS, DELETE_INSTANCES_FIRED_TRIGGERS, DELETE_JOB_DETAIL, DELETE_NO_RECOVERY_FIRED_TRIGGERS, DELETE_PAUSED_TRIGGER_GROUP, DELETE_PAUSED_TRIGGER_GROUPS, DELETE_SCHEDULER_STATE, DELETE_SIMPLE_TRIGGER, DELETE_TRIGGER, INSERT_BLOB_TRIGGER, INSERT_CALENDAR, INSERT_CRON_TRIGGER, INSERT_FIRED_TRIGGER, INSERT_JOB_DETAIL, INSERT_PAUSED_TRIGGER_GROUP, INSERT_SCHEDULER_STATE, INSERT_SIMPLE_TRIGGER, INSERT_TRIGGER, SCHED_NAME_SUBST, SELECT_BLOB_TRIGGER, SELECT_CALENDAR, SELECT_CALENDAR_EXISTENCE, SELECT_CALENDARS, SELECT_CRON_TRIGGER, SELECT_FIRED_TRIGGER, SELECT_FIRED_TRIGGER_GROUP, SELECT_FIRED_TRIGGER_INSTANCE_NAMES, SELECT_FIRED_TRIGGERS, SELECT_FIRED_TRIGGERS_OF_JOB, SELECT_FIRED_TRIGGERS_OF_JOB_GROUP, SELECT_HAS_MISFIRED_TRIGGERS_IN_STATE, SELECT_INSTANCES_FIRED_TRIGGERS, SELECT_INSTANCES_RECOVERABLE_FIRED_TRIGGERS, SELECT_JOB_DETAIL, SELECT_JOB_EXECUTION_COUNT, SELECT_JOB_EXISTENCE, SELECT_JOB_FOR_TRIGGER, SELECT_JOB_GROUPS, SELECT_JOB_NONCONCURRENT, SELECT_JOBS_IN_GROUP, SELECT_JOBS_IN_GROUP_LIKE, SELECT_MISFIRED_TRIGGERS, SELECT_MISFIRED_TRIGGERS_IN_GROUP_IN_STATE, SELECT_MISFIRED_TRIGGERS_IN_STATE, SELECT_NEXT_FIRE_TIME, SELECT_NEXT_TRIGGER_TO_ACQUIRE, SELECT_NUM_CALENDARS, SELECT_NUM_JOBS, SELECT_NUM_TRIGGERS, SELECT_NUM_TRIGGERS_FOR_JOB, SELECT_NUM_TRIGGERS_IN_GROUP, SELECT_PAUSED_TRIGGER_GROUP, SELECT_PAUSED_TRIGGER_GROUPS, SELECT_REFERENCED_CALENDAR, SELECT_SCHEDULER_STATE, SELECT_SCHEDULER_STATES, SELECT_SIMPLE_TRIGGER, SELECT_TRIGGER, SELECT_TRIGGER_DATA, SELECT_TRIGGER_EXISTENCE, SELECT_TRIGGER_FOR_FIRE_TIME, SELECT_TRIGGER_GROUPS, SELECT_TRIGGER_GROUPS_FILTERED, SELECT_TRIGGER_STATE, SELECT_TRIGGER_STATUS, SELECT_TRIGGERS_FOR_CALENDAR, SELECT_TRIGGERS_FOR_JOB, SELECT_TRIGGERS_IN_GROUP, SELECT_TRIGGERS_IN_GROUP_LIKE, SELECT_TRIGGERS_IN_STATE, TABLE_PREFIX_SUBST, UPDATE_BLOB_TRIGGER, UPDATE_CALENDAR, UPDATE_CRON_TRIGGER, UPDATE_FIRED_TRIGGER, UPDATE_JOB_DATA, UPDATE_JOB_DETAIL, UPDATE_JOB_TRIGGER_STATES, UPDATE_JOB_TRIGGER_STATES_FROM_OTHER_STATE, UPDATE_SCHEDULER_STATE, UPDATE_SIMPLE_TRIGGER, UPDATE_TRIGGER, UPDATE_TRIGGER_GROUP_STATE_FROM_STATE, UPDATE_TRIGGER_GROUP_STATE_FROM_STATES, UPDATE_TRIGGER_SKIP_DATA, UPDATE_TRIGGER_STATE, UPDATE_TRIGGER_STATE_FROM_STATE, UPDATE_TRIGGER_STATE_FROM_STATES, UPDATE_TRIGGER_STATES_FROM_OTHER_STATES
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description StdJDBCDelegate()Create new StdJDBCDelegate instance.
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Deprecated Methods Modifier and Type Method Description protected voidaddDefaultTriggerPersistenceDelegates()voidaddTriggerPersistenceDelegate(TriggerPersistenceDelegate delegate)booleancalendarExists(java.sql.Connection conn, java.lang.String calendarName)Check whether or not a calendar exists.booleancalendarIsReferenced(java.sql.Connection conn, java.lang.String calendarName)Check whether or not a calendar is referenced by any triggers.protected booleancanUseProperties()voidclearData(java.sql.Connection conn)protected static voidcloseResultSet(java.sql.ResultSet rs)Cleanup helper method that closes the givenResultSetwhile ignoring any errors.protected static voidcloseStatement(java.sql.Statement statement)Cleanup helper method that closes the givenStatementwhile ignoring any errors.protected java.util.Map<?,?>convertFromProperty(java.util.Properties properties)convert the JobDataMap into a list of propertiesprotected java.util.PropertiesconvertToProperty(java.util.Map<?,?> data)convert the JobDataMap into a list of propertiesintcountMisfiredTriggersInState(java.sql.Connection conn, java.lang.String state1, long ts)Get the number of triggers in the given states that have misfired - according to the given timestamp.intdeleteAllPausedTriggerGroups(java.sql.Connection conn)intdeleteBlobTrigger(java.sql.Connection conn, TriggerKey triggerKey)Delete the cron trigger data for a trigger.intdeleteCalendar(java.sql.Connection conn, java.lang.String calendarName)Delete a calendar.intdeleteFiredTrigger(java.sql.Connection conn, java.lang.String entryId)Delete a fired trigger.intdeleteFiredTriggers(java.sql.Connection conn)Delete all fired triggers.intdeleteFiredTriggers(java.sql.Connection conn, java.lang.String theInstanceId)Delete all fired triggers of the given instance.intdeleteJobDetail(java.sql.Connection conn, JobKey jobKey)Delete the job detail record for the given job.intdeletePausedTriggerGroup(java.sql.Connection conn, java.lang.String groupName)intdeletePausedTriggerGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher)intdeleteSchedulerState(java.sql.Connection conn, java.lang.String theInstanceId)Delete a scheduler-instance state record.intdeleteTrigger(java.sql.Connection conn, TriggerKey triggerKey)Delete the base trigger data for a trigger.protected voiddeleteTriggerExtension(java.sql.Connection conn, TriggerKey triggerKey)TriggerPersistenceDelegatefindTriggerPersistenceDelegate(java.lang.String discriminator)TriggerPersistenceDelegatefindTriggerPersistenceDelegate(OperableTrigger trigger)protected booleangetBoolean(java.sql.ResultSet rs, int columnIndex)Retrieves the value of the designated column index in the current row as aboolean.protected booleangetBoolean(java.sql.ResultSet rs, java.lang.String columnName)Retrieves the value of the designated column in the current row as aboolean.protected java.lang.ObjectgetJobDataFromBlob(java.sql.ResultSet rs, java.lang.String colName)This method should be overridden by any delegate subclasses that need special handling for BLOBs for job details.protected java.lang.ObjectgetKeyOfNonSerializableValue(java.util.Map<?,?> data)Find the key of the first non-serializable value in the given Map.protected java.lang.ObjectgetObjectFromBlob(java.sql.ResultSet rs, java.lang.String colName)This method should be overridden by any delegate subclasses that need special handling for BLOBs.protected java.lang.StringgetSchedulerNameLiteral()booleanhasMisfiredTriggersInState(java.sql.Connection conn, java.lang.String state1, long ts, int count, java.util.List<TriggerKey> resultList)Get the names of all of the triggers in the given state that have misfired - according to the given timestamp.voidinitialize(org.slf4j.Logger logger, java.lang.String tablePrefix, java.lang.String schedName, java.lang.String instanceId, ClassLoadHelper classLoadHelper, boolean useProperties, java.lang.String initString)intinsertBlobTrigger(java.sql.Connection conn, OperableTrigger trigger)Insert the blob trigger data.intinsertCalendar(java.sql.Connection conn, java.lang.String calendarName, Calendar calendar)Insert a new calendar.intinsertFiredTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail job)Insert a fired trigger.intinsertJobDetail(java.sql.Connection conn, JobDetail job)Insert the job detail record.intinsertPausedTriggerGroup(java.sql.Connection conn, java.lang.String groupName)intinsertSchedulerState(java.sql.Connection conn, java.lang.String theInstanceId, long checkInTime, long interval)Insert a scheduler-instance state record.intinsertTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail)Insert the base trigger data.booleanisExistingTriggerGroup(java.sql.Connection conn, java.lang.String groupName)booleanisJobNonConcurrent(java.sql.Connection conn, JobKey jobKey)Check whether or not the given job is stateful.protected booleanisMatcherEquals(GroupMatcher<?> matcher)booleanisTriggerGroupPaused(java.sql.Connection conn, java.lang.String groupName)booleanjobExists(java.sql.Connection conn, JobKey jobKey)Check whether or not the given job exists.protected java.lang.Stringrtp(java.lang.String query)Replace the table prefix in a query by replacing any occurrences of "{0}" with the table prefix.CalendarselectCalendar(java.sql.Connection conn, java.lang.String calendarName)Select a calendar.java.util.List<java.lang.String>selectCalendars(java.sql.Connection conn)Select all of the stored calendars.java.util.Set<java.lang.String>selectFiredTriggerInstanceNames(java.sql.Connection conn)Select the distinct instance names of all fired-trigger records.java.util.List<FiredTriggerRecord>selectFiredTriggerRecords(java.sql.Connection conn, java.lang.String triggerName, java.lang.String groupName)Select the states of all fired-trigger records for a given trigger, or trigger group if trigger name isnull.java.util.List<FiredTriggerRecord>selectFiredTriggerRecordsByJob(java.sql.Connection conn, java.lang.String jobName, java.lang.String groupName)Select the states of all fired-trigger records for a given job, or job group if job name isnull.java.util.List<FiredTriggerRecord>selectInstancesFiredTriggerRecords(java.sql.Connection conn, java.lang.String instanceName)Select the states of all fired-trigger records for a given scheduler instance.JobDetailselectJobDetail(java.sql.Connection conn, JobKey jobKey, ClassLoadHelper loadHelper)Select the JobDetail object for a given job name / group name.intselectJobExecutionCount(java.sql.Connection conn, JobKey jobKey)Get the number instances of the identified job currently executing.JobDetailselectJobForTrigger(java.sql.Connection conn, ClassLoadHelper loadHelper, TriggerKey triggerKey)Select the job to which the trigger is associated.JobDetailselectJobForTrigger(java.sql.Connection conn, ClassLoadHelper loadHelper, TriggerKey triggerKey, boolean loadJobClass)Select the job to which the trigger is associated.java.util.List<java.lang.String>selectJobGroups(java.sql.Connection conn)Select all of the job group names that are stored.java.util.Set<JobKey>selectJobsInGroup(java.sql.Connection conn, GroupMatcher<JobKey> matcher)Select all of the jobs contained in a given group.java.util.List<TriggerKey>selectMisfiredTriggers(java.sql.Connection conn, long ts)Get the names of all of the triggers that have misfired.java.util.List<TriggerKey>selectMisfiredTriggersInGroupInState(java.sql.Connection conn, java.lang.String groupName, java.lang.String state, long ts)Get the names of all of the triggers in the given group and state that have misfired.java.util.List<TriggerKey>selectMisfiredTriggersInState(java.sql.Connection conn, java.lang.String state, long ts)Get the names of all of the triggers in the given state that have misfired - according to the given timestamp.longselectNextFireTime(java.sql.Connection conn)Deprecated.Does not account for misfires.intselectNumCalendars(java.sql.Connection conn)Select the total number of calendars stored.intselectNumJobs(java.sql.Connection conn)Select the total number of jobs stored.intselectNumTriggers(java.sql.Connection conn)Select the total number of triggers stored.intselectNumTriggersForJob(java.sql.Connection conn, JobKey jobKey)Select the number of triggers associated with a given job.java.util.Set<java.lang.String>selectPausedTriggerGroups(java.sql.Connection conn)java.util.List<SchedulerStateRecord>selectSchedulerStateRecords(java.sql.Connection conn, java.lang.String theInstanceId)A List of all currentSchedulerStateRecords.OperableTriggerselectTrigger(java.sql.Connection conn, TriggerKey triggerKey)Select a trigger.TriggerKeyselectTriggerForFireTime(java.sql.Connection conn, long fireTime)Select the trigger that will be fired at the given fire time.java.util.List<java.lang.String>selectTriggerGroups(java.sql.Connection conn)Select all of the trigger group names that are stored.java.util.List<java.lang.String>selectTriggerGroups(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher)JobDataMapselectTriggerJobDataMap(java.sql.Connection conn, java.lang.String triggerName, java.lang.String groupName)Select a trigger's JobDataMap.java.util.List<TriggerKey>selectTriggerKeysForJob(java.sql.Connection conn, JobKey jobKey)Get the names of all of the triggers associated with the given job.java.util.List<OperableTrigger>selectTriggersForCalendar(java.sql.Connection conn, java.lang.String calName)Select the triggers for a calendarjava.util.List<OperableTrigger>selectTriggersForJob(java.sql.Connection conn, JobKey jobKey)Select the triggers for a jobjava.util.List<OperableTrigger>selectTriggersForRecoveringJobs(java.sql.Connection conn)Select all of the triggers for jobs that are requesting recovery.java.util.Set<TriggerKey>selectTriggersInGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher)Select all of the triggers contained in a given group.java.util.List<TriggerKey>selectTriggersInState(java.sql.Connection conn, java.lang.String state)Select all of the triggers in a given state.java.lang.StringselectTriggerState(java.sql.Connection conn, TriggerKey triggerKey)Select a trigger' state value.TriggerStatusselectTriggerStatus(java.sql.Connection conn, TriggerKey triggerKey)Select a trigger' status (state and next fire time).java.util.List<TriggerKey>selectTriggerToAcquire(java.sql.Connection conn, long noLaterThan, long noEarlierThan)Deprecated.- This remained for compatibility reason.java.util.List<TriggerKey>selectTriggerToAcquire(java.sql.Connection conn, long noLaterThan, long noEarlierThan, int maxCount)Select the next trigger which will fire to fire between the two given timestamps in ascending order of fire time, and then descending by priority.protected java.io.ByteArrayOutputStreamserializeJobData(JobDataMap data)protected java.io.ByteArrayOutputStreamserializeObject(java.lang.Object obj)Create a serializedjava.util.ByteArrayOutputStreamversion of an Object.protected voidsetBoolean(java.sql.PreparedStatement ps, int index, boolean val)Sets the designated parameter to the given Javabooleanvalue.protected voidsetBytes(java.sql.PreparedStatement ps, int index, java.io.ByteArrayOutputStream baos)Sets the designated parameter to the byte array of the givenByteArrayOutputStream.protected java.lang.StringtoSqlEqualsClause(GroupMatcher<?> matcher)protected java.lang.StringtoSqlLikeClause(GroupMatcher<?> matcher)booleantriggerExists(java.sql.Connection conn, TriggerKey triggerKey)Check whether or not a trigger exists.intupdateBlobTrigger(java.sql.Connection conn, OperableTrigger trigger)Update the blob trigger data.intupdateCalendar(java.sql.Connection conn, java.lang.String calendarName, Calendar calendar)Update a calendar.intupdateFiredTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail job)Update a fired trigger.intupdateJobData(java.sql.Connection conn, JobDetail job)Update the job data map for the given job.intupdateJobDetail(java.sql.Connection conn, JobDetail job)Update the job detail record.intupdateSchedulerState(java.sql.Connection conn, java.lang.String theInstanceId, long checkInTime)Update a scheduler-instance state record.intupdateTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail)Update the base trigger data.intupdateTriggerGroupStateFromOtherState(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher, java.lang.String newState, java.lang.String oldState)Update all of the triggers of the given group to the given new state, if they are in the given old state.intupdateTriggerGroupStateFromOtherStates(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher, java.lang.String newState, java.lang.String oldState1, java.lang.String oldState2, java.lang.String oldState3)Update all triggers in the given group to the given new state, if they are in one of the given old states.intupdateTriggerState(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String state)Update the state for a given trigger.intupdateTriggerStateFromOtherState(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String newState, java.lang.String oldState)Update the given trigger to the given new state, if it is in the given old state.intupdateTriggerStateFromOtherStates(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String newState, java.lang.String oldState1, java.lang.String oldState2, java.lang.String oldState3)Update the given trigger to the given new state, if it is one of the given old states.intupdateTriggerStatesForJob(java.sql.Connection conn, JobKey jobKey, java.lang.String state)Update the states of all triggers associated with the given job.intupdateTriggerStatesForJobFromOtherState(java.sql.Connection conn, JobKey jobKey, java.lang.String state, java.lang.String oldState)Update the states of any triggers associated with the given job, that are the given current state.intupdateTriggerStatesFromOtherStates(java.sql.Connection conn, java.lang.String newState, java.lang.String oldState1, java.lang.String oldState2)Insert the job detail record.
+ 
+- 
+- 
+- 
+Field Detail- 
+loggerprotected org.slf4j.Logger logger 
+ - 
+tablePrefixprotected java.lang.String tablePrefix 
+ - 
+instanceIdprotected java.lang.String instanceId 
+ - 
+schedNameprotected java.lang.String schedName 
+ - 
+usePropertiesprotected boolean useProperties 
+ - 
+classLoadHelperprotected ClassLoadHelper classLoadHelper 
+ - 
+triggerPersistenceDelegatesprotected final java.util.List<TriggerPersistenceDelegate> triggerPersistenceDelegates 
+ 
+- 
+ - 
+Method Detail- 
+initializepublic void initialize(org.slf4j.Logger logger, java.lang.String tablePrefix, java.lang.String schedName, java.lang.String instanceId, ClassLoadHelper classLoadHelper, boolean useProperties, java.lang.String initString) throws NoSuchDelegateException- Specified by:
+- initializein interface- DriverDelegate
+- Parameters:
+- initString- of the format: settingName=settingValue|otherSettingName=otherSettingValue|...
+- Throws:
+- NoSuchDelegateException
+ 
+ - 
+addDefaultTriggerPersistenceDelegatesprotected void addDefaultTriggerPersistenceDelegates() 
+ - 
+canUsePropertiesprotected boolean canUseProperties() 
+ - 
+addTriggerPersistenceDelegatepublic void addTriggerPersistenceDelegate(TriggerPersistenceDelegate delegate) 
+ - 
+findTriggerPersistenceDelegatepublic TriggerPersistenceDelegate findTriggerPersistenceDelegate(OperableTrigger trigger) 
+ - 
+findTriggerPersistenceDelegatepublic TriggerPersistenceDelegate findTriggerPersistenceDelegate(java.lang.String discriminator) 
+ - 
+updateTriggerStatesFromOtherStatespublic int updateTriggerStatesFromOtherStates(java.sql.Connection conn, java.lang.String newState, java.lang.String oldState1, java.lang.String oldState2) throws java.sql.SQLExceptionInsert the job detail record. - Specified by:
+- updateTriggerStatesFromOtherStatesin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- newState- the new state for the triggers
+- oldState1- the first old state to update
+- oldState2- the second old state to update
+- Returns:
+- number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectMisfiredTriggerspublic java.util.List<TriggerKey> selectMisfiredTriggers(java.sql.Connection conn, long ts) throws java.sql.SQLException Get the names of all of the triggers that have misfired. - Specified by:
+- selectMisfiredTriggersin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Key
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggersInStatepublic java.util.List<TriggerKey> selectTriggersInState(java.sql.Connection conn, java.lang.String state) throws java.sql.SQLException Select all of the triggers in a given state. - Specified by:
+- selectTriggersInStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- state- the state the triggers must be in
+- Returns:
+- an array of trigger Keys
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectMisfiredTriggersInStatepublic java.util.List<TriggerKey> selectMisfiredTriggersInState(java.sql.Connection conn, java.lang.String state, long ts) throws java.sql.SQLException Get the names of all of the triggers in the given state that have misfired - according to the given timestamp. - Specified by:
+- selectMisfiredTriggersInStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Key
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+hasMisfiredTriggersInStatepublic boolean hasMisfiredTriggersInState(java.sql.Connection conn, java.lang.String state1, long ts, int count, java.util.List<TriggerKey> resultList) throws java.sql.SQLExceptionGet the names of all of the triggers in the given state that have misfired - according to the given timestamp. No more than count will be returned. - Specified by:
+- hasMisfiredTriggersInStatein interface- DriverDelegate
+- Parameters:
+- conn- The DB Connection
+- count- The most misfired triggers to return, negative for all
+- resultList- Output parameter. A List of- Key
+- Returns:
+- Whether there are more misfired triggers left to find beyond the given count.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+countMisfiredTriggersInStatepublic int countMisfiredTriggersInState(java.sql.Connection conn, java.lang.String state1, long ts) throws java.sql.SQLExceptionGet the number of triggers in the given states that have misfired - according to the given timestamp. - Specified by:
+- countMisfiredTriggersInStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectMisfiredTriggersInGroupInStatepublic java.util.List<TriggerKey> selectMisfiredTriggersInGroupInState(java.sql.Connection conn, java.lang.String groupName, java.lang.String state, long ts) throws java.sql.SQLException Get the names of all of the triggers in the given group and state that have misfired. - Specified by:
+- selectMisfiredTriggersInGroupInStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Key
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggersForRecoveringJobspublic java.util.List<OperableTrigger> selectTriggersForRecoveringJobs(java.sql.Connection conn) throws java.sql.SQLException, java.io.IOException, java.lang.ClassNotFoundException Select all of the triggers for jobs that are requesting recovery. The returned trigger objects will have unique "recoverXXX" trigger names and will be in the Scheduler.DEFAULT_RECOVERY_GROUPIn order to preserve the ordering of the triggers, the fire time will be set from the COL_FIRED_TIMEcolumn in theTABLE_FIRED_TRIGGERStable. The caller is responsible for callingcomputeFirstFireTimeon each returned trigger. It is also up to the caller to insert the returned triggers to ensure that they are fired.- Specified by:
+- selectTriggersForRecoveringJobsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Trigger
+- Throws:
+- java.sql.SQLException
+- java.io.IOException
+- java.lang.ClassNotFoundException
+ 
+ - 
+deleteFiredTriggerspublic int deleteFiredTriggers(java.sql.Connection conn) throws java.sql.SQLExceptionDelete all fired triggers. - Specified by:
+- deleteFiredTriggersin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteFiredTriggerspublic int deleteFiredTriggers(java.sql.Connection conn, java.lang.String theInstanceId) throws java.sql.SQLExceptionDelete all fired triggers of the given instance. - Specified by:
+- deleteFiredTriggersin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+clearDatapublic void clearData(java.sql.Connection conn) throws java.sql.SQLException- Specified by:
+- clearDatain interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+insertJobDetailpublic int insertJobDetail(java.sql.Connection conn, JobDetail job) throws java.io.IOException, java.sql.SQLExceptionInsert the job detail record. - Specified by:
+- insertJobDetailin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- job- the job to insert
+- Returns:
+- number of rows inserted
+- Throws:
+- java.io.IOException- if there were problems serializing the JobDataMap
+- java.sql.SQLException
+ 
+ - 
+updateJobDetailpublic int updateJobDetail(java.sql.Connection conn, JobDetail job) throws java.io.IOException, java.sql.SQLExceptionUpdate the job detail record. - Specified by:
+- updateJobDetailin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- job- the job to update
+- Returns:
+- number of rows updated
+- Throws:
+- java.io.IOException- if there were problems serializing the JobDataMap
+- java.sql.SQLException
+ 
+ - 
+selectTriggerKeysForJobpublic java.util.List<TriggerKey> selectTriggerKeysForJob(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLException Get the names of all of the triggers associated with the given job. - Specified by:
+- selectTriggerKeysForJobin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Key
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteJobDetailpublic int deleteJobDetail(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLExceptionDelete the job detail record for the given job. - Specified by:
+- deleteJobDetailin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+isJobNonConcurrentpublic boolean isJobNonConcurrent(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLExceptionCheck whether or not the given job is stateful. - Specified by:
+- isJobNonConcurrentin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- true if the job exists and is stateful, false otherwise
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+jobExistspublic boolean jobExists(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLExceptionCheck whether or not the given job exists. - Specified by:
+- jobExistsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- true if the job exists, false otherwise
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateJobDatapublic int updateJobData(java.sql.Connection conn, JobDetail job) throws java.io.IOException, java.sql.SQLExceptionUpdate the job data map for the given job. - Specified by:
+- updateJobDatain interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- job- the job to update
+- Returns:
+- the number of rows updated
+- Throws:
+- java.io.IOException- if there were problems serializing the JobDataMap
+- java.sql.SQLException
+ 
+ - 
+selectJobDetailpublic JobDetail selectJobDetail(java.sql.Connection conn, JobKey jobKey, ClassLoadHelper loadHelper) throws java.lang.ClassNotFoundException, java.io.IOException, java.sql.SQLException Select the JobDetail object for a given job name / group name. - Specified by:
+- selectJobDetailin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the populated JobDetail object
+- Throws:
+- java.lang.ClassNotFoundException- if a class found during deserialization cannot be found or if the job class could not be found
+- java.io.IOException- if deserialization causes an error
+- java.sql.SQLException
+ 
+ - 
+selectNumJobspublic int selectNumJobs(java.sql.Connection conn) throws java.sql.SQLExceptionSelect the total number of jobs stored. - Specified by:
+- selectNumJobsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the total number of jobs stored
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectJobGroupspublic java.util.List<java.lang.String> selectJobGroups(java.sql.Connection conn) throws java.sql.SQLExceptionSelect all of the job group names that are stored. - Specified by:
+- selectJobGroupsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Stringgroup names
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectJobsInGrouppublic java.util.Set<JobKey> selectJobsInGroup(java.sql.Connection conn, GroupMatcher<JobKey> matcher) throws java.sql.SQLException Select all of the jobs contained in a given group. - Specified by:
+- selectJobsInGroupin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- matcher- the groupMatcher to evaluate the jobs against
+- Returns:
+- an array of Stringjob names
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+isMatcherEqualsprotected boolean isMatcherEquals(GroupMatcher<?> matcher) 
+ - 
+toSqlEqualsClauseprotected java.lang.String toSqlEqualsClause(GroupMatcher<?> matcher) 
+ - 
+toSqlLikeClauseprotected java.lang.String toSqlLikeClause(GroupMatcher<?> matcher) 
+ - 
+insertTriggerpublic int insertTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail) throws java.sql.SQLException, java.io.IOExceptionInsert the base trigger data. - Specified by:
+- insertTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- trigger- the trigger to insert
+- state- the state that the trigger should be stored in
+- Returns:
+- the number of rows inserted
+- Throws:
+- java.sql.SQLException
+- java.io.IOException
+ 
+ - 
+insertBlobTriggerpublic int insertBlobTrigger(java.sql.Connection conn, OperableTrigger trigger) throws java.sql.SQLException, java.io.IOExceptionInsert the blob trigger data. - Parameters:
+- conn- the DB Connection
+- trigger- the trigger to insert
+- Returns:
+- the number of rows inserted
+- Throws:
+- java.sql.SQLException
+- java.io.IOException
+ 
+ - 
+updateTriggerpublic int updateTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail jobDetail) throws java.sql.SQLException, java.io.IOExceptionUpdate the base trigger data. - Specified by:
+- updateTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- trigger- the trigger to insert
+- state- the state that the trigger should be stored in
+- Returns:
+- the number of rows updated
+- Throws:
+- java.sql.SQLException
+- java.io.IOException
+ 
+ - 
+updateBlobTriggerpublic int updateBlobTrigger(java.sql.Connection conn, OperableTrigger trigger) throws java.sql.SQLException, java.io.IOExceptionUpdate the blob trigger data. - Parameters:
+- conn- the DB Connection
+- trigger- the trigger to insert
+- Returns:
+- the number of rows updated
+- Throws:
+- java.sql.SQLException
+- java.io.IOException
+ 
+ - 
+triggerExistspublic boolean triggerExists(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLExceptionCheck whether or not a trigger exists. - Specified by:
+- triggerExistsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- true if the trigger exists, false otherwise
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerStatepublic int updateTriggerState(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String state) throws java.sql.SQLExceptionUpdate the state for a given trigger. - Specified by:
+- updateTriggerStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- state- the new state for the trigger
+- Returns:
+- the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerStateFromOtherStatespublic int updateTriggerStateFromOtherStates(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String newState, java.lang.String oldState1, java.lang.String oldState2, java.lang.String oldState3) throws java.sql.SQLExceptionUpdate the given trigger to the given new state, if it is one of the given old states. - Specified by:
+- updateTriggerStateFromOtherStatesin interface- DriverDelegate
+- Parameters:
+- conn- the DB connection
+- newState- the new state for the trigger
+- oldState1- one of the old state the trigger must be in
+- oldState2- one of the old state the trigger must be in
+- oldState3- one of the old state the trigger must be in
+- Returns:
+- int the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerGroupStateFromOtherStatespublic int updateTriggerGroupStateFromOtherStates(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher, java.lang.String newState, java.lang.String oldState1, java.lang.String oldState2, java.lang.String oldState3) throws java.sql.SQLExceptionUpdate all triggers in the given group to the given new state, if they are in one of the given old states. - Specified by:
+- updateTriggerGroupStateFromOtherStatesin interface- DriverDelegate
+- Parameters:
+- conn- the DB connection
+- matcher- the groupMatcher to evaluate the triggers against
+- newState- the new state for the trigger
+- oldState1- one of the old state the trigger must be in
+- oldState2- one of the old state the trigger must be in
+- oldState3- one of the old state the trigger must be in
+- Returns:
+- int the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerStateFromOtherStatepublic int updateTriggerStateFromOtherState(java.sql.Connection conn, TriggerKey triggerKey, java.lang.String newState, java.lang.String oldState) throws java.sql.SQLExceptionUpdate the given trigger to the given new state, if it is in the given old state. - Specified by:
+- updateTriggerStateFromOtherStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB connection
+- newState- the new state for the trigger
+- oldState- the old state the trigger must be in
+- Returns:
+- int the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerGroupStateFromOtherStatepublic int updateTriggerGroupStateFromOtherState(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher, java.lang.String newState, java.lang.String oldState) throws java.sql.SQLExceptionUpdate all of the triggers of the given group to the given new state, if they are in the given old state. - Specified by:
+- updateTriggerGroupStateFromOtherStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB connection
+- matcher- the groupMatcher to evaluate the triggers against
+- newState- the new state for the trigger group
+- oldState- the old state the triggers must be in
+- Returns:
+- int the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerStatesForJobpublic int updateTriggerStatesForJob(java.sql.Connection conn, JobKey jobKey, java.lang.String state) throws java.sql.SQLExceptionUpdate the states of all triggers associated with the given job. - Specified by:
+- updateTriggerStatesForJobin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- state- the new state for the triggers
+- Returns:
+- the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateTriggerStatesForJobFromOtherStatepublic int updateTriggerStatesForJobFromOtherState(java.sql.Connection conn, JobKey jobKey, java.lang.String state, java.lang.String oldState) throws java.sql.SQLExceptionUpdate the states of any triggers associated with the given job, that are the given current state. - Specified by:
+- updateTriggerStatesForJobFromOtherStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- state- the new state for the triggers
+- oldState- the old state of the triggers
+- Returns:
+- the number of rows updated
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteBlobTriggerpublic int deleteBlobTrigger(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLExceptionDelete the cron trigger data for a trigger. - Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteTriggerpublic int deleteTrigger(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLExceptionDelete the base trigger data for a trigger. - Specified by:
+- deleteTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteTriggerExtensionprotected void deleteTriggerExtension(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLException- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectNumTriggersForJobpublic int selectNumTriggersForJob(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLExceptionSelect the number of triggers associated with a given job. - Specified by:
+- selectNumTriggersForJobin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of triggers for the given job
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectJobForTriggerpublic JobDetail selectJobForTrigger(java.sql.Connection conn, ClassLoadHelper loadHelper, TriggerKey triggerKey) throws java.lang.ClassNotFoundException, java.sql.SQLException Select the job to which the trigger is associated. - Specified by:
+- selectJobForTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the JobDetail
+- Throws:
+- java.sql.SQLException
+- java.lang.ClassNotFoundException
+ 
+ - 
+selectJobForTriggerpublic JobDetail selectJobForTrigger(java.sql.Connection conn, ClassLoadHelper loadHelper, TriggerKey triggerKey, boolean loadJobClass) throws java.lang.ClassNotFoundException, java.sql.SQLException Select the job to which the trigger is associated. Allow option to load actual job class or not. When case of remove, we do not need to load the class, which in many cases, it's no longer exists. - Specified by:
+- selectJobForTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the JobDetail
+- Throws:
+- java.sql.SQLException
+- java.lang.ClassNotFoundException
+ 
+ - 
+selectTriggersForJobpublic java.util.List<OperableTrigger> selectTriggersForJob(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLException, java.lang.ClassNotFoundException, java.io.IOException, JobPersistenceException Select the triggers for a job - Specified by:
+- selectTriggersForJobin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of (@link org.quartz.Trigger)objects associated with a given job.
+- Throws:
+- java.sql.SQLException
+- JobPersistenceException
+- java.lang.ClassNotFoundException
+- java.io.IOException
+ 
+ - 
+selectTriggersForCalendarpublic java.util.List<OperableTrigger> selectTriggersForCalendar(java.sql.Connection conn, java.lang.String calName) throws java.sql.SQLException, java.lang.ClassNotFoundException, java.io.IOException, JobPersistenceException Select the triggers for a calendar - Specified by:
+- selectTriggersForCalendarin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calName- the name of the calendar
+- Returns:
+- an array of (@link org.quartz.Trigger)objects associated with the given calendar.
+- Throws:
+- java.sql.SQLException
+- JobPersistenceException
+- java.lang.ClassNotFoundException
+- java.io.IOException
+ 
+ - 
+selectTriggerpublic OperableTrigger selectTrigger(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLException, java.lang.ClassNotFoundException, java.io.IOException, JobPersistenceException Select a trigger. - Specified by:
+- selectTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the Trigger
+- Throws:
+- JobPersistenceException
+- java.sql.SQLException
+- java.lang.ClassNotFoundException
+- java.io.IOException
+ 
+ - 
+selectTriggerJobDataMappublic JobDataMap selectTriggerJobDataMap(java.sql.Connection conn, java.lang.String triggerName, java.lang.String groupName) throws java.sql.SQLException, java.lang.ClassNotFoundException, java.io.IOException Select a trigger's JobDataMap. - Specified by:
+- selectTriggerJobDataMapin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- triggerName- the name of the trigger
+- groupName- the group containing the trigger
+- Returns:
+- the JobDataMap
+- Throws:
+- java.sql.SQLException
+- java.lang.ClassNotFoundException
+- java.io.IOException
+ 
+ - 
+selectTriggerStatepublic java.lang.String selectTriggerState(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLExceptionSelect a trigger' state value. - Specified by:
+- selectTriggerStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the Trigger
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggerStatuspublic TriggerStatus selectTriggerStatus(java.sql.Connection conn, TriggerKey triggerKey) throws java.sql.SQLException Select a trigger' status (state and next fire time). - Specified by:
+- selectTriggerStatusin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- a TriggerStatusobject, or null
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectNumTriggerspublic int selectNumTriggers(java.sql.Connection conn) throws java.sql.SQLExceptionSelect the total number of triggers stored. - Specified by:
+- selectNumTriggersin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the total number of triggers stored
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggerGroupspublic java.util.List<java.lang.String> selectTriggerGroups(java.sql.Connection conn) throws java.sql.SQLExceptionSelect all of the trigger group names that are stored. - Specified by:
+- selectTriggerGroupsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Stringgroup names
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggerGroupspublic java.util.List<java.lang.String> selectTriggerGroups(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher) throws java.sql.SQLException- Specified by:
+- selectTriggerGroupsin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggersInGrouppublic java.util.Set<TriggerKey> selectTriggersInGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher) throws java.sql.SQLException Select all of the triggers contained in a given group. - Specified by:
+- selectTriggersInGroupin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- matcher- to evaluate against known triggers
+- Returns:
+- a Set of TriggerKeys
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+insertPausedTriggerGrouppublic int insertPausedTriggerGroup(java.sql.Connection conn, java.lang.String groupName) throws java.sql.SQLException- Specified by:
+- insertPausedTriggerGroupin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deletePausedTriggerGrouppublic int deletePausedTriggerGroup(java.sql.Connection conn, java.lang.String groupName) throws java.sql.SQLException- Specified by:
+- deletePausedTriggerGroupin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deletePausedTriggerGrouppublic int deletePausedTriggerGroup(java.sql.Connection conn, GroupMatcher<TriggerKey> matcher) throws java.sql.SQLException- Specified by:
+- deletePausedTriggerGroupin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteAllPausedTriggerGroupspublic int deleteAllPausedTriggerGroups(java.sql.Connection conn) throws java.sql.SQLException- Specified by:
+- deleteAllPausedTriggerGroupsin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+isTriggerGroupPausedpublic boolean isTriggerGroupPaused(java.sql.Connection conn, java.lang.String groupName) throws java.sql.SQLException- Specified by:
+- isTriggerGroupPausedin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+isExistingTriggerGrouppublic boolean isExistingTriggerGroup(java.sql.Connection conn, java.lang.String groupName) throws java.sql.SQLException- Specified by:
+- isExistingTriggerGroupin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+insertCalendarpublic int insertCalendar(java.sql.Connection conn, java.lang.String calendarName, Calendar calendar) throws java.io.IOException, java.sql.SQLExceptionInsert a new calendar. - Specified by:
+- insertCalendarin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calendarName- the name for the new calendar
+- calendar- the calendar
+- Returns:
+- the number of rows inserted
+- Throws:
+- java.io.IOException- if there were problems serializing the calendar
+- java.sql.SQLException
+ 
+ - 
+updateCalendarpublic int updateCalendar(java.sql.Connection conn, java.lang.String calendarName, Calendar calendar) throws java.io.IOException, java.sql.SQLExceptionUpdate a calendar. - Specified by:
+- updateCalendarin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calendarName- the name for the new calendar
+- calendar- the calendar
+- Returns:
+- the number of rows updated
+- Throws:
+- java.io.IOException- if there were problems serializing the calendar
+- java.sql.SQLException
+ 
+ - 
+calendarExistspublic boolean calendarExists(java.sql.Connection conn, java.lang.String calendarName) throws java.sql.SQLExceptionCheck whether or not a calendar exists. - Specified by:
+- calendarExistsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calendarName- the name of the calendar
+- Returns:
+- true if the trigger exists, false otherwise
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectCalendarpublic Calendar selectCalendar(java.sql.Connection conn, java.lang.String calendarName) throws java.lang.ClassNotFoundException, java.io.IOException, java.sql.SQLException Select a calendar. - Specified by:
+- selectCalendarin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calendarName- the name of the calendar
+- Returns:
+- the Calendar
+- Throws:
+- java.lang.ClassNotFoundException- if a class found during deserialization cannot be found be found
+- java.io.IOException- if there were problems deserializing the calendar
+- java.sql.SQLException
+ 
+ - 
+calendarIsReferencedpublic boolean calendarIsReferenced(java.sql.Connection conn, java.lang.String calendarName) throws java.sql.SQLExceptionCheck whether or not a calendar is referenced by any triggers. - Specified by:
+- calendarIsReferencedin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calendarName- the name of the calendar
+- Returns:
+- true if any triggers reference the calendar, false otherwise
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteCalendarpublic int deleteCalendar(java.sql.Connection conn, java.lang.String calendarName) throws java.sql.SQLExceptionDelete a calendar. - Specified by:
+- deleteCalendarin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- calendarName- the name of the trigger
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectNumCalendarspublic int selectNumCalendars(java.sql.Connection conn) throws java.sql.SQLExceptionSelect the total number of calendars stored. - Specified by:
+- selectNumCalendarsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the total number of calendars stored
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectCalendarspublic java.util.List<java.lang.String> selectCalendars(java.sql.Connection conn) throws java.sql.SQLExceptionSelect all of the stored calendars. - Specified by:
+- selectCalendarsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- an array of Stringcalendar names
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectNextFireTime@Deprecated public long selectNextFireTime(java.sql.Connection conn) throws java.sql.SQLExceptionDeprecated.Does not account for misfires.Select the next time that a trigger will be fired. - Specified by:
+- selectNextFireTimein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the next fire time, or 0 if no trigger will be fired
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggerForFireTimepublic TriggerKey selectTriggerForFireTime(java.sql.Connection conn, long fireTime) throws java.sql.SQLException Select the trigger that will be fired at the given fire time. - Specified by:
+- selectTriggerForFireTimein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- fireTime- the time that the trigger will be fired
+- Returns:
+- a Key
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggerToAcquire@Deprecated public java.util.List<TriggerKey> selectTriggerToAcquire(java.sql.Connection conn, long noLaterThan, long noEarlierThan) throws java.sql.SQLException Deprecated.Select the next trigger which will fire to fire between the two given timestamps in ascending order of fire time, and then descending by priority. - Specified by:
+- selectTriggerToAcquirein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- noLaterThan- highest value of- getNextFireTime()of the triggers (exclusive)
+- noEarlierThan- highest value of- getNextFireTime()of the triggers (inclusive)
+- Returns:
+- A (never null, possibly empty) list of the identifiers (Key objects) of the next triggers to be fired.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectTriggerToAcquirepublic java.util.List<TriggerKey> selectTriggerToAcquire(java.sql.Connection conn, long noLaterThan, long noEarlierThan, int maxCount) throws java.sql.SQLException Select the next trigger which will fire to fire between the two given timestamps in ascending order of fire time, and then descending by priority. - Specified by:
+- selectTriggerToAcquirein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- noLaterThan- highest value of- getNextFireTime()of the triggers (exclusive)
+- noEarlierThan- highest value of- getNextFireTime()of the triggers (inclusive)
+- maxCount- maximum number of trigger keys allow to acquired in the returning list.
+- Returns:
+- A (never null, possibly empty) list of the identifiers (Key objects) of the next triggers to be fired.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+insertFiredTriggerpublic int insertFiredTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail job) throws java.sql.SQLExceptionInsert a fired trigger. - Specified by:
+- insertFiredTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- trigger- the trigger
+- state- the state that the trigger should be stored in
+- Returns:
+- the number of rows inserted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateFiredTriggerpublic int updateFiredTrigger(java.sql.Connection conn, OperableTrigger trigger, java.lang.String state, JobDetail job) throws java.sql.SQLExceptionUpdate a fired trigger. - Specified by:
+- updateFiredTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- trigger- the trigger
+- state- the state that the trigger should be stored in
+- Returns:
+- the number of rows inserted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectFiredTriggerRecordspublic java.util.List<FiredTriggerRecord> selectFiredTriggerRecords(java.sql.Connection conn, java.lang.String triggerName, java.lang.String groupName) throws java.sql.SQLException Select the states of all fired-trigger records for a given trigger, or trigger group if trigger name is null.- Specified by:
+- selectFiredTriggerRecordsin interface- DriverDelegate
+- Returns:
+- a List of FiredTriggerRecord objects.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectFiredTriggerRecordsByJobpublic java.util.List<FiredTriggerRecord> selectFiredTriggerRecordsByJob(java.sql.Connection conn, java.lang.String jobName, java.lang.String groupName) throws java.sql.SQLException Select the states of all fired-trigger records for a given job, or job group if job name is null.- Specified by:
+- selectFiredTriggerRecordsByJobin interface- DriverDelegate
+- Returns:
+- a List of FiredTriggerRecord objects.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectInstancesFiredTriggerRecordspublic java.util.List<FiredTriggerRecord> selectInstancesFiredTriggerRecords(java.sql.Connection conn, java.lang.String instanceName) throws java.sql.SQLException Select the states of all fired-trigger records for a given scheduler instance. - Specified by:
+- selectInstancesFiredTriggerRecordsin interface- DriverDelegate
+- Returns:
+- a List of FiredTriggerRecord objects.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectFiredTriggerInstanceNamespublic java.util.Set<java.lang.String> selectFiredTriggerInstanceNames(java.sql.Connection conn) throws java.sql.SQLExceptionSelect the distinct instance names of all fired-trigger records. This is useful when trying to identify orphaned fired triggers (a fired trigger without a scheduler state record.) - Specified by:
+- selectFiredTriggerInstanceNamesin interface- DriverDelegate
+- Returns:
+- a Set of String objects.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteFiredTriggerpublic int deleteFiredTrigger(java.sql.Connection conn, java.lang.String entryId) throws java.sql.SQLExceptionDelete a fired trigger. - Specified by:
+- deleteFiredTriggerin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- entryId- the fired trigger entry to delete
+- Returns:
+- the number of rows deleted
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectJobExecutionCountpublic int selectJobExecutionCount(java.sql.Connection conn, JobKey jobKey) throws java.sql.SQLExceptionGet the number instances of the identified job currently executing. - Specified by:
+- selectJobExecutionCountin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number instances of the identified job currently executing.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+insertSchedulerStatepublic int insertSchedulerState(java.sql.Connection conn, java.lang.String theInstanceId, long checkInTime, long interval) throws java.sql.SQLExceptionInsert a scheduler-instance state record. - Specified by:
+- insertSchedulerStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of inserted rows.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+deleteSchedulerStatepublic int deleteSchedulerState(java.sql.Connection conn, java.lang.String theInstanceId) throws java.sql.SQLExceptionDelete a scheduler-instance state record. - Specified by:
+- deleteSchedulerStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of deleted rows.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+updateSchedulerStatepublic int updateSchedulerState(java.sql.Connection conn, java.lang.String theInstanceId, long checkInTime) throws java.sql.SQLExceptionUpdate a scheduler-instance state record. - Specified by:
+- updateSchedulerStatein interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Returns:
+- the number of updated rows.
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+selectSchedulerStateRecordspublic java.util.List<SchedulerStateRecord> selectSchedulerStateRecords(java.sql.Connection conn, java.lang.String theInstanceId) throws java.sql.SQLException A List of all current SchedulerStateRecords.If instanceId is not null, then only the record for the identified instance will be returned. - Specified by:
+- selectSchedulerStateRecordsin interface- DriverDelegate
+- Parameters:
+- conn- the DB Connection
+- Throws:
+- java.sql.SQLException
+ 
+ - 
+rtpprotected final java.lang.String rtp(java.lang.String query) Replace the table prefix in a query by replacing any occurrences of "{0}" with the table prefix. - Parameters:
+- query- the unsubstituted query
+- Returns:
+- the query, with proper table prefix substituted
+ 
+ - 
+getSchedulerNameLiteralprotected java.lang.String getSchedulerNameLiteral() 
+ - 
+serializeObjectprotected java.io.ByteArrayOutputStream serializeObject(java.lang.Object obj) throws java.io.IOExceptionCreate a serialized java.util.ByteArrayOutputStreamversion of an Object.- Parameters:
+- obj- the object to serialize
+- Returns:
+- the serialized ByteArrayOutputStream
+- Throws:
+- java.io.IOException- if serialization causes an error
+ 
+ - 
+serializeJobDataprotected java.io.ByteArrayOutputStream serializeJobData(JobDataMap data) throws java.io.IOException Remove the transient data from and then create a serialized java.util.ByteArrayOutputStreamversion of aJobDataMap- Parameters:
+- data- the JobDataMap to serialize
+- Returns:
+- the serialized ByteArrayOutputStream
+- Throws:
+- java.io.IOException- if serialization causes an error
+ 
+ - 
+getKeyOfNonSerializableValueprotected java.lang.Object getKeyOfNonSerializableValue(java.util.Map<?,?> data) Find the key of the first non-serializable value in the given Map.- Returns:
+- The key of the first non-serializable value in the given Map or null if all values are serializable.
+ 
+ - 
+convertFromPropertyprotected java.util.Map<?,?> convertFromProperty(java.util.Properties properties) convert the JobDataMap into a list of properties
+ - 
+convertToPropertyprotected java.util.Properties convertToProperty(java.util.Map<?,?> data) throws java.io.IOExceptionconvert the JobDataMap into a list of properties- Throws:
+- java.io.IOException
+ 
+ - 
+getObjectFromBlobprotected java.lang.Object getObjectFromBlob(java.sql.ResultSet rs, java.lang.String colName) throws java.lang.ClassNotFoundException, java.io.IOException, java.sql.SQLExceptionThis method should be overridden by any delegate subclasses that need special handling for BLOBs. The default implementation uses standard JDBC java.sql.Bloboperations.- Parameters:
+- rs- the result set, already queued to the correct row
+- colName- the column name for the BLOB
+- Returns:
+- the deserialized Object from the ResultSet BLOB
+- Throws:
+- java.lang.ClassNotFoundException- if a class found during deserialization cannot be found
+- java.io.IOException- if deserialization causes an error
+- java.sql.SQLException
+ 
+ - 
+getJobDataFromBlobprotected java.lang.Object getJobDataFromBlob(java.sql.ResultSet rs, java.lang.String colName) throws java.lang.ClassNotFoundException, java.io.IOException, java.sql.SQLExceptionThis method should be overridden by any delegate subclasses that need special handling for BLOBs for job details. The default implementation uses standard JDBC java.sql.Bloboperations.- Parameters:
+- rs- the result set, already queued to the correct row
+- colName- the column name for the BLOB
+- Returns:
+- the deserialized Object from the ResultSet BLOB
+- Throws:
+- java.lang.ClassNotFoundException- if a class found during deserialization cannot be found
+- java.io.IOException- if deserialization causes an error
+- java.sql.SQLException
+ 
+ - 
+selectPausedTriggerGroupspublic java.util.Set<java.lang.String> selectPausedTriggerGroups(java.sql.Connection conn) throws java.sql.SQLException- Specified by:
+- selectPausedTriggerGroupsin interface- DriverDelegate
+- Throws:
+- java.sql.SQLException
+- See Also:
+- DriverDelegate.selectPausedTriggerGroups(java.sql.Connection)
+ 
+ - 
+closeResultSetprotected static void closeResultSet(java.sql.ResultSet rs) Cleanup helper method that closes the givenResultSetwhile ignoring any errors.
+ - 
+closeStatementprotected static void closeStatement(java.sql.Statement statement) Cleanup helper method that closes the givenStatementwhile ignoring any errors.
+ - 
+setBooleanprotected void setBoolean(java.sql.PreparedStatement ps, int index, boolean val) throws java.sql.SQLExceptionSets the designated parameter to the given Javabooleanvalue. This just wrapsPreparedStatement.setBoolean(int, boolean)- Throws:
+- java.sql.SQLException
+ 
+ - 
+getBooleanprotected boolean getBoolean(java.sql.ResultSet rs, java.lang.String columnName) throws java.sql.SQLExceptionRetrieves the value of the designated column in the current row as aboolean. This just wrapsResultSet.getBoolean(java.lang.String)- Throws:
+- java.sql.SQLException
+ 
+ - 
+getBooleanprotected boolean getBoolean(java.sql.ResultSet rs, int columnIndex) throws java.sql.SQLExceptionRetrieves the value of the designated column index in the current row as aboolean. This just wrapsResultSet.getBoolean(java.lang.String)- Throws:
+- java.sql.SQLException
+ 
+ - 
+setBytesprotected void setBytes(java.sql.PreparedStatement ps, int index, java.io.ByteArrayOutputStream baos) throws java.sql.SQLExceptionSets the designated parameter to the byte array of the givenByteArrayOutputStream. Will set parameter value to null if theByteArrayOutputStreamis null. This just wrapsPreparedStatement.setBytes(int, byte[])- Throws:
+- java.sql.SQLException
+ 
+ 
+- 
+ 
+-

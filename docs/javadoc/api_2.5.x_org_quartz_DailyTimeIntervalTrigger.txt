@@ -1,0 +1,81 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/DailyTimeIntervalTrigger.html
+TÍTULO: DailyTimeIntervalTrigger (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- java.lang.Cloneable,- java.lang.Comparable<Trigger>,- java.io.Serializable,- Trigger
+ - All Known Implementing Classes:
+- DailyTimeIntervalTriggerImpl
+ 
+ public interface DailyTimeIntervalTrigger extends Trigger ATriggerJobDetailThe trigger will fire every N (see getRepeatInterval()) seconds, minutes or hours (seegetRepeatIntervalUnit()) during a given time window on specified days of the week.For example#1, a trigger can be set to fire every 72 minutes between 8:00 and 11:00 everyday. It's fire times would be 8:00, 9:12, 10:24, then next day would repeat: 8:00, 9:12, 10:24 again. For example#2, a trigger can be set to fire every 23 minutes between 9:20 and 16:47 Monday through Friday. On each day, the starting fire time is reset to startTimeOfDay value, and then it will add repeatInterval value to it until the endTimeOfDay is reached. If you set daysOfWeek values, then fire time will only occur during those week days period. The default values for fields if not set are: startTimeOfDay defaults to 00:00:00, the endTimeOfDay default to 23:59:59, and daysOfWeek is default to every day. The startTime default to current time-stamp now, while endTime has not value. If startTime is before startTimeOfDay, then it has no affect. Else if startTime after startTimeOfDay, then the first fire time for that day will be normal startTimeOfDay incremental values after startTime value. Same reversal logic is applied to endTime with endTimeOfDay. - Since:
+- 2.1.0
+- Author:
+- James House, Zemian Deng <[email protected]>
+- See Also:
+- DailyTimeIntervalScheduleBuilder
+ 
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from interface org.quartz.TriggerTrigger.CompletedExecutionInstruction, Trigger.TriggerState, Trigger.TriggerTimeComparator
+ 
+- 
+ - 
+Field SummaryFields Modifier and Type Field Description static intMISFIRE_INSTRUCTION_DO_NOTHINGInstructs theSchedulerDailyTimeIntervalTriggerCalendarstatic intMISFIRE_INSTRUCTION_FIRE_ONCE_NOWstatic intREPEAT_INDEFINITELYUsed to indicate the 'repeat count' of the trigger is indefinite.- 
+Fields inherited from interface org.quartz.TriggerDEFAULT_PRIORITY, MISFIRE_INSTRUCTION_IGNORE_MISFIRE_POLICY, MISFIRE_INSTRUCTION_SMART_POLICY, serialVersionUID
+ 
+- 
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.util.Set<java.lang.Integer>getDaysOfWeek()The days of the week upon which to fire.TimeOfDaygetEndTimeOfDay()The time of day to complete firing at the given interval.intgetRepeatCount()Get the number of times for interval this trigger should repeat, after which it will be automatically deleted.intgetRepeatInterval()Get the time interval that will be added to theDateIntervalTrigger's fire time (in the set repeat interval unit) in order to calculate the time of the next trigger repeat.DateBuilder.IntervalUnitgetRepeatIntervalUnit()Get the interval unit - the time unit on with the interval applies.TimeOfDaygetStartTimeOfDay()The time of day to start firing at the given interval.intgetTimesTriggered()Get the number of times theDateIntervalTriggerhas already fired.TriggerBuilder<DailyTimeIntervalTrigger>getTriggerBuilder()- 
+Methods inherited from interface org.quartz.TriggercompareTo, equals, getCalendarName, getDescription, getEndTime, getFinalFireTime, getFireTimeAfter, getJobDataMap, getJobKey, getKey, getMisfireInstruction, getNextFireTime, getPreviousFireTime, getPriority, getScheduleBuilder, getStartTime, mayFireAgain
+ 
+- 
+ 
+- 
+- 
+- 
+Field Detail- 
+REPEAT_INDEFINITELYstatic final int REPEAT_INDEFINITELY Used to indicate the 'repeat count' of the trigger is indefinite. Or in other words, the trigger should repeat continually until the trigger's ending timestamp. - See Also:
+- Constant Field Values
+ 
+ - 
+MISFIRE_INSTRUCTION_FIRE_ONCE_NOWstatic final int MISFIRE_INSTRUCTION_FIRE_ONCE_NOW Instructs the SchedulerDailyTimeIntervalTriggerScheduler.- See Also:
+- Constant Field Values
+ 
+ - 
+MISFIRE_INSTRUCTION_DO_NOTHINGstatic final int MISFIRE_INSTRUCTION_DO_NOTHING Instructs the SchedulerDailyTimeIntervalTriggerCalendar- See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+getRepeatIntervalUnitDateBuilder.IntervalUnit getRepeatIntervalUnit() Get the interval unit - the time unit on with the interval applies. The only intervals that are valid for this type of trigger are DateBuilder.IntervalUnit.SECOND,DateBuilder.IntervalUnit.MINUTE, andDateBuilder.IntervalUnit.HOUR.
+ - 
+getRepeatCountint getRepeatCount() Get the number of times for interval this trigger should repeat, after which it will be automatically deleted. - See Also:
+- REPEAT_INDEFINITELY
+ 
+ - 
+getRepeatIntervalint getRepeatInterval() Get the time interval that will be added to the DateIntervalTrigger's fire time (in the set repeat interval unit) in order to calculate the time of the next trigger repeat.
+ - 
+getStartTimeOfDayTimeOfDay getStartTimeOfDay() The time of day to start firing at the given interval.
+ - 
+getEndTimeOfDayTimeOfDay getEndTimeOfDay() The time of day to complete firing at the given interval.
+ - 
+getDaysOfWeekjava.util.Set<java.lang.Integer> getDaysOfWeek() The days of the week upon which to fire.- Returns:
+- a Set containing the integers representing the days of the week, per the values 1-7 as defined by 
+ Calendar.SUNDAY-Calendar.SATURDAY.
+ 
+ - 
+getTimesTriggeredint getTimesTriggered() Get the number of times the DateIntervalTriggerhas already fired.
+ - 
+getTriggerBuilderTriggerBuilder<DailyTimeIntervalTrigger> getTriggerBuilder() - Specified by:
+- getTriggerBuilderin interface- Trigger
+- See Also:
+- Trigger.getScheduleBuilder()
+ 
+ 
+- 
+ 
+-

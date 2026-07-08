@@ -1,0 +1,11 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/oracle/package-tree.html
+TÍTULO: org.quartz.impl.jdbcjobstore.oracle Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.impl.jdbcjobstore.StdJDBCDelegate (implements org.quartz.impl.jdbcjobstore.DriverDelegate, org.quartz.impl.jdbcjobstore.StdJDBCConstants)
+- org.quartz.impl.jdbcjobstore.oracle.OracleDelegate
+ 
+ 
+- org.quartz.impl.jdbcjobstore.StdJDBCDelegate (implements org.quartz.impl.jdbcjobstore.DriverDelegate, org.quartz.impl.jdbcjobstore.StdJDBCConstants)

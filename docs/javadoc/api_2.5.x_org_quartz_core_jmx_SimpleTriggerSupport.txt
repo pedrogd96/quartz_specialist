@@ -1,0 +1,41 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/SimpleTriggerSupport.html
+TÍTULO: SimpleTriggerSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.jmx.SimpleTriggerSupport
+ 
+- 
+ public class SimpleTriggerSupport extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description SimpleTriggerSupport()
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static java.lang.String[]getItemDescriptions()static java.lang.String[]getItemNames()static javax.management.openmbean.OpenType[]getItemTypes()static OperableTriggernewTrigger(java.util.Map<java.lang.String,java.lang.Object> attrMap)static OperableTriggernewTrigger(javax.management.openmbean.CompositeData cData)static javax.management.openmbean.CompositeDatatoCompositeData(SimpleTrigger trigger)static javax.management.openmbean.TabularDatatoTabularData(java.util.List<? extends SimpleTrigger> triggers)
+ 
+- 
+- 
+- 
+Method Detail- 
+getItemNamespublic static java.lang.String[] getItemNames() 
+ - 
+getItemDescriptionspublic static java.lang.String[] getItemDescriptions() 
+ - 
+getItemTypespublic static javax.management.openmbean.OpenType[] getItemTypes() 
+ - 
+toCompositeDatapublic static javax.management.openmbean.CompositeData toCompositeData(SimpleTrigger trigger) 
+ - 
+toTabularDatapublic static javax.management.openmbean.TabularData toTabularData(java.util.List<? extends SimpleTrigger> triggers) 
+ - 
+newTriggerpublic static OperableTrigger newTrigger(javax.management.openmbean.CompositeData cData) throws java.text.ParseException - Throws:
+- java.text.ParseException
+ 
+ - 
+newTriggerpublic static OperableTrigger newTrigger(java.util.Map<java.lang.String,java.lang.Object> attrMap) throws java.text.ParseException - Throws:
+- java.text.ParseException
+ 
+ 
+- 
+ 
+-

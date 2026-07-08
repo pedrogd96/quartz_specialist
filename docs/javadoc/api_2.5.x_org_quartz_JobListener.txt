@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/JobListener.html
+TÍTULO: JobListener (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- BroadcastJobListener,- JobChainingJobListener,- JobListenerSupport,- LoggingJobHistoryPlugin,- QuartzSchedulerMBeanImpl,- SampledStatisticsImpl
+ 
+ public interface JobListenerThe interface to be implemented by classes that want to be informed when aJobDetailSchedulerwill not have use for this mechanism.- Author:
+- James House
+- See Also:
+- ListenerManager.addJobListener(JobListener, Matcher),- Matcher,- Job,- JobExecutionContext,- JobExecutionException,- TriggerListener
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.lang.StringgetName()Get the name of theJobListener.voidjobExecutionVetoed(JobExecutionContext context)voidjobToBeExecuted(JobExecutionContext context)voidjobWasExecuted(JobExecutionContext context, JobExecutionException jobException)
+ 
+- 
+- 
+- 
+Method Detail- 
+getNamejava.lang.String getName() Get the name of the JobListener.
+ - 
+jobToBeExecutedvoid jobToBeExecuted(JobExecutionContext context) Called by the SchedulerJobDetailTriggerThis method will not be invoked if the execution of the Job was vetoed by a TriggerListener- See Also:
+- jobExecutionVetoed(JobExecutionContext)
+ 
+ - 
+jobExecutionVetoedvoid jobExecutionVetoed(JobExecutionContext context) Called by the SchedulerJobDetailTriggerTriggerListener- See Also:
+- jobToBeExecuted(JobExecutionContext)
+ 
+ - 
+jobWasExecutedvoid jobWasExecuted(JobExecutionContext context, JobExecutionException jobException) 
+ 
+- 
+ 
+-

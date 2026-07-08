@@ -1,0 +1,15 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/package-tree.html
+TÍTULO: org.quartz.core.jmx Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.core.jmx.CronTriggerSupport
+- org.quartz.core.jmx.JobDataMapSupport
+- org.quartz.core.jmx.JobDetailSupport
+- org.quartz.core.jmx.JobExecutionContextSupport
+- org.quartz.core.jmx.SimpleTriggerSupport
+- org.quartz.core.jmx.TriggerSupport
+ 
+Interface Hierarchy
+- org.quartz.core.jmx.QuartzSchedulerMBean

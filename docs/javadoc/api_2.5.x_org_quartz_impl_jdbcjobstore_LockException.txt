@@ -1,0 +1,39 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/LockException.html
+TÍTULO: LockException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.JobPersistenceException
+- 
+- org.quartz.impl.jdbcjobstore.LockException
+ 
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class LockException extends JobPersistenceException Exception class for when there is a failure obtaining or releasing a resource lock. - Author:
+- James House
+- See Also:
+- Semaphore, Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description LockException(java.lang.String msg)LockException(java.lang.String msg, java.lang.Throwable cause)
+ - 
+Method Summary- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+-

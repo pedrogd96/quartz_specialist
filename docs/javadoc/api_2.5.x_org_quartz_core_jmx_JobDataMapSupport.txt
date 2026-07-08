@@ -1,0 +1,39 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/jmx/JobDataMapSupport.html
+TÍTULO: JobDataMapSupport (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.jmx.JobDataMapSupport
+ 
+- 
+ public class JobDataMapSupport extends java.lang.Object
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static javax.management.openmbean.TabularTypeTABULAR_TYPE
+ - 
+Constructor SummaryConstructors Constructor Description JobDataMapSupport()
+ - 
+Method SummaryAll Methods Static Methods Concrete Methods Modifier and Type Method Description static JobDataMapnewJobDataMap(java.util.Map<java.lang.String,java.lang.Object> map)static JobDataMapnewJobDataMap(javax.management.openmbean.TabularData tabularData)static javax.management.openmbean.CompositeDatatoCompositeData(java.lang.String key, java.lang.String value)static javax.management.openmbean.TabularDatatoTabularData(JobDataMap jobDataMap)
+ 
+- 
+- 
+- 
+Method Detail- 
+newJobDataMappublic static JobDataMap newJobDataMap(javax.management.openmbean.TabularData tabularData) 
+ - 
+newJobDataMappublic static JobDataMap newJobDataMap(java.util.Map<java.lang.String,java.lang.Object> map) 
+ - 
+toCompositeDatapublic static javax.management.openmbean.CompositeData toCompositeData(java.lang.String key, java.lang.String value)- Returns:
+- composite data
+ 
+ - 
+toTabularDatapublic static javax.management.openmbean.TabularData toTabularData(JobDataMap jobDataMap) - Parameters:
+- jobDataMap-
+- Returns:
+- TabularData
+ 
+ 
+- 
+ 
+-

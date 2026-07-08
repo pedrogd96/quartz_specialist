@@ -1,0 +1,69 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jta/JTAJobRunShell.html
+TÍTULO: JTAJobRunShell (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.SchedulerListenerSupport
+- 
+- org.quartz.core.JobRunShell
+- 
+- org.quartz.ee.jta.JTAJobRunShell
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.lang.Runnable,- SchedulerListener
+ 
+ public class JTAJobRunShell extends JobRunShell An extension of JobRunShell- Author:
+- James House
+- See Also:
+- JobRunShell
+ 
+- 
+- 
+Field Summary- 
+Fields inherited from class org.quartz.core.JobRunShellfiredTriggerBundle, jec, qs, scheduler, shutdownRequested
+ 
+- 
+ - 
+Constructor SummaryConstructors Constructor Description JTAJobRunShell(Scheduler scheduler, TriggerFiredBundle bundle)Create a JTAJobRunShell instance with the given settings.JTAJobRunShell(Scheduler scheduler, TriggerFiredBundle bundle, int timeout)Create a JTAJobRunShell instance with the given settings.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected voidbegin()protected voidcomplete(boolean successfulExecution)voidpassivate()Override passivate() to ensure we always cleanup the UserTransaction.- 
+Methods inherited from class org.quartz.core.JobRunShellgetLog, initialize, requestShutdown, run, schedulerShuttingdown
+ - 
+Methods inherited from class org.quartz.listeners.SchedulerListenerSupportjobAdded, jobDeleted, jobPaused, jobResumed, jobScheduled, jobsPaused, jobsResumed, jobUnscheduled, schedulerError, schedulerInStandbyMode, schedulerShutdown, schedulerStarted, schedulerStarting, schedulingDataCleared, triggerFinalized, triggerPaused, triggerResumed, triggersPaused, triggersResumed
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JTAJobRunShellpublic JTAJobRunShell(Scheduler scheduler, TriggerFiredBundle bundle) Create a JTAJobRunShell instance with the given settings. 
+ - 
+JTAJobRunShellpublic JTAJobRunShell(Scheduler scheduler, TriggerFiredBundle bundle, int timeout) Create a JTAJobRunShell instance with the given settings. 
+ 
+- 
+ - 
+Method Detail- 
+beginprotected void begin() throws SchedulerException- Overrides:
+- beginin class- JobRunShell
+- Throws:
+- SchedulerException
+ 
+ - 
+completeprotected void complete(boolean successfulExecution) throws SchedulerException- Overrides:
+- completein class- JobRunShell
+- Throws:
+- SchedulerException
+ 
+ - 
+passivatepublic void passivate() Override passivate() to ensure we always cleanup the UserTransaction.- Overrides:
+- passivatein class- JobRunShell
+ 
+ 
+- 
+ 
+-

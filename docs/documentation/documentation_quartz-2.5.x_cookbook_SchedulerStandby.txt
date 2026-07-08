@@ -1,0 +1,13 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/SchedulerStandby.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Placing a Scheduler in Stand-by Mode
+Placing a Scheduler in Stand-by Mode
+   
+// start() was previously invoked on the scheduler
+scheduler.standby();
+// now the scheduler will not fire triggers / execute jobs
+// ...
+scheduler.start();
+// now the scheduler will fire triggers and execute jobs

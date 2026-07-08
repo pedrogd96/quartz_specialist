@@ -1,0 +1,10 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/TablePrefixAware.html
+TÍTULO: TablePrefixAware (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- DBSemaphore,- StdRowLockSemaphore,- UpdateLockRowSemaphore
+ 
+ public interface TablePrefixAwareInterface for Quartz objects that need to know what the table prefix of the tables used by a JDBC JobStore is.
+DBSemaphore, StdRowLockSemaphore, UpdateLockRowSemaphorepublic interface TablePrefixAware

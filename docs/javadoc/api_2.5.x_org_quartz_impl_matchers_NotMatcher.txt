@@ -1,0 +1,25 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/matchers/NotMatcher.html
+TÍTULO: NotMatcher (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.matchers.NotMatcher<T>
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable,- Matcher<T>
+ 
+ Matches using an NOT operator on another Matcher.- Author:
+- jhouse
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Modifier Constructor Description protectedNotMatcher(Matcher<T> operand)
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description booleanequals(java.lang.Object obj)Matcher<T>getOperand()inthashCode()booleanisMatch(T key)static <U extends Key<?>>
+ NotMatcher<U>not(Matcher<U> operand)Create a NotMatcher that reverses the result of the given matcher.
+ 
+-

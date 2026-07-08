@@ -1,0 +1,61 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/spi/MutableTrigger.html
+TÍTULO: MutableTrigger (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- java.lang.Cloneable,- java.lang.Comparable<Trigger>,- java.io.Serializable,- Trigger
+ - All Known Subinterfaces:
+- OperableTrigger
+ - All Known Implementing Classes:
+- AbstractTrigger,- CalendarIntervalTriggerImpl,- CronTriggerImpl,- DailyTimeIntervalTriggerImpl,- SimpleTriggerImpl
+ 
+ public interface MutableTrigger extends Trigger 
+- 
+- 
+Nested Class Summary- 
+Nested classes/interfaces inherited from interface org.quartz.TriggerTrigger.CompletedExecutionInstruction, Trigger.TriggerState, Trigger.TriggerTimeComparator
+ 
+- 
+ - 
+Field Summary- 
+Fields inherited from interface org.quartz.TriggerDEFAULT_PRIORITY, MISFIRE_INSTRUCTION_IGNORE_MISFIRE_POLICY, MISFIRE_INSTRUCTION_SMART_POLICY, serialVersionUID
+ 
+- 
+ - 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description java.lang.Objectclone()voidsetCalendarName(java.lang.String calendarName)voidsetDescription(java.lang.String description)Set a description for theTriggerinstance - may be useful for remembering/displaying the purpose of the trigger, though the description has no meaning to Quartz.voidsetEndTime(java.util.Date endTime)Set the time at which theTriggershould quit repeating - regardless of any remaining repeats (based on the trigger's particular repeat settings).voidsetJobDataMap(JobDataMap jobDataMap)Set theJobDataMapto be associated with theTrigger.voidsetJobKey(JobKey key)voidsetKey(TriggerKey key)voidsetMisfireInstruction(int misfireInstruction)Set the instruction theSchedulershould be given for handling misfire situations for thisTrigger- the concreteTriggertype that you are using will have defined a set of additionalMISFIRE_INSTRUCTION_XXXconstants that may be passed to this method.voidsetPriority(int priority)The priority of aTriggeracts as a tie breaker such that if twoTriggers have the same scheduled fire time, then Quartz will do its best to give the one with the higher priority first access to a worker thread.voidsetStartTime(java.util.Date startTime)The time at which the trigger's scheduling should start.- 
+Methods inherited from interface org.quartz.TriggercompareTo, equals, getCalendarName, getDescription, getEndTime, getFinalFireTime, getFireTimeAfter, getJobDataMap, getJobKey, getKey, getMisfireInstruction, getNextFireTime, getPreviousFireTime, getPriority, getScheduleBuilder, getStartTime, getTriggerBuilder, mayFireAgain
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+setKeyvoid setKey(TriggerKey key) 
+ - 
+setJobKeyvoid setJobKey(JobKey key) 
+ - 
+setDescriptionvoid setDescription(java.lang.String description) Set a description for the Triggerinstance - may be useful for remembering/displaying the purpose of the trigger, though the description has no meaning to Quartz.
+ - 
+setCalendarNamevoid setCalendarName(java.lang.String calendarName) - Parameters:
+- calendarName- use- nullto dis-associate a Calendar.
+ 
+ - 
+setJobDataMapvoid setJobDataMap(JobDataMap jobDataMap) Set the JobDataMapto be associated with theTrigger.
+ - 
+setPriorityvoid setPriority(int priority) The priority of aTriggeracts as a tie breaker such that if twoTriggers have the same scheduled fire time, then Quartz will do its best to give the one with the higher priority first access to a worker thread.If not explicitly set, the default value is 5.- See Also:
+- Trigger.DEFAULT_PRIORITY
+ 
+ - 
+setStartTimevoid setStartTime(java.util.Date startTime) The time at which the trigger's scheduling should start. May or may not be the first actual fire time of the trigger, depending upon the type of trigger and the settings of the other properties of the trigger. However the first actual first time will not be before this date. Setting a value in the past may cause a new trigger to compute a first fire time that is in the past, which may cause an immediate misfire of the trigger. 
+ - 
+setEndTimevoid setEndTime(java.util.Date endTime) Set the time at which the Triggershould quit repeating - regardless of any remaining repeats (based on the trigger's particular repeat settings).
+ - 
+setMisfireInstructionvoid setMisfireInstruction(int misfireInstruction) Set the instruction the Schedulershould be given for handling misfire situations for thisTrigger- the concreteTriggertype that you are using will have defined a set of additionalMISFIRE_INSTRUCTION_XXXconstants that may be passed to this method.If not explicitly set, the default value is MISFIRE_INSTRUCTION_SMART_POLICY.
+ - 
+clonejava.lang.Object clone() 
+ 
+- 
+ 
+-

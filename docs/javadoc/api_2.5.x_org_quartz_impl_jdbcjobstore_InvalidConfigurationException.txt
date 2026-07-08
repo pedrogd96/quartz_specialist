@@ -1,0 +1,28 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/InvalidConfigurationException.html
+TÍTULO: InvalidConfigurationException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.impl.jdbcjobstore.InvalidConfigurationException
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class InvalidConfigurationException extends java.lang.ExceptionException class for when a driver delegate cannot be found for a given configuration, or lack thereof. - Author:
+- Jeffrey Wescott
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description InvalidConfigurationException()InvalidConfigurationException(java.lang.String msg)
+ 
+-

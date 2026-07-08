@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/triggers/package-summary.html
+TÍTULO: org.quartz.impl.triggers (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.impl.triggers
+- 
+Interface Summary Interface Description CoreTrigger internal interface preserved for backward compatibility
+- 
+Class Summary Class Description AbstractTrigger<T extends Trigger> The base abstract class to be extended by allTriggers.CalendarIntervalTriggerImpl CronTriggerImpl DailyTimeIntervalTriggerImpl SimpleTriggerImpl

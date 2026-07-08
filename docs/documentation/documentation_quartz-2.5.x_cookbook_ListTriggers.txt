@@ -1,0 +1,14 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/ListTriggers.html
+TÍTULO: Cookbook
+================================================================================
+
+How-To: Listing Triggers In Scheduler
+Listing all Triggers in the scheduler
+   
+// enumerate each trigger group
+for(String group: sched.getTriggerGroupNames()) {
+    // enumerate each trigger in group
+    for(TriggerKey triggerKey : sched.getTriggerKeys(groupEquals(group))) {
+        System.out.println("Found trigger identified by: " + triggerKey);
+    }
+}

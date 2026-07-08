@@ -1,0 +1,53 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ObjectAlreadyExistsException.html
+TÍTULO: ObjectAlreadyExistsException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.JobPersistenceException
+- 
+- org.quartz.ObjectAlreadyExistsException
+ 
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class ObjectAlreadyExistsException extends JobPersistenceException An exception that is thrown to indicate that an attempt to store a new object (i.e.JobDetailTriggerCalendarScheduler- Author:
+- James House
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description ObjectAlreadyExistsException(java.lang.String msg)Create aObjectAlreadyExistsExceptionwith the given message.ObjectAlreadyExistsException(JobDetail offendingJob)Create aObjectAlreadyExistsExceptionand auto-generate a message using the name/group from the givenJobDetail.ObjectAlreadyExistsException(Trigger offendingTrigger)Create aObjectAlreadyExistsExceptionand auto-generate a message using the name/group from the givenTrigger.
+ - 
+Method Summary- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+ObjectAlreadyExistsExceptionpublic ObjectAlreadyExistsException(java.lang.String msg) Create a ObjectAlreadyExistsExceptionwith the given message.
+ - 
+ObjectAlreadyExistsExceptionpublic ObjectAlreadyExistsException(JobDetail offendingJob) Create a ObjectAlreadyExistsExceptionand auto-generate a message using the name/group from the givenJobDetail.The message will read: 
+ "Unable to store Job with name: '__' and group: '__', because one already exists with this identification."
+ - 
+ObjectAlreadyExistsExceptionpublic ObjectAlreadyExistsException(Trigger offendingTrigger) Create a ObjectAlreadyExistsExceptionand auto-generate a message using the name/group from the givenTrigger.The message will read: 
+ "Unable to store Trigger with name: '__' and group: '__', because one already exists with this identification."
+ 
+- 
+ 
+-

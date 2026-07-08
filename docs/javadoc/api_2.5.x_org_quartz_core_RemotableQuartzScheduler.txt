@@ -1,0 +1,314 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/RemotableQuartzScheduler.html
+TÍTULO: RemotableQuartzScheduler (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Superinterfaces:
+- java.rmi.Remote
+ - All Known Implementing Classes:
+- QuartzScheduler
+ 
+ public interface RemotableQuartzScheduler extends java.rmi.Remote- Author:
+- James House
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidaddCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers)voidaddJob(JobDetail jobDetail, boolean replace)voidaddJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling)booleancheckExists(JobKey jobKey)booleancheckExists(TriggerKey triggerKey)voidclear()booleandeleteCalendar(java.lang.String calName)booleandeleteJob(JobKey jobKey)booleandeleteJobs(java.util.List<JobKey> jobKeys)CalendargetCalendar(java.lang.String calName)java.util.List<java.lang.String>getCalendarNames()java.util.List<JobExecutionContext>getCurrentlyExecutingJobs()JobDetailgetJobDetail(JobKey jobKey)java.util.List<java.lang.String>getJobGroupNames()java.util.Set<JobKey>getJobKeys(GroupMatcher<JobKey> matcher)java.lang.Class<?>getJobStoreClass()java.util.Set<java.lang.String>getPausedTriggerGroups()SchedulerContextgetSchedulerContext()java.lang.StringgetSchedulerInstanceId()java.lang.StringgetSchedulerName()java.lang.Class<?>getThreadPoolClass()intgetThreadPoolSize()TriggergetTrigger(TriggerKey triggerKey)java.util.List<java.lang.String>getTriggerGroupNames()java.util.Set<TriggerKey>getTriggerKeys(GroupMatcher<TriggerKey> matcher)java.util.List<? extends Trigger>getTriggersOfJob(JobKey jobKey)Trigger.TriggerStategetTriggerState(TriggerKey triggerKey)java.lang.StringgetVersion()booleaninterrupt(java.lang.String fireInstanceId)booleaninterrupt(JobKey jobKey)booleanisClustered()booleanisInStandbyMode()booleanisShutdown()intnumJobsExecuted()voidpauseAll()voidpauseJob(JobKey jobKey)voidpauseJobs(GroupMatcher<JobKey> matcher)voidpauseTrigger(TriggerKey triggerKey)voidpauseTriggers(GroupMatcher<TriggerKey> matcher)java.util.DaterescheduleJob(TriggerKey triggerKey, Trigger newTrigger)voidresetTriggerFromErrorState(TriggerKey triggerKey)voidresumeAll()voidresumeJob(JobKey jobKey)voidresumeJobs(GroupMatcher<JobKey> matcher)voidresumeTrigger(TriggerKey triggerKey)voidresumeTriggers(GroupMatcher<TriggerKey> matcher)java.util.DaterunningSince()voidscheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace)java.util.DatescheduleJob(JobDetail jobDetail, Trigger trigger)java.util.DatescheduleJob(Trigger trigger)voidscheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace)voidshutdown()voidshutdown(boolean waitForJobsToComplete)voidstandby()voidstart()voidstartDelayed(int seconds)booleansupportsPersistence()voidtriggerJob(JobKey jobKey, JobDataMap data)voidtriggerJob(OperableTrigger trig)booleanunscheduleJob(TriggerKey triggerKey)booleanunscheduleJobs(java.util.List<TriggerKey> triggerKeys)
+ 
+- 
+- 
+- 
+Method Detail- 
+getSchedulerNamejava.lang.String getSchedulerName() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+getSchedulerInstanceIdjava.lang.String getSchedulerInstanceId() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+getSchedulerContextSchedulerContext getSchedulerContext() throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+startvoid start() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+startDelayedvoid startDelayed(int seconds) throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+standbyvoid standby() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+isInStandbyModeboolean isInStandbyMode() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+shutdownvoid shutdown() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+shutdownvoid shutdown(boolean waitForJobsToComplete) throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+isShutdownboolean isShutdown() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+runningSincejava.util.Date runningSince() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+getVersionjava.lang.String getVersion() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+numJobsExecutedint numJobsExecuted() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+getJobStoreClassjava.lang.Class<?> getJobStoreClass() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+supportsPersistenceboolean supportsPersistence() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+isClusteredboolean isClustered() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+getThreadPoolClassjava.lang.Class<?> getThreadPoolClass() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+getThreadPoolSizeint getThreadPoolSize() throws java.rmi.RemoteException- Throws:
+- java.rmi.RemoteException
+ 
+ - 
+clearvoid clear() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getCurrentlyExecutingJobsjava.util.List<JobExecutionContext> getCurrentlyExecutingJobs() throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+scheduleJobjava.util.Date scheduleJob(JobDetail jobDetail, Trigger trigger) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+scheduleJobjava.util.Date scheduleJob(Trigger trigger) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+addJobvoid addJob(JobDetail jobDetail, boolean replace) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+addJobvoid addJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+deleteJobboolean deleteJob(JobKey jobKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+unscheduleJobboolean unscheduleJob(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+rescheduleJobjava.util.Date rescheduleJob(TriggerKey triggerKey, Trigger newTrigger) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+triggerJobvoid triggerJob(JobKey jobKey, JobDataMap data) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+triggerJobvoid triggerJob(OperableTrigger trig) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+pauseTriggervoid pauseTrigger(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+pauseTriggersvoid pauseTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+pauseJobvoid pauseJob(JobKey jobKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+pauseJobsvoid pauseJobs(GroupMatcher<JobKey> matcher) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+resumeTriggervoid resumeTrigger(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+resumeTriggersvoid resumeTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getPausedTriggerGroupsjava.util.Set<java.lang.String> getPausedTriggerGroups() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+resumeJobvoid resumeJob(JobKey jobKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+resumeJobsvoid resumeJobs(GroupMatcher<JobKey> matcher) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+pauseAllvoid pauseAll() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+resumeAllvoid resumeAll() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getJobGroupNamesjava.util.List<java.lang.String> getJobGroupNames() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getJobKeysjava.util.Set<JobKey> getJobKeys(GroupMatcher<JobKey> matcher) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getTriggersOfJobjava.util.List<? extends Trigger> getTriggersOfJob(JobKey jobKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getTriggerGroupNamesjava.util.List<java.lang.String> getTriggerGroupNames() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getTriggerKeysjava.util.Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getJobDetailJobDetail getJobDetail(JobKey jobKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getTriggerTrigger getTrigger(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getTriggerStateTrigger.TriggerState getTriggerState(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+resetTriggerFromErrorStatevoid resetTriggerFromErrorState(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+addCalendarvoid addCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers) throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+deleteCalendarboolean deleteCalendar(java.lang.String calName) throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getCalendarCalendar getCalendar(java.lang.String calName) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+getCalendarNamesjava.util.List<java.lang.String> getCalendarNames() throws SchedulerException, java.rmi.RemoteException- Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+interruptboolean interrupt(JobKey jobKey) throws UnableToInterruptJobException, java.rmi.RemoteException - Throws:
+- UnableToInterruptJobException
+- java.rmi.RemoteException
+ 
+ - 
+interruptboolean interrupt(java.lang.String fireInstanceId) throws UnableToInterruptJobException, java.rmi.RemoteException- Throws:
+- UnableToInterruptJobException
+- java.rmi.RemoteException
+ 
+ - 
+checkExistsboolean checkExists(JobKey jobKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+checkExistsboolean checkExists(TriggerKey triggerKey) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+deleteJobsboolean deleteJobs(java.util.List<JobKey> jobKeys) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+scheduleJobsvoid scheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+scheduleJobvoid scheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ - 
+unscheduleJobsboolean unscheduleJobs(java.util.List<TriggerKey> triggerKeys) throws SchedulerException, java.rmi.RemoteException - Throws:
+- SchedulerException
+- java.rmi.RemoteException
+ 
+ 
+- 
+ 
+-

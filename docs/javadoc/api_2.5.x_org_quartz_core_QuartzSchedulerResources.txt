@@ -1,0 +1,162 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/QuartzSchedulerResources.html
+TÍTULO: QuartzSchedulerResources (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.QuartzSchedulerResources
+ 
+- 
+ public class QuartzSchedulerResources extends java.lang.ObjectContains all of the resources ( JobStore,ThreadPool, etc.) necessary to create aQuartzScheduler- Author:
+- James House
+- See Also:
+- QuartzScheduler
+ 
+- 
+- 
+Field SummaryFields Modifier and Type Field Description static java.lang.StringCREATE_REGISTRY_ALWAYSstatic java.lang.StringCREATE_REGISTRY_AS_NEEDEDstatic java.lang.StringCREATE_REGISTRY_NEVER
+ - 
+Constructor SummaryConstructors Constructor Description QuartzSchedulerResources()Create an instance with no properties initialized.
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddSchedulerPlugin(SchedulerPlugin plugin)static java.lang.StringgenerateJMXObjectName(java.lang.String schedName, java.lang.String schedInstId)Create the name under which this scheduler should be registered in JMX.longgetBatchTimeWindow()java.lang.StringgetInstanceId()booleangetJMXExport()Get whether the QuartzScheduler should be registered with the local MBeanServer.java.lang.StringgetJMXObjectName()Get the name under which the QuartzScheduler should be registered with the local MBeanServer.JobRunShellFactorygetJobRunShellFactory()JobStoregetJobStore()booleangetMakeSchedulerThreadDaemon()Get whether to mark the Quartz scheduling thread as daemon.ManagementRESTServiceConfigurationgetManagementRESTServiceConfiguration()intgetMaxBatchSize()java.lang.StringgetName()java.lang.StringgetRMIBindName()Get the name under which to bind the QuartzScheduler in RMI.java.lang.StringgetRMICreateRegistryStrategy()Get the setting of whether or not Quartz should create an RMI Registry, and if so, how.java.lang.StringgetRMIRegistryHost()Get the host name of the RMI Registry that the scheduler should export itself to.intgetRMIRegistryPort()Get the port number of the RMI Registry that the scheduler should export itself to.intgetRMIServerPort()Get the port number the scheduler server will be bound to.java.util.List<SchedulerPlugin>getSchedulerPlugins()ThreadExecutorgetThreadExecutor()Get the ThreadExecutor which runs the QuartzSchedulerThreadjava.lang.StringgetThreadName()ThreadPoolgetThreadPool()java.lang.StringgetUniqueIdentifier()static java.lang.StringgetUniqueIdentifier(java.lang.String schedName, java.lang.String schedInstId)booleanisInterruptJobsOnShutdown()booleanisInterruptJobsOnShutdownWithWait()booleanisThreadsInheritInitializersClassLoadContext()Get whether to set the class load context of spawned threads to that of the initializing thread.voidsetBatchTimeWindow(long batchTimeWindow)voidsetInstanceId(java.lang.String instanceId)voidsetInterruptJobsOnShutdown(boolean interruptJobsOnShutdown)voidsetInterruptJobsOnShutdownWithWait(boolean interruptJobsOnShutdownWithWait)voidsetJMXExport(boolean jmxExport)Set whether the QuartzScheduler should be registered with the local MBeanServer.voidsetJMXObjectName(java.lang.String jmxObjectName)Set the name under which the QuartzScheduler should be registered with the local MBeanServer.voidsetJobRunShellFactory(JobRunShellFactory jobRunShellFactory)voidsetJobStore(JobStore jobStore)voidsetMakeSchedulerThreadDaemon(boolean makeSchedulerThreadDaemon)Set whether to mark the Quartz scheduling thread as daemon.voidsetManagementRESTServiceConfiguration(ManagementRESTServiceConfiguration managementRESTServiceConfiguration)voidsetMaxBatchSize(int maxBatchSize)voidsetName(java.lang.String name)voidsetRMIBindName(java.lang.String rmiBindName)Set the name under which to bind the QuartzScheduler in RMI.voidsetRMICreateRegistryStrategy(java.lang.String rmiCreateRegistryStrategy)Set whether or not Quartz should create an RMI Registry, and if so, how.voidsetRMIRegistryHost(java.lang.String hostName)Set the host name of the RMI Registry that the scheduler should export itself to.voidsetRMIRegistryPort(int port)Set the port number of the RMI Registry that the scheduler should export itself to.voidsetRMIServerPort(int port)Set the port number the scheduler server will be bound to.voidsetThreadExecutor(ThreadExecutor threadExecutor)Set the ThreadExecutor which runs the QuartzSchedulerThreadvoidsetThreadName(java.lang.String threadName)voidsetThreadPool(ThreadPool threadPool)voidsetThreadsInheritInitializersClassLoadContext(boolean threadsInheritInitializersClassLoadContext)Set whether to set the class load context of spawned threads to that of the initializing thread.
+ 
+- 
+- 
+- 
+Field Detail- 
+CREATE_REGISTRY_NEVERpublic static final java.lang.String CREATE_REGISTRY_NEVER - See Also:
+- Constant Field Values
+ 
+ - 
+CREATE_REGISTRY_ALWAYSpublic static final java.lang.String CREATE_REGISTRY_ALWAYS - See Also:
+- Constant Field Values
+ 
+ - 
+CREATE_REGISTRY_AS_NEEDEDpublic static final java.lang.String CREATE_REGISTRY_AS_NEEDED - See Also:
+- Constant Field Values
+ 
+ 
+- 
+ - 
+Method Detail- 
+getNamepublic java.lang.String getName() 
+ - 
+setNamepublic void setName(java.lang.String name) - Throws:
+- java.lang.IllegalArgumentException- if name is null or empty.
+ 
+ - 
+getInstanceIdpublic java.lang.String getInstanceId() 
+ - 
+setInstanceIdpublic void setInstanceId(java.lang.String instanceId) - Throws:
+- java.lang.IllegalArgumentException- if name is null or empty.
+ 
+ - 
+getUniqueIdentifierpublic static java.lang.String getUniqueIdentifier(java.lang.String schedName, java.lang.String schedInstId)
+ - 
+getUniqueIdentifierpublic java.lang.String getUniqueIdentifier() 
+ - 
+getRMIRegistryHostpublic java.lang.String getRMIRegistryHost() Get the host name of the RMI Registry that the scheduler should export itself to. 
+ - 
+setRMIRegistryHostpublic void setRMIRegistryHost(java.lang.String hostName) Set the host name of the RMI Registry that the scheduler should export itself to. 
+ - 
+getRMIRegistryPortpublic int getRMIRegistryPort() Get the port number of the RMI Registry that the scheduler should export itself to. 
+ - 
+setRMIRegistryPortpublic void setRMIRegistryPort(int port) Set the port number of the RMI Registry that the scheduler should export itself to. 
+ - 
+getRMIServerPortpublic int getRMIServerPort() Get the port number the scheduler server will be bound to. 
+ - 
+setRMIServerPortpublic void setRMIServerPort(int port) Set the port number the scheduler server will be bound to. 
+ - 
+getRMICreateRegistryStrategypublic java.lang.String getRMICreateRegistryStrategy() Get the setting of whether or not Quartz should create an RMI Registry, and if so, how. 
+ - 
+getThreadNamepublic java.lang.String getThreadName() 
+ - 
+setThreadNamepublic void setThreadName(java.lang.String threadName) - Throws:
+- java.lang.IllegalArgumentException- if name is null or empty.
+ 
+ - 
+setRMICreateRegistryStrategypublic void setRMICreateRegistryStrategy(java.lang.String rmiCreateRegistryStrategy) Set whether or not Quartz should create an RMI Registry, and if so, how. 
+ - 
+getThreadPoolpublic ThreadPool getThreadPool() 
+ - 
+setThreadPoolpublic void setThreadPool(ThreadPool threadPool) - Throws:
+- java.lang.IllegalArgumentException- if threadPool is null.
+ 
+ - 
+getJobStorepublic JobStore getJobStore() 
+ - 
+setJobStorepublic void setJobStore(JobStore jobStore) - Throws:
+- java.lang.IllegalArgumentException- if jobStore is null.
+ 
+ - 
+getJobRunShellFactorypublic JobRunShellFactory getJobRunShellFactory() 
+ - 
+setJobRunShellFactorypublic void setJobRunShellFactory(JobRunShellFactory jobRunShellFactory) - Throws:
+- java.lang.IllegalArgumentException- if jobRunShellFactory is null.
+ 
+ - 
+addSchedulerPluginpublic void addSchedulerPlugin(SchedulerPlugin plugin) 
+ - 
+getSchedulerPluginspublic java.util.List<SchedulerPlugin> getSchedulerPlugins() 
+ - 
+getMakeSchedulerThreadDaemonpublic boolean getMakeSchedulerThreadDaemon() Get whether to mark the Quartz scheduling thread as daemon.- See Also:
+- Thread.setDaemon(boolean)
+ 
+ - 
+setMakeSchedulerThreadDaemonpublic void setMakeSchedulerThreadDaemon(boolean makeSchedulerThreadDaemon) Set whether to mark the Quartz scheduling thread as daemon.- See Also:
+- Thread.setDaemon(boolean)
+ 
+ - 
+isThreadsInheritInitializersClassLoadContextpublic boolean isThreadsInheritInitializersClassLoadContext() Get whether to set the class load context of spawned threads to that of the initializing thread.
+ - 
+setThreadsInheritInitializersClassLoadContextpublic void setThreadsInheritInitializersClassLoadContext(boolean threadsInheritInitializersClassLoadContext) Set whether to set the class load context of spawned threads to that of the initializing thread.
+ - 
+getRMIBindNamepublic java.lang.String getRMIBindName() Get the name under which to bind the QuartzScheduler in RMI. Will return the value of the uniqueIdentifier property if explicit RMI bind name was never set.- See Also:
+- getUniqueIdentifier()
+ 
+ - 
+setRMIBindNamepublic void setRMIBindName(java.lang.String rmiBindName) Set the name under which to bind the QuartzScheduler in RMI. If unset, defaults to the value of the uniqueIdentifier property.- See Also:
+- getUniqueIdentifier()
+ 
+ - 
+getJMXExportpublic boolean getJMXExport() Get whether the QuartzScheduler should be registered with the local MBeanServer.
+ - 
+setJMXExportpublic void setJMXExport(boolean jmxExport) Set whether the QuartzScheduler should be registered with the local MBeanServer.
+ - 
+getJMXObjectNamepublic java.lang.String getJMXObjectName() Get the name under which the QuartzScheduler should be registered with the local MBeanServer. If unset, defaults to the value calculated bygenerateJMXObjectName.- See Also:
+- generateJMXObjectName(String, String)
+ 
+ - 
+setJMXObjectNamepublic void setJMXObjectName(java.lang.String jmxObjectName) Set the name under which the QuartzScheduler should be registered with the local MBeanServer. If unset, defaults to the value calculated bygenerateJMXObjectName.- See Also:
+- generateJMXObjectName(String, String)
+ 
+ - 
+getThreadExecutorpublic ThreadExecutor getThreadExecutor() Get the ThreadExecutor which runs the QuartzSchedulerThread
+ - 
+setThreadExecutorpublic void setThreadExecutor(ThreadExecutor threadExecutor) Set the ThreadExecutor which runs the QuartzSchedulerThread
+ - 
+generateJMXObjectNamepublic static java.lang.String generateJMXObjectName(java.lang.String schedName, java.lang.String schedInstId)Create the name under which this scheduler should be registered in JMX.The name is composed as: quartz:type=QuartzScheduler,name=[schedName],instance=[schedInstId] 
+ - 
+getBatchTimeWindowpublic long getBatchTimeWindow() 
+ - 
+setBatchTimeWindowpublic void setBatchTimeWindow(long batchTimeWindow) 
+ - 
+getMaxBatchSizepublic int getMaxBatchSize() 
+ - 
+setMaxBatchSizepublic void setMaxBatchSize(int maxBatchSize) 
+ - 
+isInterruptJobsOnShutdownpublic boolean isInterruptJobsOnShutdown() 
+ - 
+setInterruptJobsOnShutdownpublic void setInterruptJobsOnShutdown(boolean interruptJobsOnShutdown) 
+ - 
+isInterruptJobsOnShutdownWithWaitpublic boolean isInterruptJobsOnShutdownWithWait() 
+ - 
+setInterruptJobsOnShutdownWithWaitpublic void setInterruptJobsOnShutdownWithWait(boolean interruptJobsOnShutdownWithWait) 
+ - 
+getManagementRESTServiceConfigurationpublic ManagementRESTServiceConfiguration getManagementRESTServiceConfiguration() 
+ - 
+setManagementRESTServiceConfigurationpublic void setManagementRESTServiceConfiguration(ManagementRESTServiceConfiguration managementRESTServiceConfiguration) 
+ 
+- 
+ 
+-

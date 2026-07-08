@@ -1,0 +1,14 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/package-tree.html
+TÍTULO: org.quartz.listeners Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.quartz.listeners.BroadcastJobListener (implements org.quartz.JobListener)
+- org.quartz.listeners.BroadcastSchedulerListener (implements org.quartz.SchedulerListener)
+- org.quartz.listeners.BroadcastTriggerListener (implements org.quartz.TriggerListener)
+- org.quartz.listeners.JobListenerSupport (implements org.quartz.JobListener)
+- org.quartz.listeners.JobChainingJobListener
+ 
+- org.quartz.listeners.SchedulerListenerSupport (implements org.quartz.SchedulerListener)
+- org.quartz.listeners.TriggerListenerSupport (implements org.quartz.TriggerListener)

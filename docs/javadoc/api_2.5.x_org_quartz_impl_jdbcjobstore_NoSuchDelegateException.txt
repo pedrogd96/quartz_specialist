@@ -1,0 +1,39 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/NoSuchDelegateException.html
+TÍTULO: NoSuchDelegateException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.JobPersistenceException
+- 
+- org.quartz.impl.jdbcjobstore.NoSuchDelegateException
+ 
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class NoSuchDelegateException extends JobPersistenceException Exception class for when a driver delegate cannot be found for a given configuration, or lack thereof. - Author:
+- Jeffrey Wescott
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description NoSuchDelegateException(java.lang.String msg)NoSuchDelegateException(java.lang.String msg, java.lang.Throwable cause)
+ - 
+Method Summary- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+-

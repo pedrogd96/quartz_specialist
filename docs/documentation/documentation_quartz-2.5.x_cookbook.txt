@@ -1,0 +1,48 @@
+URL: https://www.quartz-scheduler.org/documentation/quartz-2.5.x/cookbook/
+TÍTULO: Cookbook
+================================================================================
+
+Quartz Job Scheduler Cookbook
+The Quartz cookbook is a collection of succinct code examples of doing specific things with Quartz.
+The examples assume you have used static imports of Quartz’s DSL classes such as these:
+   
+import static org.quartz.JobBuilder.*;
+import static org.quartz.TriggerBuilder.*;
+import static org.quartz.SimpleScheduleBuilder.*;
+import static org.quartz.CronScheduleBuilder.*;
+import static org.quartz.CalendarIntervalScheduleBuilder.*;
+import static org.quartz.JobKey.*;
+import static org.quartz.TriggerKey.*;
+import static org.quartz.DateBuilder.*;
+import static org.quartz.impl.matchers.KeyMatcher.*;
+import static org.quartz.impl.matchers.GroupMatcher.*;
+import static org.quartz.impl.matchers.AndMatcher.*;
+import static org.quartz.impl.matchers.OrMatcher.*;
+import static org.quartz.impl.matchers.EverythingMatcher.*;
+Choose from the following menu of How-Tos:
+- Instantiating a Scheduler
+- Placing a Scheduler in Stand-by Mode
+- Shutting Down a Scheduler
+- Initializing a Scheduler Within a Servlet Container
+- Utilizing Multiple (Non-Clustered) Scheduler Instances
+- Defining a Job
+- Defining and Scheduling a Job
+- Unscheduling a Job
+- Storing a Job For Later Scheduling
+- Scheduling an already stored Job
+- Updating an existing Job
+- Updating an existing Trigger
+- Initializing a Scheduler With Job And Triggers Defined in an XML file
+- Listing Jobs in the Scheduler
+- Listing Triggers in the Scheduler
+- Finding Triggers of a Job
+- Using JobListeners
+- Using TriggerListeners
+- Using SchedulerListeners
+- Trigger That Fires Every 10 Seconds
+- Trigger That Fires Every 90 Minutes
+- Trigger That Fires Every Day
+- Trigger That Fires Every 2 Days
+- Trigger That Fires Every Week
+- Trigger That Fires Every 2 Weeks
+- Trigger That Fires Every Month

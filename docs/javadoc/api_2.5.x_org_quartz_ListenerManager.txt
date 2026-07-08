@@ -1,0 +1,134 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ListenerManager.html
+TÍTULO: ListenerManager (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- ListenerManagerImpl
+ 
+ public interface ListenerManagerClient programs may be interested in the 'listener' interfaces that are available from Quartz. TheJobListenerJobexecutions. TheTriggerListenerTriggerfirings. TheSchedulerListenerSchedulerevents and errors. Listeners can be associated with local schedulers through theListenerManagerinterface.Listener registration order is preserved, and hence notification of listeners will be in the order in which they were registered. - Since:
+- 2.0 - previously listeners were managed directly on the Scheduler interface.
+- Author:
+- jhouse
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description voidaddJobListener(JobListener jobListener)voidaddJobListener(JobListener jobListener, java.util.List<Matcher<JobKey>> matchers)voidaddJobListener(JobListener jobListener, Matcher<JobKey> matcher)voidaddJobListener(JobListener jobListener, Matcher<JobKey>... matchers)booleanaddJobListenerMatcher(java.lang.String listenerName, Matcher<JobKey> matcher)Add the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.voidaddSchedulerListener(SchedulerListener schedulerListener)voidaddTriggerListener(TriggerListener triggerListener)voidaddTriggerListener(TriggerListener triggerListener, java.util.List<Matcher<TriggerKey>> matchers)voidaddTriggerListener(TriggerListener triggerListener, Matcher<TriggerKey> matcher)voidaddTriggerListener(TriggerListener triggerListener, Matcher<TriggerKey>... matchers)booleanaddTriggerListenerMatcher(java.lang.String listenerName, Matcher<TriggerKey> matcher)Add the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.JobListenergetJobListener(java.lang.String name)java.util.List<Matcher<JobKey>>getJobListenerMatchers(java.lang.String listenerName)Get the set of Matchers for which the listener will receive events if ANY of the matchers match.java.util.List<JobListener>getJobListeners()java.util.List<SchedulerListener>getSchedulerListeners()TriggerListenergetTriggerListener(java.lang.String name)java.util.List<Matcher<TriggerKey>>getTriggerListenerMatchers(java.lang.String listenerName)Get the set of Matchers for which the listener will receive events if ANY of the matchers match.java.util.List<TriggerListener>getTriggerListeners()booleanremoveJobListener(java.lang.String name)booleanremoveJobListenerMatcher(java.lang.String listenerName, Matcher<JobKey> matcher)Remove the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.booleanremoveSchedulerListener(SchedulerListener schedulerListener)booleanremoveTriggerListener(java.lang.String name)booleanremoveTriggerListenerMatcher(java.lang.String listenerName, Matcher<TriggerKey> matcher)Remove the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.booleansetJobListenerMatchers(java.lang.String listenerName, java.util.List<Matcher<JobKey>> matchers)Set the set of Matchers for which the listener will receive events if ANY of the matchers match.booleansetTriggerListenerMatchers(java.lang.String listenerName, java.util.List<Matcher<TriggerKey>> matchers)Set the set of Matchers for which the listener will receive events if ANY of the matchers match.
+ 
+- 
+- 
+- 
+Method Detail- 
+addJobListenervoid addJobListener(JobListener jobListener) Add the givenJobListenerScheduler, and register it to receive events for all Jobs. Because no matchers are provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addJobListenervoid addJobListener(JobListener jobListener, Matcher<JobKey> matcher) Add the givenJobListenerScheduler, and register it to receive events for Jobs that are matched by the given Matcher. If no matchers are provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addJobListenervoid addJobListener(JobListener jobListener, Matcher<JobKey>... matchers) Add the givenJobListenerScheduler, and register it to receive events for Jobs that are matched by ANY of the given Matchers. If no matchers are provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addJobListenervoid addJobListener(JobListener jobListener, java.util.List<Matcher<JobKey>> matchers) Add the givenJobListenerScheduler, and register it to receive events for Jobs that are matched by ANY of the given Matchers. If no matchers are provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addJobListenerMatcherboolean addJobListenerMatcher(java.lang.String listenerName, Matcher<JobKey> matcher)Add the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.- Parameters:
+- listenerName- the name of the listener to add the matcher to
+- matcher- the additional matcher to apply for selecting events
+- Returns:
+- true if the identified listener was found and updated
+ 
+ - 
+removeJobListenerMatcherboolean removeJobListenerMatcher(java.lang.String listenerName, Matcher<JobKey> matcher)Remove the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.- Parameters:
+- listenerName- the name of the listener to add the matcher to
+- matcher- the additional matcher to apply for selecting events
+- Returns:
+- true if the given matcher was found and removed from the listener's list of matchers
+ 
+ - 
+setJobListenerMatchersboolean setJobListenerMatchers(java.lang.String listenerName, java.util.List<Matcher<JobKey>> matchers)Set the set of Matchers for which the listener will receive events if ANY of the matchers match.Removes any existing matchers for the identified listener! - Parameters:
+- listenerName- the name of the listener to add the matcher to
+- matchers- the matchers to apply for selecting events
+- Returns:
+- true if the given matcher was found and removed from the listener's list of matchers
+ 
+ - 
+getJobListenerMatchersGet the set of Matchers for which the listener will receive events if ANY of the matchers match.- Parameters:
+- listenerName- the name of the listener to add the matcher to
+- Returns:
+- the matchers registered for selecting events for the identified listener
+ 
+ - 
+removeJobListenerboolean removeJobListener(java.lang.String name) - Returns:
+- true if the identified listener was found in the list, and removed.
+ 
+ - 
+getJobListenersjava.util.List<JobListener> getJobListeners() 
+ - 
+getJobListenerJobListener getJobListener(java.lang.String name) 
+ - 
+addTriggerListenervoid addTriggerListener(TriggerListener triggerListener) Add the givenTriggerListenerScheduler, and register it to receive events for all Triggers. Because no matcher is provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addTriggerListenervoid addTriggerListener(TriggerListener triggerListener, Matcher<TriggerKey> matcher) Add the givenTriggerListenerScheduler, and register it to receive events for Triggers that are matched by the given Matcher. If no matcher is provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addTriggerListenervoid addTriggerListener(TriggerListener triggerListener, Matcher<TriggerKey>... matchers) Add the givenTriggerListenerScheduler, and register it to receive events for Triggers that are matched by ANY of the given Matchers. If no matcher is provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addTriggerListenervoid addTriggerListener(TriggerListener triggerListener, java.util.List<Matcher<TriggerKey>> matchers) Add the givenTriggerListenerScheduler, and register it to receive events for Triggers that are matched by ANY of the given Matchers. If no matcher is provided, theEverythingMatcherwill be used.- See Also:
+- Matcher,- EverythingMatcher
+ 
+ - 
+addTriggerListenerMatcherboolean addTriggerListenerMatcher(java.lang.String listenerName, Matcher<TriggerKey> matcher)Add the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.- Parameters:
+- listenerName- the name of the listener to add the matcher to
+- matcher- the additional matcher to apply for selecting events
+- Returns:
+- true if the identified listener was found and updated
+ 
+ - 
+removeTriggerListenerMatcherboolean removeTriggerListenerMatcher(java.lang.String listenerName, Matcher<TriggerKey> matcher)Remove the given Matcher to the set of matchers for which the listener will receive events if ANY of the matchers match.- Parameters:
+- listenerName- the name of the listener to add the matcher to
+- matcher- the additional matcher to apply for selecting events
+- Returns:
+- true if the given matcher was found and removed from the listener's list of matchers
+ 
+ - 
+setTriggerListenerMatchersboolean setTriggerListenerMatchers(java.lang.String listenerName, java.util.List<Matcher<TriggerKey>> matchers)Set the set of Matchers for which the listener will receive events if ANY of the matchers match.Removes any existing matchers for the identified listener! - Parameters:
+- listenerName- the name of the listener to add the matcher to
+- matchers- the matchers to apply for selecting events
+- Returns:
+- true if the given matcher was found and removed from the listener's list of matchers
+ 
+ - 
+getTriggerListenerMatchersjava.util.List<Matcher<TriggerKey>> getTriggerListenerMatchers(java.lang.String listenerName) Get the set of Matchers for which the listener will receive events if ANY of the matchers match.- Parameters:
+- listenerName- the name of the listener to add the matcher to
+- Returns:
+- the matchers registered for selecting events for the identified listener
+ 
+ - 
+removeTriggerListenerboolean removeTriggerListener(java.lang.String name) - Returns:
+- true if the identified listener was found in the list, and removed.
+ 
+ - 
+getTriggerListenersjava.util.List<TriggerListener> getTriggerListeners() 
+ - 
+getTriggerListenerTriggerListener getTriggerListener(java.lang.String name) 
+ - 
+addSchedulerListenervoid addSchedulerListener(SchedulerListener schedulerListener) 
+ - 
+removeSchedulerListenerboolean removeSchedulerListener(SchedulerListener schedulerListener) - Returns:
+- true if the identified listener was found in the list, and removed.
+ 
+ - 
+getSchedulerListenersjava.util.List<SchedulerListener> getSchedulerListeners() 
+ 
+- 
+ 
+-

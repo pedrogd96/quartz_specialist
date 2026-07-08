@@ -1,0 +1,73 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/JobExecutionException.html
+TÍTULO: JobExecutionException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.JobExecutionException
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class JobExecutionException extends SchedulerException An exception that can be thrown by aJobSchedulerJobrequests to be re-fired immediately (using the sameJobExecutionContextNote that if the flag for 'refire immediately' is set, the flags for unscheduling the Job are ignored. - Author:
+- James House
+- See Also:
+- Job,- JobExecutionContext,- SchedulerException, Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description JobExecutionException()Create a JobExecutionException, with the 're-fire immediately' flag set tofalse.JobExecutionException(boolean refireImmediately)Create a JobExecutionException with the 're-fire immediately' flag set to the given value.JobExecutionException(java.lang.String msg)Create a JobExecutionException, with the given message.JobExecutionException(java.lang.String msg, boolean refireImmediately)Create a JobExecutionException with the given message and the 're-fire immediately' flag set to the given value.JobExecutionException(java.lang.String msg, java.lang.Throwable cause)Create a JobExecutionException with the given message, and underlying exception.JobExecutionException(java.lang.String msg, java.lang.Throwable cause, boolean refireImmediately)Create a JobExecutionException with the given message, and underlying exception, and the 're-fire immediately' flag set to the given value.JobExecutionException(java.lang.Throwable cause)Create a JobExecutionException, with the given cause.JobExecutionException(java.lang.Throwable cause, boolean refireImmediately)Create a JobExecutionException with the given underlying exception, and the 're-fire immediately' flag set to the given value.
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description booleanrefireImmediately()voidsetRefireImmediately(boolean refire)voidsetUnscheduleAllTriggers(boolean unscheduleAllTriggs)voidsetUnscheduleFiringTrigger(boolean unscheduleTrigg)booleanunscheduleAllTriggers()booleanunscheduleFiringTrigger()- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+JobExecutionExceptionpublic JobExecutionException() Create a JobExecutionException, with the 're-fire immediately' flag set to false.
+ - 
+JobExecutionExceptionpublic JobExecutionException(java.lang.Throwable cause) Create a JobExecutionException, with the given cause. 
+ - 
+JobExecutionExceptionpublic JobExecutionException(java.lang.String msg) Create a JobExecutionException, with the given message. 
+ - 
+JobExecutionExceptionpublic JobExecutionException(boolean refireImmediately) Create a JobExecutionException with the 're-fire immediately' flag set to the given value. 
+ - 
+JobExecutionExceptionpublic JobExecutionException(java.lang.Throwable cause, boolean refireImmediately)Create a JobExecutionException with the given underlying exception, and the 're-fire immediately' flag set to the given value. 
+ - 
+JobExecutionExceptionpublic JobExecutionException(java.lang.String msg, java.lang.Throwable cause)Create a JobExecutionException with the given message, and underlying exception. 
+ - 
+JobExecutionExceptionpublic JobExecutionException(java.lang.String msg, java.lang.Throwable cause, boolean refireImmediately)Create a JobExecutionException with the given message, and underlying exception, and the 're-fire immediately' flag set to the given value. 
+ - 
+JobExecutionExceptionpublic JobExecutionException(java.lang.String msg, boolean refireImmediately)Create a JobExecutionException with the given message and the 're-fire immediately' flag set to the given value.
+ 
+- 
+ - 
+Method Detail- 
+setRefireImmediatelypublic void setRefireImmediately(boolean refire) 
+ - 
+refireImmediatelypublic boolean refireImmediately() 
+ - 
+setUnscheduleFiringTriggerpublic void setUnscheduleFiringTrigger(boolean unscheduleTrigg) 
+ - 
+unscheduleFiringTriggerpublic boolean unscheduleFiringTrigger() 
+ - 
+setUnscheduleAllTriggerspublic void setUnscheduleAllTriggers(boolean unscheduleAllTriggs) 
+ - 
+unscheduleAllTriggerspublic boolean unscheduleAllTriggers() 
+ 
+- 
+ 
+-

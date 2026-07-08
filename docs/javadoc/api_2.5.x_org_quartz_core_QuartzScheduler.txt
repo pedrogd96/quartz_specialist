@@ -1,0 +1,537 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/QuartzScheduler.html
+TÍTULO: QuartzScheduler (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.core.QuartzScheduler
+ 
+- 
+- All Implemented Interfaces:
+- java.rmi.Remote,- RemotableQuartzScheduler
+ 
+ public class QuartzScheduler extends java.lang.Object implements RemotableQuartzScheduler This is the heart of Quartz, an indirect implementation of the SchedulerJobJobListener- Author:
+- James House
+- See Also:
+- Scheduler,- QuartzSchedulerThread,- JobStore,- ThreadPool
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description QuartzScheduler(QuartzSchedulerResources resources, long idleWaitTime, long dbRetryInterval)Create aQuartzSchedulerwith the given configuration properties.
+ - 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description voidaddCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers)Add (register) the givenCalendarto the Scheduler.voidaddInternalJobListener(JobListener jobListener)voidaddInternalSchedulerListener(SchedulerListener schedulerListener)voidaddInternalTriggerListener(TriggerListener triggerListener)voidaddJob(JobDetail jobDetail, boolean replace)Add the givenJobto the Scheduler - with no associatedTrigger.voidaddJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling)voidaddNoGCObject(java.lang.Object obj)booleancheckExists(JobKey jobKey)booleancheckExists(TriggerKey triggerKey)voidclear()booleandeleteCalendar(java.lang.String calName)Delete the identifiedCalendarfrom the Scheduler.booleandeleteJob(JobKey jobKey)Delete the identifiedJobfrom the Scheduler - and any associatedTriggers.booleandeleteJobs(java.util.List<JobKey> jobKeys)CalendargetCalendar(java.lang.String calName)java.util.List<java.lang.String>getCalendarNames()java.util.List<JobExecutionContext>getCurrentlyExecutingJobs()Return a list ofJobExecutionContextobjects that represent all currently executing Jobs in this Scheduler instance.JobListenergetInternalJobListener(java.lang.String name)java.util.List<JobListener>getInternalJobListeners()java.util.List<SchedulerListener>getInternalSchedulerListeners()TriggerListenergetInternalTriggerListener(java.lang.String name)java.util.List<TriggerListener>getInternalTriggerListeners()JobDetailgetJobDetail(JobKey jobKey)JobFactorygetJobFactory()java.util.List<java.lang.String>getJobGroupNames()java.util.Set<JobKey>getJobKeys(GroupMatcher<JobKey> matcher)java.lang.Class<?>getJobStoreClass()ListenerManagergetListenerManager()org.slf4j.LoggergetLog()java.util.Set<java.lang.String>getPausedTriggerGroups()SchedulerContextgetSchedulerContext()Returns theSchedulerContextof theScheduler.java.lang.StringgetSchedulerInstanceId()Returns the instance Id of theQuartzScheduler.java.lang.StringgetSchedulerName()Returns the name of theQuartzScheduler.SchedulerSignalergetSchedulerSignaler()java.lang.ThreadGroupgetSchedulerThreadGroup()Returns the name of the thread group for Quartz's main threads.java.lang.Class<?>getThreadPoolClass()intgetThreadPoolSize()TriggergetTrigger(TriggerKey triggerKey)java.util.List<java.lang.String>getTriggerGroupNames()java.util.Set<TriggerKey>getTriggerKeys(GroupMatcher<TriggerKey> matcher)java.util.List<? extends Trigger>getTriggersOfJob(JobKey jobKey)Trigger.TriggerStategetTriggerState(TriggerKey triggerKey)java.lang.StringgetVersion()static java.lang.StringgetVersionIteration()static java.lang.StringgetVersionMajor()static java.lang.StringgetVersionMinor()voidinitialize()booleaninterrupt(java.lang.String fireInstanceId)Interrupt the identified InterruptableJob executing in this Scheduler instance.booleaninterrupt(JobKey jobKey)Interrupt all instances of the identified InterruptableJob executing in this Scheduler instance.booleanisClustered()booleanisInStandbyMode()Reports whether theScheduleris paused.booleanisShutdown()Reports whether theSchedulerhas been shutdown.booleanisShuttingDown()booleanisSignalOnSchedulingChange()booleanisStarted()voidnotifyJobListenersToBeExecuted(JobExecutionContext jec)voidnotifyJobListenersWasExecuted(JobExecutionContext jec, JobExecutionException je)voidnotifyJobListenersWasVetoed(JobExecutionContext jec)protected voidnotifyJobStoreJobComplete(OperableTrigger trigger, JobDetail detail, Trigger.CompletedExecutionInstruction instCode)protected voidnotifyJobStoreJobVetoed(OperableTrigger trigger, JobDetail detail, Trigger.CompletedExecutionInstruction instCode)voidnotifySchedulerListenersError(java.lang.String msg, SchedulerException se)voidnotifySchedulerListenersFinalized(Trigger trigger)voidnotifySchedulerListenersInStandbyMode()voidnotifySchedulerListenersJobAdded(JobDetail jobDetail)voidnotifySchedulerListenersJobDeleted(JobKey jobKey)voidnotifySchedulerListenersPausedJob(JobKey key)voidnotifySchedulerListenersPausedJobs(java.lang.String group)voidnotifySchedulerListenersPausedTrigger(TriggerKey triggerKey)voidnotifySchedulerListenersPausedTriggers(java.lang.String group)voidnotifySchedulerListenersResumedJob(JobKey key)voidnotifySchedulerListenersResumedJobs(java.lang.String group)voidnotifySchedulerListenersResumedTrigger(TriggerKey key)voidnotifySchedulerListenersResumedTriggers(java.lang.String group)voidnotifySchedulerListenersScheduled(Trigger trigger)voidnotifySchedulerListenersShutdown()voidnotifySchedulerListenersShuttingdown()voidnotifySchedulerListenersStarted()voidnotifySchedulerListenersStarting()voidnotifySchedulerListenersUnscheduled(TriggerKey triggerKey)protected voidnotifySchedulerThread(long candidateNewNextFireTime)voidnotifyTriggerListenersComplete(JobExecutionContext jec, Trigger.CompletedExecutionInstruction instCode)booleannotifyTriggerListenersFired(JobExecutionContext jec)voidnotifyTriggerListenersMisfired(Trigger trigger)intnumJobsExecuted()voidpauseAll()Pause all triggers - equivalent of callingpauseTriggers(GroupMatcher)with a matcher matching all known groups.voidpauseJob(JobKey jobKey)voidpauseJobs(GroupMatcher<JobKey> groupMatcher)voidpauseTrigger(TriggerKey triggerKey)voidpauseTriggers(GroupMatcher<TriggerKey> matcher)booleanremoveInternalJobListener(java.lang.String name)booleanremoveInternalSchedulerListener(SchedulerListener schedulerListener)booleanremoveinternalTriggerListener(java.lang.String name)booleanremoveNoGCObject(java.lang.Object obj)java.util.DaterescheduleJob(TriggerKey triggerKey, Trigger newTrigger)voidresetTriggerFromErrorState(TriggerKey triggerKey)voidresumeAll()Resume (un-pause) all triggers - equivalent of callingresumeTriggerGroup(group)on every group.voidresumeJob(JobKey jobKey)voidresumeJobs(GroupMatcher<JobKey> matcher)voidresumeTrigger(TriggerKey triggerKey)voidresumeTriggers(GroupMatcher<TriggerKey> matcher)java.util.DaterunningSince()voidscheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace)java.util.DatescheduleJob(JobDetail jobDetail, Trigger trigger)java.util.DatescheduleJob(Trigger trigger)voidscheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace)voidsetJobFactory(JobFactory factory)voidsetSignalOnSchedulingChange(boolean signalOnSchedulingChange)voidshutdown()voidshutdown(boolean waitForJobsToComplete)voidstandby()voidstart()voidstartDelayed(int seconds)booleansupportsPersistence()voidtriggerJob(JobKey jobKey, JobDataMap data)voidtriggerJob(OperableTrigger trig)booleanunscheduleJob(TriggerKey triggerKey)booleanunscheduleJobs(java.util.List<TriggerKey> triggerKeys)voidvalidateState()
+ 
+- 
+- 
+- 
+Constructor Detail- 
+QuartzSchedulerpublic QuartzScheduler(QuartzSchedulerResources resources, long idleWaitTime, @Deprecated long dbRetryInterval) throws SchedulerException Create a QuartzSchedulerwith the given configuration properties.- Throws:
+- SchedulerException
+- See Also:
+- QuartzSchedulerResources
+ 
+ 
+- 
+ - 
+Method Detail- 
+initializepublic void initialize() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+getVersionpublic java.lang.String getVersion() - Specified by:
+- getVersionin interface- RemotableQuartzScheduler
+ 
+ - 
+getVersionMajorpublic static java.lang.String getVersionMajor() 
+ - 
+getVersionMinorpublic static java.lang.String getVersionMinor() 
+ - 
+getVersionIterationpublic static java.lang.String getVersionIteration() 
+ - 
+getSchedulerSignalerpublic SchedulerSignaler getSchedulerSignaler() 
+ - 
+getLogpublic org.slf4j.Logger getLog() 
+ - 
+getSchedulerNamepublic java.lang.String getSchedulerName() Returns the name of the QuartzScheduler.- Specified by:
+- getSchedulerNamein interface- RemotableQuartzScheduler
+ 
+ - 
+getSchedulerInstanceIdpublic java.lang.String getSchedulerInstanceId() Returns the instance Id of the QuartzScheduler.- Specified by:
+- getSchedulerInstanceIdin interface- RemotableQuartzScheduler
+ 
+ - 
+getSchedulerThreadGrouppublic java.lang.ThreadGroup getSchedulerThreadGroup() Returns the name of the thread group for Quartz's main threads. 
+ - 
+addNoGCObjectpublic void addNoGCObject(java.lang.Object obj) 
+ - 
+removeNoGCObjectpublic boolean removeNoGCObject(java.lang.Object obj) 
+ - 
+getSchedulerContextpublic SchedulerContext getSchedulerContext() throws SchedulerException Returns the SchedulerContextof theScheduler.- Specified by:
+- getSchedulerContextin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+isSignalOnSchedulingChangepublic boolean isSignalOnSchedulingChange() 
+ - 
+setSignalOnSchedulingChangepublic void setSignalOnSchedulingChange(boolean signalOnSchedulingChange) 
+ - 
+startpublic void start() throws SchedulerExceptionStarts the QuartzScheduler's threads that fireTriggersAll Triggers- Specified by:
+- startin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+startDelayedpublic void startDelayed(int seconds) throws SchedulerException- Specified by:
+- startDelayedin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+standbypublic void standby() Temporarily halts the QuartzScheduler's firing ofTriggersThe scheduler is not destroyed, and can be re-started at any time. - Specified by:
+- standbyin interface- RemotableQuartzScheduler
+ 
+ - 
+isInStandbyModepublic boolean isInStandbyMode() Reports whether the Scheduleris paused.- Specified by:
+- isInStandbyModein interface- RemotableQuartzScheduler
+ 
+ - 
+runningSincepublic java.util.Date runningSince() - Specified by:
+- runningSincein interface- RemotableQuartzScheduler
+ 
+ - 
+numJobsExecutedpublic int numJobsExecuted() - Specified by:
+- numJobsExecutedin interface- RemotableQuartzScheduler
+ 
+ - 
+getJobStoreClasspublic java.lang.Class<?> getJobStoreClass() - Specified by:
+- getJobStoreClassin interface- RemotableQuartzScheduler
+ 
+ - 
+supportsPersistencepublic boolean supportsPersistence() - Specified by:
+- supportsPersistencein interface- RemotableQuartzScheduler
+ 
+ - 
+isClusteredpublic boolean isClustered() - Specified by:
+- isClusteredin interface- RemotableQuartzScheduler
+ 
+ - 
+getThreadPoolClasspublic java.lang.Class<?> getThreadPoolClass() - Specified by:
+- getThreadPoolClassin interface- RemotableQuartzScheduler
+ 
+ - 
+getThreadPoolSizepublic int getThreadPoolSize() - Specified by:
+- getThreadPoolSizein interface- RemotableQuartzScheduler
+ 
+ - 
+shutdownpublic void shutdown() Halts the QuartzScheduler's firing ofTriggersshutdown(false).The scheduler cannot be re-started. - Specified by:
+- shutdownin interface- RemotableQuartzScheduler
+ 
+ - 
+shutdownpublic void shutdown(boolean waitForJobsToComplete) Halts the QuartzScheduler's firing ofTriggersThe scheduler cannot be re-started. - Specified by:
+- shutdownin interface- RemotableQuartzScheduler
+- Parameters:
+- waitForJobsToComplete- if- truethe scheduler will not allow this method to return until all currently executing jobs have completed.
+ 
+ - 
+isShutdownpublic boolean isShutdown() Reports whether the Schedulerhas been shutdown.- Specified by:
+- isShutdownin interface- RemotableQuartzScheduler
+ 
+ - 
+isShuttingDownpublic boolean isShuttingDown() 
+ - 
+isStartedpublic boolean isStarted() 
+ - 
+validateStatepublic void validateState() throws SchedulerException- Throws:
+- SchedulerException
+ 
+ - 
+getCurrentlyExecutingJobspublic java.util.List<JobExecutionContext> getCurrentlyExecutingJobs() Return a list of JobExecutionContextobjects that represent all currently executing Jobs in this Scheduler instance.This method is not cluster aware. That is, it will only return Jobs currently executing in this Scheduler instance, not across the entire cluster. Note that the list returned is an 'instantaneous' snap-shot, and that as soon as it's returned, the true list of executing jobs may be different. - Specified by:
+- getCurrentlyExecutingJobsin interface- RemotableQuartzScheduler
+ 
+ - 
+scheduleJobpublic java.util.Date scheduleJob(JobDetail jobDetail, Trigger trigger) throws SchedulerException Add the JobJobDetailTriggerIf the given Trigger does not reference any Job, then it will be set to reference the Job passed with it into this method.- Specified by:
+- scheduleJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException- if the Job or Trigger cannot be added to the Scheduler, or there is an internal Scheduler error.
+ 
+ - 
+scheduleJobpublic java.util.Date scheduleJob(Trigger trigger) throws SchedulerException - Specified by:
+- scheduleJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException- if the indicated Job does not exist, or the Trigger cannot be added to the Scheduler, or there is an internal Scheduler error.
+ 
+ - 
+addJobpublic void addJob(JobDetail jobDetail, boolean replace) throws SchedulerException Add the given Jobto the Scheduler - with no associatedTrigger. TheJobwill be 'dormant' until it is scheduled with aTrigger, orScheduler.triggerJob()is called for it.The Jobmust by definition be 'durable', if it is not, SchedulerException will be thrown.- Specified by:
+- addJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or if the Job is not durable, or a Job with the same name already exists, and- replaceis- false.
+ 
+ - 
+addJobpublic void addJob(JobDetail jobDetail, boolean replace, boolean storeNonDurableWhileAwaitingScheduling) throws SchedulerException - Specified by:
+- addJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+deleteJobpublic boolean deleteJob(JobKey jobKey) throws SchedulerException Delete the identified Jobfrom the Scheduler - and any associatedTriggers.- Specified by:
+- deleteJobin interface- RemotableQuartzScheduler
+- Returns:
+- true if the Job was found and deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error.
+ 
+ - 
+deleteJobspublic boolean deleteJobs(java.util.List<JobKey> jobKeys) throws SchedulerException - Specified by:
+- deleteJobsin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+scheduleJobspublic void scheduleJobs(java.util.Map<JobDetail,java.util.Set<? extends Trigger>> triggersAndJobs, boolean replace) throws SchedulerException - Specified by:
+- scheduleJobsin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+scheduleJobpublic void scheduleJob(JobDetail jobDetail, java.util.Set<? extends Trigger> triggersForJob, boolean replace) throws SchedulerException - Specified by:
+- scheduleJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+unscheduleJobspublic boolean unscheduleJobs(java.util.List<TriggerKey> triggerKeys) throws SchedulerException - Specified by:
+- unscheduleJobsin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+unscheduleJobpublic boolean unscheduleJob(TriggerKey triggerKey) throws SchedulerException - Specified by:
+- unscheduleJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+rescheduleJobpublic java.util.Date rescheduleJob(TriggerKey triggerKey, Trigger newTrigger) throws SchedulerException Remove (delete) the Trigger- Specified by:
+- rescheduleJobin interface- RemotableQuartzScheduler
+- Parameters:
+- newTrigger- The new- Triggerto be stored.
+- Returns:
+- nullif a- Triggerwith the given name and group was not found and removed from the store, otherwise the first fire time of the newly scheduled trigger.
+- Throws:
+- SchedulerException
+ 
+ - 
+triggerJobpublic void triggerJob(JobKey jobKey, JobDataMap data) throws SchedulerException - Specified by:
+- triggerJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+triggerJobpublic void triggerJob(OperableTrigger trig) throws SchedulerException - Specified by:
+- triggerJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseTriggerpublic void pauseTrigger(TriggerKey triggerKey) throws SchedulerException - Specified by:
+- pauseTriggerin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseTriggerspublic void pauseTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException - Specified by:
+- pauseTriggersin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseJobpublic void pauseJob(JobKey jobKey) throws SchedulerException - Specified by:
+- pauseJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseJobspublic void pauseJobs(GroupMatcher<JobKey> groupMatcher) throws SchedulerException - Specified by:
+- pauseJobsin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+resumeTriggerpublic void resumeTrigger(TriggerKey triggerKey) throws SchedulerException Resume (un-pause) the TriggerIf the Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeTriggerin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+resumeTriggerspublic void resumeTriggers(GroupMatcher<TriggerKey> matcher) throws SchedulerException Resume (un-pause) all of the TriggersIf any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeTriggersin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getPausedTriggerGroupspublic java.util.Set<java.lang.String> getPausedTriggerGroups() throws SchedulerException- Specified by:
+- getPausedTriggerGroupsin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+resumeJobpublic void resumeJob(JobKey jobKey) throws SchedulerException Resume (un-pause) the JobDetailIf any of the Job'sTriggers missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+resumeJobspublic void resumeJobs(GroupMatcher<JobKey> matcher) throws SchedulerException Resume (un-pause) all of the JobDetailsIf any of the Jobs hadTriggers that missed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeJobsin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+pauseAllpublic void pauseAll() throws SchedulerExceptionPause all triggers - equivalent of calling pauseTriggers(GroupMatcher)with a matcher matching all known groups.When resumeAll()is called (to un-pause), trigger misfire instructions WILL be applied.- Specified by:
+- pauseAllin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+- See Also:
+- resumeAll(),- pauseTriggers(org.quartz.impl.matchers.GroupMatcher),- standby()
+ 
+ - 
+resumeAllpublic void resumeAll() throws SchedulerExceptionResume (un-pause) all triggers - equivalent of calling resumeTriggerGroup(group)on every group.If any Triggermissed one or more fire-times, then theTrigger's misfire instruction will be applied.- Specified by:
+- resumeAllin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+- See Also:
+- pauseAll()
+ 
+ - 
+getJobGroupNamespublic java.util.List<java.lang.String> getJobGroupNames() throws SchedulerException- Specified by:
+- getJobGroupNamesin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getJobKeyspublic java.util.Set<JobKey> getJobKeys(GroupMatcher<JobKey> matcher) throws SchedulerException - Specified by:
+- getJobKeysin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggersOfJobpublic java.util.List<? extends Trigger> getTriggersOfJob(JobKey jobKey) throws SchedulerException - Specified by:
+- getTriggersOfJobin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerGroupNamespublic java.util.List<java.lang.String> getTriggerGroupNames() throws SchedulerException- Specified by:
+- getTriggerGroupNamesin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerKeyspublic java.util.Set<TriggerKey> getTriggerKeys(GroupMatcher<TriggerKey> matcher) throws SchedulerException - Specified by:
+- getTriggerKeysin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getJobDetailpublic JobDetail getJobDetail(JobKey jobKey) throws SchedulerException - Specified by:
+- getJobDetailin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerpublic Trigger getTrigger(TriggerKey triggerKey) throws SchedulerException - Specified by:
+- getTriggerin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+checkExistspublic boolean checkExists(JobKey jobKey) throws SchedulerException - Specified by:
+- checkExistsin interface- RemotableQuartzScheduler
+- Parameters:
+- jobKey- the identifier to check for
+- Returns:
+- true if a Job exists with the given identifier
+- Throws:
+- SchedulerException
+ 
+ - 
+checkExistspublic boolean checkExists(TriggerKey triggerKey) throws SchedulerException - Specified by:
+- checkExistsin interface- RemotableQuartzScheduler
+- Parameters:
+- triggerKey- the identifier to check for
+- Returns:
+- true if a Trigger exists with the given identifier
+- Throws:
+- SchedulerException
+ 
+ - 
+clearpublic void clear() throws SchedulerException- Specified by:
+- clearin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getTriggerStatepublic Trigger.TriggerState getTriggerState(TriggerKey triggerKey) throws SchedulerException - Specified by:
+- getTriggerStatein interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+- See Also:
+- Trigger.TriggerState
+ 
+ - 
+resetTriggerFromErrorStatepublic void resetTriggerFromErrorState(TriggerKey triggerKey) throws SchedulerException - Specified by:
+- resetTriggerFromErrorStatein interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+addCalendarpublic void addCalendar(java.lang.String calName, Calendar calendar, boolean replace, boolean updateTriggers) throws SchedulerExceptionAdd (register) the given Calendarto the Scheduler.- Specified by:
+- addCalendarin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException- if there is an internal Scheduler error, or a Calendar with the same name already exists, and- replaceis- false.
+ 
+ - 
+deleteCalendarpublic boolean deleteCalendar(java.lang.String calName) throws SchedulerExceptionDelete the identified Calendarfrom the Scheduler.- Specified by:
+- deleteCalendarin interface- RemotableQuartzScheduler
+- Returns:
+- true if the Calendar was found and deleted.
+- Throws:
+- SchedulerException- if there is an internal Scheduler error.
+ 
+ - 
+getCalendarpublic Calendar getCalendar(java.lang.String calName) throws SchedulerException - Specified by:
+- getCalendarin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getCalendarNamespublic java.util.List<java.lang.String> getCalendarNames() throws SchedulerException- Specified by:
+- getCalendarNamesin interface- RemotableQuartzScheduler
+- Throws:
+- SchedulerException
+ 
+ - 
+getListenerManagerpublic ListenerManager getListenerManager() 
+ - 
+addInternalJobListenerpublic void addInternalJobListener(JobListener jobListener) 
+ - 
+removeInternalJobListenerpublic boolean removeInternalJobListener(java.lang.String name) - Returns:
+- true if the identified listener was found in the list, and removed.
+ 
+ - 
+getInternalJobListenerspublic java.util.List<JobListener> getInternalJobListeners() 
+ - 
+getInternalJobListenerpublic JobListener getInternalJobListener(java.lang.String name) 
+ - 
+addInternalTriggerListenerpublic void addInternalTriggerListener(TriggerListener triggerListener) 
+ - 
+removeinternalTriggerListenerpublic boolean removeinternalTriggerListener(java.lang.String name) - Returns:
+- true if the identified listener was found in the list, and removed.
+ 
+ - 
+getInternalTriggerListenerspublic java.util.List<TriggerListener> getInternalTriggerListeners() 
+ - 
+getInternalTriggerListenerpublic TriggerListener getInternalTriggerListener(java.lang.String name) 
+ - 
+addInternalSchedulerListenerpublic void addInternalSchedulerListener(SchedulerListener schedulerListener) 
+ - 
+removeInternalSchedulerListenerpublic boolean removeInternalSchedulerListener(SchedulerListener schedulerListener) - Returns:
+- true if the identified listener was found in the list, and removed.
+ 
+ - 
+getInternalSchedulerListenerspublic java.util.List<SchedulerListener> getInternalSchedulerListeners() 
+ - 
+notifyJobStoreJobCompleteprotected void notifyJobStoreJobComplete(OperableTrigger trigger, JobDetail detail, Trigger.CompletedExecutionInstruction instCode) 
+ - 
+notifyJobStoreJobVetoedprotected void notifyJobStoreJobVetoed(OperableTrigger trigger, JobDetail detail, Trigger.CompletedExecutionInstruction instCode) 
+ - 
+notifySchedulerThreadprotected void notifySchedulerThread(long candidateNewNextFireTime) 
+ - 
+notifyTriggerListenersFiredpublic boolean notifyTriggerListenersFired(JobExecutionContext jec) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+notifyTriggerListenersMisfiredpublic void notifyTriggerListenersMisfired(Trigger trigger) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+notifyTriggerListenersCompletepublic void notifyTriggerListenersComplete(JobExecutionContext jec, Trigger.CompletedExecutionInstruction instCode) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+notifyJobListenersToBeExecutedpublic void notifyJobListenersToBeExecuted(JobExecutionContext jec) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+notifyJobListenersWasVetoedpublic void notifyJobListenersWasVetoed(JobExecutionContext jec) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+notifyJobListenersWasExecutedpublic void notifyJobListenersWasExecuted(JobExecutionContext jec, JobExecutionException je) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+notifySchedulerListenersErrorpublic void notifySchedulerListenersError(java.lang.String msg, SchedulerException se)
+ - 
+notifySchedulerListenersScheduledpublic void notifySchedulerListenersScheduled(Trigger trigger) 
+ - 
+notifySchedulerListenersUnscheduledpublic void notifySchedulerListenersUnscheduled(TriggerKey triggerKey) 
+ - 
+notifySchedulerListenersFinalizedpublic void notifySchedulerListenersFinalized(Trigger trigger) 
+ - 
+notifySchedulerListenersPausedTriggerpublic void notifySchedulerListenersPausedTrigger(TriggerKey triggerKey) 
+ - 
+notifySchedulerListenersPausedTriggerspublic void notifySchedulerListenersPausedTriggers(java.lang.String group) 
+ - 
+notifySchedulerListenersResumedTriggerpublic void notifySchedulerListenersResumedTrigger(TriggerKey key) 
+ - 
+notifySchedulerListenersResumedTriggerspublic void notifySchedulerListenersResumedTriggers(java.lang.String group) 
+ - 
+notifySchedulerListenersPausedJobpublic void notifySchedulerListenersPausedJob(JobKey key) 
+ - 
+notifySchedulerListenersPausedJobspublic void notifySchedulerListenersPausedJobs(java.lang.String group) 
+ - 
+notifySchedulerListenersResumedJobpublic void notifySchedulerListenersResumedJob(JobKey key) 
+ - 
+notifySchedulerListenersResumedJobspublic void notifySchedulerListenersResumedJobs(java.lang.String group) 
+ - 
+notifySchedulerListenersInStandbyModepublic void notifySchedulerListenersInStandbyMode() 
+ - 
+notifySchedulerListenersStartedpublic void notifySchedulerListenersStarted() 
+ - 
+notifySchedulerListenersStartingpublic void notifySchedulerListenersStarting() 
+ - 
+notifySchedulerListenersShutdownpublic void notifySchedulerListenersShutdown() 
+ - 
+notifySchedulerListenersShuttingdownpublic void notifySchedulerListenersShuttingdown() 
+ - 
+notifySchedulerListenersJobAddedpublic void notifySchedulerListenersJobAdded(JobDetail jobDetail) 
+ - 
+notifySchedulerListenersJobDeletedpublic void notifySchedulerListenersJobDeleted(JobKey jobKey) 
+ - 
+setJobFactorypublic void setJobFactory(JobFactory factory) throws SchedulerException - Throws:
+- SchedulerException
+ 
+ - 
+getJobFactorypublic JobFactory getJobFactory() 
+ - 
+interruptpublic boolean interrupt(JobKey jobKey) throws UnableToInterruptJobException Interrupt all instances of the identified InterruptableJob executing in this Scheduler instance.This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster. - Specified by:
+- interruptin interface- RemotableQuartzScheduler
+- Throws:
+- UnableToInterruptJobException
+- See Also:
+- RemotableQuartzScheduler.interrupt(JobKey)
+ 
+ - 
+interruptpublic boolean interrupt(java.lang.String fireInstanceId) throws UnableToInterruptJobExceptionInterrupt the identified InterruptableJob executing in this Scheduler instance.This method is not cluster aware. That is, it will only interrupt instances of the identified InterruptableJob currently executing in this Scheduler instance, not across the entire cluster. - Specified by:
+- interruptin interface- RemotableQuartzScheduler
+- Throws:
+- UnableToInterruptJobException
+- See Also:
+- RemotableQuartzScheduler.interrupt(JobKey)
+ 
+ 
+- 
+ 
+-

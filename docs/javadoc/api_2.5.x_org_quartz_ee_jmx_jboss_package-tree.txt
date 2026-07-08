@@ -1,0 +1,24 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/ee/jmx/jboss/package-tree.html
+TÍTULO: org.quartz.ee.jmx.jboss Class Hierarchy (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Class Hierarchy
+- java.lang.Object
+- org.jboss.mx.util.JBossNotificationBroadcasterSupport (implements javax.management.NotificationEmitter)
+- org.jboss.system.ServiceMBeanSupport (implements javax.management.MBeanRegistration, org.jboss.system.ServiceMBean)
+- org.quartz.ee.jmx.jboss.QuartzService (implements org.quartz.ee.jmx.jboss.QuartzServiceMBean)
+ 
+ 
+- org.jboss.system.ServiceMBeanSupport (implements javax.management.MBeanRegistration, org.jboss.system.ServiceMBean)
+- org.quartz.impl.RemoteMBeanScheduler (implements org.quartz.Scheduler)
+- org.quartz.ee.jmx.jboss.JBoss4RMIRemoteMBeanScheduler
+ 
+ 
+- org.jboss.mx.util.JBossNotificationBroadcasterSupport (implements javax.management.NotificationEmitter)
+Interface Hierarchy
+- org.jboss.system.Service
+- org.jboss.system.ServiceMBean
+- org.quartz.ee.jmx.jboss.QuartzServiceMBean
+ 
+ 
+- org.jboss.system.ServiceMBean

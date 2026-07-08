@@ -1,0 +1,63 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/sampled/SampledCounterConfig.html
+TÍTULO: SampledCounterConfig (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.utils.counter.CounterConfig
+- 
+- org.quartz.utils.counter.sampled.SampledCounterConfig
+ 
+ 
+- 
+- Direct Known Subclasses:
+- SampledRateCounterConfig
+ 
+ public class SampledCounterConfig extends CounterConfig - Since:
+- 1.7
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SampledCounterConfig(int intervalSecs, int historySize, boolean isResetOnSample, long initialValue)Make a new timed counter config (duh)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description CountercreateCounter()Creates and returns a Counter based on the initial valueintgetHistorySize()Returns the history sizeintgetIntervalSecs()Returns the interval time (seconds)booleanisResetOnSample()Returns true if counters created from this config will reset on each sample- 
+Methods inherited from class org.quartz.utils.counter.CounterConfiggetInitialValue
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+SampledCounterConfigpublic SampledCounterConfig(int intervalSecs, int historySize, boolean isResetOnSample, long initialValue)Make a new timed counter config (duh)- Parameters:
+- intervalSecs- the interval (in seconds) between sampling
+- historySize- number of counter samples that will be retained in memory
+- isResetOnSample- true if the counter should be reset to 0 upon each sample
+ 
+ 
+- 
+ - 
+Method Detail- 
+getHistorySizepublic int getHistorySize() Returns the history size- Returns:
+- The history size
+ 
+ - 
+getIntervalSecspublic int getIntervalSecs() Returns the interval time (seconds)- Returns:
+- Interval of the sampling thread in seconds
+ 
+ - 
+isResetOnSamplepublic boolean isResetOnSample() Returns true if counters created from this config will reset on each sample- Returns:
+- true if values are reset to the initial value after each sample
+ 
+ - 
+createCounterpublic Counter createCounter() Creates and returns a Counter based on the initial value- Overrides:
+- createCounterin class- CounterConfig
+- Returns:
+- The counter created by this config
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,86 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/core/SampledStatisticsImpl.html
+TÍTULO: SampledStatisticsImpl (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.listeners.SchedulerListenerSupport
+- 
+- org.quartz.core.SampledStatisticsImpl
+ 
+ 
+- 
+- All Implemented Interfaces:
+- SampledStatistics,- JobListener,- SchedulerListener
+ 
+ public class SampledStatisticsImpl extends SchedulerListenerSupport implements SampledStatistics, JobListener, SchedulerListener 
+- 
+- 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description voidclearStatistics()Clears the collected statistics.longgetJobsCompletedMostRecentSample()longgetJobsExecutingMostRecentSample()longgetJobsScheduledMostRecentSample()java.lang.StringgetName()Get the name of theJobListener.voidjobAdded(JobDetail jobDetail)voidjobDeleted(java.lang.String jobName, java.lang.String groupName)voidjobExecutionVetoed(JobExecutionContext context)voidjobScheduled(Trigger trigger)voidjobToBeExecuted(JobExecutionContext context)voidjobWasExecuted(JobExecutionContext context, JobExecutionException jobException)voidshutdown()- 
+Methods inherited from class org.quartz.listeners.SchedulerListenerSupportgetLog, jobDeleted, jobPaused, jobResumed, jobsPaused, jobsResumed, jobUnscheduled, schedulerError, schedulerInStandbyMode, schedulerShutdown, schedulerShuttingdown, schedulerStarted, schedulerStarting, schedulingDataCleared, triggerFinalized, triggerPaused, triggerResumed, triggersPaused, triggersResumed
+ - 
+Methods inherited from class java.lang.Objectclone, equals, finalize, getClass, hashCode, notify, notifyAll, toString, wait, wait, wait
+ - 
+Methods inherited from interface org.quartz.SchedulerListenerjobDeleted, jobPaused, jobResumed, jobsPaused, jobsResumed, jobUnscheduled, schedulerError, schedulerInStandbyMode, schedulerShutdown, schedulerShuttingdown, schedulerStarted, schedulerStarting, schedulingDataCleared, triggerFinalized, triggerPaused, triggerResumed, triggersPaused, triggersResumed
+ 
+- 
+ 
+- 
+- 
+- 
+Method Detail- 
+shutdownpublic void shutdown() - Specified by:
+- shutdownin interface- SampledStatistics
+ 
+ - 
+clearStatisticspublic void clearStatistics() Clears the collected statistics. Resets all counters to zero
+ - 
+getJobsCompletedMostRecentSamplepublic long getJobsCompletedMostRecentSample() - Specified by:
+- getJobsCompletedMostRecentSamplein interface- SampledStatistics
+ 
+ - 
+getJobsExecutingMostRecentSamplepublic long getJobsExecutingMostRecentSample() - Specified by:
+- getJobsExecutingMostRecentSamplein interface- SampledStatistics
+ 
+ - 
+getJobsScheduledMostRecentSamplepublic long getJobsScheduledMostRecentSample() - Specified by:
+- getJobsScheduledMostRecentSamplein interface- SampledStatistics
+ 
+ - 
+getNamepublic java.lang.String getName() Get the name of the JobListener.- Specified by:
+- getNamein interface- JobListener
+ 
+ - 
+jobScheduledpublic void jobScheduled(Trigger trigger) - Specified by:
+- jobScheduledin interface- SchedulerListener
+- Overrides:
+- jobScheduledin class- SchedulerListenerSupport
+ 
+ - 
+jobExecutionVetoedpublic void jobExecutionVetoed(JobExecutionContext context) Called by the SchedulerJobDetailTriggerTriggerListener- Specified by:
+- jobExecutionVetoedin interface- JobListener
+- See Also:
+- JobListener.jobToBeExecuted(JobExecutionContext)
+ 
+ - 
+jobToBeExecutedpublic void jobToBeExecuted(JobExecutionContext context) Called by the SchedulerJobDetailTriggerThis method will not be invoked if the execution of the Job was vetoed by a TriggerListener- Specified by:
+- jobToBeExecutedin interface- JobListener
+- See Also:
+- JobListener.jobExecutionVetoed(JobExecutionContext)
+ 
+ - 
+jobWasExecutedpublic void jobWasExecuted(JobExecutionContext context, JobExecutionException jobException) Called by the SchedulerJobDetailTrigger'striggered(xx)method has been called.- Specified by:
+- jobWasExecutedin interface- JobListener
+ 
+ - 
+jobAddedpublic void jobAdded(JobDetail jobDetail) - Specified by:
+- jobAddedin interface- SchedulerListener
+- Overrides:
+- jobAddedin class- SchedulerListenerSupport
+ 
+ - 
+jobDeletedpublic void jobDeleted(java.lang.String jobName, java.lang.String groupName)
+ 
+- 
+ 
+-

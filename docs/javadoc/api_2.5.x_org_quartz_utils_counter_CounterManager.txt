@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/utils/counter/CounterManager.html
+TÍTULO: CounterManager (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- 
+- All Known Implementing Classes:
+- CounterManagerImpl
+ 
+ public interface CounterManagerA Counter Manager that accepts a config to create counters. Creates counter's based onCounterConfig. This manages the lifecycle of a counter- Since:
+- 1.8
+- Author:
+- Abhishek Sanoujam
+ 
+- 
+- 
+Method SummaryAll Methods Instance Methods Abstract Methods Modifier and Type Method Description CountercreateCounter(CounterConfig config)Creates a Counter based on tha passed configvoidshutdown(boolean killTimer)Shuts down this counter managervoidshutdownCounter(Counter counter)Shuts down the counter
+ 
+- 
+- 
+- 
+Method Detail- 
+createCounterCounter createCounter(CounterConfig config) Creates a Counter based on tha passed config- Parameters:
+- config-
+- Returns:
+- The counter created and managed by this CounterManager
+ 
+ - 
+shutdownvoid shutdown(boolean killTimer) Shuts down this counter manager
+ - 
+shutdownCountervoid shutdownCounter(Counter counter) Shuts down the counter- Parameters:
+- counter-
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,7 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/listeners/package-summary.html
+TÍTULO: org.quartz.listeners (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.listeners
+- 
+Class Summary Class Description BroadcastJobListener Holds a List of references to JobListener instances and broadcasts all events to them (in order).BroadcastSchedulerListener Holds a List of references to SchedulerListener instances and broadcasts all events to them (in order).BroadcastTriggerListener Holds a List of references to TriggerListener instances and broadcasts all events to them (in order).JobChainingJobListener Keeps a collection of mappings of which Job to trigger after the completion of a given job.JobListenerSupport SchedulerListenerSupport TriggerListenerSupport

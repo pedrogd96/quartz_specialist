@@ -1,0 +1,105 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/plugins/history/LoggingTriggerHistoryPlugin.html
+TÍTULO: LoggingTriggerHistoryPlugin (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.plugins.history.LoggingTriggerHistoryPlugin
+ 
+- 
+- All Implemented Interfaces:
+- SchedulerPlugin,- TriggerListener
+ 
+ public class LoggingTriggerHistoryPlugin extends java.lang.Object implements SchedulerPlugin, TriggerListener Logs a history of all trigger firings via slf4j.The logged message is customizable by setting one of the following message properties to a String that conforms to the syntax of java.util.MessageFormat.TriggerFiredMessage - available message data are: List of available data for messages. Element Data Type Description 0 String The Trigger's Name. 1 String The Trigger's Group. 2 Date The scheduled fire time. 3 Date The next scheduled fire time. 4 Date The actual fire time. 5 String The Job's name. 6 String The Job's group. 7 Integer The re-fire count from the JobExecutionContext. The default message text is "Trigger {1}.{0} fired job {6}.{5} at: {4, date, HH:mm:ss MM/dd/yyyy}" TriggerMisfiredMessage - available message data are: List of available data for messages. Element Data Type Description 0 String The Trigger's Name. 1 String The Trigger's Group. 2 Date The scheduled fire time. 3 Date The next scheduled fire time. 4 Date The actual fire time. (the time the misfire was detected/handled) 5 String The Job's name. 6 String The Job's group. The default message text is "Trigger {1}.{0} misfired job {6}.{5} at: {4, date, HH:mm:ss MM/dd/yyyy}. Should have fired at: {3, date, HH:mm:ss MM/dd/yyyy}" TriggerCompleteMessage - available message data are: List of available data for messages. Element Data Type Description 0 String The Trigger's Name. 1 String The Trigger's Group. 2 Date The scheduled fire time. 3 Date The next scheduled fire time. 4 Date The job completion time. 5 String The Job's name. 6 String The Job's group. 7 Integer The re-fire count from the JobExecutionContext. 8 Integer The trigger's resulting instruction code. 9 String A human-readable translation of the trigger's resulting instruction code. The default message text is "Trigger {1}.{0} completed firing job {6}.{5} at {4, date, HH:mm:ss MM/dd/yyyy} with resulting trigger instruction code: {9}" - Author:
+- James House
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description LoggingTriggerHistoryPlugin()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description protected org.slf4j.LoggergetLog()java.lang.StringgetName()Get the name of theTriggerListener.java.lang.StringgetTriggerCompleteMessage()Get the message that is printed upon the completion of a trigger's firing.java.lang.StringgetTriggerFiredMessage()Get the message that is printed upon a trigger's firing.java.lang.StringgetTriggerMisfiredMessage()Get the message that is printed upon a trigger's mis-firing.voidinitialize(java.lang.String pname, Scheduler scheduler, ClassLoadHelper classLoadHelper)Called during creation of theSchedulerin order to give theSchedulerPlugina chance to initialize.voidsetTriggerCompleteMessage(java.lang.String triggerCompleteMessage)Set the message that is printed upon the completion of a trigger's firing.voidsetTriggerFiredMessage(java.lang.String triggerFiredMessage)Set the message that is printed upon a trigger's firing.voidsetTriggerMisfiredMessage(java.lang.String triggerMisfiredMessage)Set the message that is printed upon a trigger's firing.voidshutdown()Called in order to inform theSchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.voidstart()Called when the associatedScheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.voidtriggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode)voidtriggerFired(Trigger trigger, JobExecutionContext context)voidtriggerMisfired(Trigger trigger)booleanvetoJobExecution(Trigger trigger, JobExecutionContext context)
+ 
+- 
+- 
+- 
+Method Detail- 
+getLogprotected org.slf4j.Logger getLog() 
+ - 
+getTriggerCompleteMessagepublic java.lang.String getTriggerCompleteMessage() Get the message that is printed upon the completion of a trigger's firing.- Returns:
+- String
+ 
+ - 
+getTriggerFiredMessagepublic java.lang.String getTriggerFiredMessage() Get the message that is printed upon a trigger's firing.- Returns:
+- String
+ 
+ - 
+getTriggerMisfiredMessagepublic java.lang.String getTriggerMisfiredMessage() Get the message that is printed upon a trigger's mis-firing.- Returns:
+- String
+ 
+ - 
+setTriggerCompleteMessagepublic void setTriggerCompleteMessage(java.lang.String triggerCompleteMessage) Set the message that is printed upon the completion of a trigger's firing.- Parameters:
+- triggerCompleteMessage- String in java.text.MessageFormat syntax.
+ 
+ - 
+setTriggerFiredMessagepublic void setTriggerFiredMessage(java.lang.String triggerFiredMessage) Set the message that is printed upon a trigger's firing.- Parameters:
+- triggerFiredMessage- String in java.text.MessageFormat syntax.
+ 
+ - 
+setTriggerMisfiredMessagepublic void setTriggerMisfiredMessage(java.lang.String triggerMisfiredMessage) Set the message that is printed upon a trigger's firing.- Parameters:
+- triggerMisfiredMessage- String in java.text.MessageFormat syntax.
+ 
+ - 
+initializepublic void initialize(java.lang.String pname, Scheduler scheduler, ClassLoadHelper classLoadHelper) throws SchedulerExceptionCalled during creation of theSchedulerin order to give theSchedulerPlugina chance to initialize.- Specified by:
+- initializein interface- SchedulerPlugin
+- Parameters:
+- pname- The name by which the plugin is identified.
+- scheduler- The scheduler to which the plugin is registered.
+- classLoadHelper- The classLoadHelper the- SchedulerFactoryis actually using
+- Throws:
+- SchedulerConfigException- if there is an error initializing.
+- SchedulerException
+ 
+ - 
+startpublic void start() Called when the associated Scheduleris started, in order to let the plug-in know it can now make calls into the scheduler if it needs to.- Specified by:
+- startin interface- SchedulerPlugin
+ 
+ - 
+shutdownpublic void shutdown() Called in order to inform theSchedulerPluginthat it should free up all of it's resources because the scheduler is shutting down.- Specified by:
+- shutdownin interface- SchedulerPlugin
+ 
+ - 
+getNamepublic java.lang.String getName() Get the name of the TriggerListener.- Specified by:
+- getNamein interface- TriggerListener
+ 
+ - 
+triggerFiredpublic void triggerFired(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailIt is called before the vetoJobExecution(..)method of this interface.- Specified by:
+- triggerFiredin interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ - 
+triggerMisfiredpublic void triggerMisfired(Trigger trigger) Called by the SchedulerTriggerConsideration should be given to how much time is spent in this method, as it will affect all triggers that are misfiring. If you have lots of triggers misfiring at once, it could be an issue it this method does a lot. - Specified by:
+- triggerMisfiredin interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat has misfired.
+ 
+ - 
+triggerCompletepublic void triggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode) Called by the SchedulerTriggerJobDetailtriggered(xx)method has been called.- Specified by:
+- triggerCompletein interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat was fired.
+- context- The- JobExecutionContextthat was passed to the- Job's- execute(xx)method.
+- triggerInstructionCode- the result of the call on the- Trigger's- triggered(xx)method.
+ 
+ - 
+vetoJobExecutionpublic boolean vetoJobExecution(Trigger trigger, JobExecutionContext context) Called by the SchedulerTriggerJobDetailtrue), the job's execute method will not be called.It is called after the triggerFired(..)method of this interface.- Specified by:
+- vetoJobExecutionin interface- TriggerListener
+- Parameters:
+- trigger- The- Triggerthat has fired.
+- context- The- JobExecutionContextthat will be passed to the- Job's- execute(xx)method.
+ 
+ 
+- 
+ 
+-

@@ -1,0 +1,9 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/management/package-summary.html
+TÍTULO: org.quartz.management (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+Package org.quartz.management
+- 
+Interface Summary Interface Description ManagementServer Interface implemented by management servers.
+- 
+Class Summary Class Description ManagementRESTServiceConfiguration Configuration class of management REST services.

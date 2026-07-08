@@ -1,0 +1,36 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/simpl/SimpleInstanceIdGenerator.html
+TÍTULO: SimpleInstanceIdGenerator (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.simpl.SimpleInstanceIdGenerator
+ 
+- 
+- All Implemented Interfaces:
+- InstanceIdGenerator
+ 
+ public class SimpleInstanceIdGenerator extends java.lang.Object implements InstanceIdGenerator The default InstanceIdGenerator used by Quartz when instance id is to be automatically generated. Instance id is of the form HOSTNAME + CURRENT_TIME.- See Also:
+- InstanceIdGenerator,- HostnameInstanceIdGenerator
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SimpleInstanceIdGenerator()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.StringgenerateInstanceId()Generate the instance id for aScheduler
+ 
+- 
+- 
+- 
+Method Detail- 
+generateInstanceIdpublic java.lang.String generateInstanceId() throws SchedulerExceptionGenerate the instance id for aScheduler- Specified by:
+- generateInstanceIdin interface- InstanceIdGenerator
+- Returns:
+- The clusterwide unique instance id.
+- Throws:
+- SchedulerException
+ 
+ 
+- 
+ 
+-

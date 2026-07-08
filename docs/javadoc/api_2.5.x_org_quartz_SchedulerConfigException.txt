@@ -1,0 +1,46 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/SchedulerConfigException.html
+TÍTULO: SchedulerConfigException (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- java.lang.Throwable
+- 
+- java.lang.Exception
+- 
+- org.quartz.SchedulerException
+- 
+- org.quartz.SchedulerConfigException
+ 
+ 
+ 
+ 
+- 
+- All Implemented Interfaces:
+- java.io.Serializable
+ 
+ public class SchedulerConfigException extends SchedulerException An exception that is thrown to indicate that there is a misconfiguration of theSchedulerFactory- or one of the components it configures.- Author:
+- James House
+- See Also:
+- Serialized Form
+ 
+- 
+- 
+Constructor SummaryConstructors Constructor Description SchedulerConfigException(java.lang.String msg)Create aJobPersistenceExceptionwith the given message.SchedulerConfigException(java.lang.String msg, java.lang.Throwable cause)Create aJobPersistenceExceptionwith the given message and cause.
+ - 
+Method Summary- 
+Methods inherited from class org.quartz.SchedulerExceptiongetUnderlyingException, toString
+ 
+- 
+ 
+- 
+- 
+- 
+Constructor Detail- 
+SchedulerConfigExceptionpublic SchedulerConfigException(java.lang.String msg) Create a JobPersistenceExceptionwith the given message.
+ - 
+SchedulerConfigExceptionpublic SchedulerConfigException(java.lang.String msg, java.lang.Throwable cause)Create a JobPersistenceExceptionwith the given message and cause.
+ 
+- 
+ 
+-

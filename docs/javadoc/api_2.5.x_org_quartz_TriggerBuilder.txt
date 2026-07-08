@@ -1,0 +1,194 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/TriggerBuilder.html
+TÍTULO: TriggerBuilder (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.TriggerBuilder<T>
+ 
+- 
+ public class TriggerBuilder<T extends Trigger> extends java.lang.ObjectTriggerBuilderis used to instantiateTriggers.The builder will always try to keep itself in a valid state, with reasonable defaults set for calling build() at any point. For instance if you do not invoke withSchedule(..) method, a default schedule of firing once immediately will be used. As another example, if you do not invoked withIdentity(..) a trigger name will be generated for you. Quartz provides a builder-style API for constructing scheduling-related entities via a Domain-Specific Language (DSL). The DSL can best be utilized through the usage of static imports of the methods on the classes TriggerBuilder,JobBuilder,DateBuilder,JobKey,TriggerKeyand the variousScheduleBuilderimplementations.Client code can then use the DSL to write code such as this: JobDetail job = newJob(MyJob.class) .withIdentity("myJob") .build(); Trigger trigger = newTrigger() .withIdentity(triggerKey("myTrigger", "myTriggerGroup")) .withSchedule(simpleSchedule() .withIntervalInHours(1) .repeatForever()) .startAt(futureDate(10, MINUTES)) .build(); scheduler.scheduleJob(job, trigger);- See Also:
+- JobBuilder,- ScheduleBuilder,- DateBuilder,- Trigger
+ 
+- 
+- 
+Method SummaryAll Methods Static Methods Instance Methods Concrete Methods Modifier and Type Method Description Tbuild()Produce theTrigger.TriggerBuilder<T>endAt(java.util.Date triggerEndTime)Set the time at which the Trigger will no longer fire - even if it's schedule has remaining repeats.TriggerBuilder<T>forJob(java.lang.String jobName)Set the identity of the Job which should be fired by the produced Trigger - aJobKeywill be produced with the given name and default group.TriggerBuilder<T>forJob(java.lang.String jobName, java.lang.String jobGroup)Set the identity of the Job which should be fired by the produced Trigger - aJobKeywill be produced with the given name and group.TriggerBuilder<T>forJob(JobDetail jobDetail)Set the identity of the Job which should be fired by the produced Trigger, by extracting the JobKey from the given job.TriggerBuilder<T>forJob(JobKey keyOfJobToFire)Set the identity of the Job which should be fired by the produced Trigger.TriggerBuilder<T>modifiedByCalendar(java.lang.String calName)static TriggerBuilder<Trigger>newTrigger()Create a new TriggerBuilder with which to define a specification for a Trigger.TriggerBuilder<T>startAt(java.time.Instant triggerStartTime)Change the Instant type to Date type to set the trigger start at.TriggerBuilder<T>startAt(java.util.Date triggerStartTime)Set the time the Trigger should start at - the trigger may or may not fire at this time - depending upon the schedule configured for the Trigger.TriggerBuilder<T>startNow()Set the time the Trigger should start at to the current moment - the trigger may or may not fire at this time - depending upon the schedule configured for the Trigger.TriggerBuilder<T>usingJobData(java.lang.String dataKey, java.lang.Boolean value)TriggerBuilder<T>usingJobData(java.lang.String dataKey, java.lang.Double value)TriggerBuilder<T>usingJobData(java.lang.String dataKey, java.lang.Float value)TriggerBuilder<T>usingJobData(java.lang.String dataKey, java.lang.Integer value)TriggerBuilder<T>usingJobData(java.lang.String dataKey, java.lang.Long value)TriggerBuilder<T>usingJobData(java.lang.String dataKey, java.lang.String value)TriggerBuilder<T>usingJobData(JobDataMap newJobDataMap)TriggerBuilder<T>withDescription(java.lang.String triggerDescription)Set the given (human-meaningful) description of the Trigger.TriggerBuilder<T>withIdentity(java.lang.String name)Use aTriggerKeywith the given name and default group to identify the Trigger.TriggerBuilder<T>withIdentity(java.lang.String name, java.lang.String group)Use a TriggerKey with the given name and group to identify the Trigger.TriggerBuilder<T>withIdentity(TriggerKey triggerKey)Use the given TriggerKey to identify the Trigger.TriggerBuilder<T>withPriority(int triggerPriority)Set the Trigger's priority.<SBT extends T>
+ TriggerBuilder<SBT>withSchedule(ScheduleBuilder<SBT> schedBuilder)
+ 
+- 
+- 
+- 
+Method Detail- 
+newTriggerpublic static TriggerBuilder<Trigger> newTrigger() Create a new TriggerBuilder with which to define a specification for a Trigger.- Returns:
+- the new TriggerBuilder
+ 
+ - 
+buildpublic T build() Produce theTrigger.- Returns:
+- a Trigger that meets the specifications of the builder.
+ 
+ - 
+withIdentitypublic TriggerBuilder<T> withIdentity(java.lang.String name) Use aTriggerKeywith the given name and default group to identify the Trigger.If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated. - Parameters:
+- name- the name element for the Trigger's TriggerKey
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- TriggerKey,- Trigger.getKey()
+ 
+ - 
+withIdentitypublic TriggerBuilder<T> withIdentity(java.lang.String name, java.lang.String group) Use a TriggerKey with the given name and group to identify the Trigger.If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated. - Parameters:
+- name- the name element for the Trigger's TriggerKey
+- group- the group element for the Trigger's TriggerKey
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- TriggerKey,- Trigger.getKey()
+ 
+ - 
+withIdentitypublic TriggerBuilder<T> withIdentity(TriggerKey triggerKey) Use the given TriggerKey to identify the Trigger.If none of the 'withIdentity' methods are set on the TriggerBuilder, then a random, unique TriggerKey will be generated. - Parameters:
+- triggerKey- the TriggerKey for the Trigger to be built
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- TriggerKey,- Trigger.getKey()
+ 
+ - 
+withDescriptionpublic TriggerBuilder<T> withDescription(java.lang.String triggerDescription) Set the given (human-meaningful) description of the Trigger.- Parameters:
+- triggerDescription- the description for the Trigger
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getDescription()
+ 
+ - 
+withPrioritypublic TriggerBuilder<T> withPriority(int triggerPriority) Set the Trigger's priority. When more than one Trigger have the same fire time, the scheduler will fire the one with the highest priority first.- Parameters:
+- triggerPriority- the priority for the Trigger
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.DEFAULT_PRIORITY,- Trigger.getPriority()
+ 
+ - 
+modifiedByCalendarpublic TriggerBuilder<T> modifiedByCalendar(java.lang.String calName) - Parameters:
+- calName- the name of the Calendar to reference.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Calendar,- Trigger.getCalendarName()
+ 
+ - 
+startAtpublic TriggerBuilder<T> startAt(java.util.Date triggerStartTime) Set the time the Trigger should start at - the trigger may or may not fire at this time - depending upon the schedule configured for the Trigger. However the Trigger will NOT fire before this time, regardless of the Trigger's schedule.- Parameters:
+- triggerStartTime- the start time for the Trigger.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getStartTime(),- DateBuilder
+ 
+ - 
+startAtpublic TriggerBuilder<T> startAt(java.time.Instant triggerStartTime) Change the Instant type to Date type to set the trigger start at.- Parameters:
+- triggerStartTime- the start time for the Trigger but type is Instant
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getStartTime(),- DateBuilder
+ 
+ - 
+startNowpublic TriggerBuilder<T> startNow() Set the time the Trigger should start at to the current moment - the trigger may or may not fire at this time - depending upon the schedule configured for the Trigger.- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getStartTime()
+ 
+ - 
+endAtpublic TriggerBuilder<T> endAt(java.util.Date triggerEndTime) Set the time at which the Trigger will no longer fire - even if it's schedule has remaining repeats.- Parameters:
+- triggerEndTime- the end time for the Trigger. If null, the end time is indefinite.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getEndTime(),- DateBuilder
+ 
+ - 
+withSchedulepublic <SBT extends T> TriggerBuilder<SBT> withSchedule(ScheduleBuilder<SBT> schedBuilder) Set theScheduleBuilderthat will be used to define the Trigger's schedule.The particular SchedulerBuilderused will dictate the concrete type of Trigger that is produced by the TriggerBuilder.- Parameters:
+- schedBuilder- the SchedulerBuilder to use.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- ScheduleBuilder,- SimpleScheduleBuilder,- CronScheduleBuilder,- CalendarIntervalScheduleBuilder
+ 
+ - 
+forJobpublic TriggerBuilder<T> forJob(JobKey keyOfJobToFire) Set the identity of the Job which should be fired by the produced Trigger.- Parameters:
+- keyOfJobToFire- the identity of the Job to fire.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobKey()
+ 
+ - 
+forJobpublic TriggerBuilder<T> forJob(java.lang.String jobName) Set the identity of the Job which should be fired by the produced Trigger - aJobKeywill be produced with the given name and default group.- Parameters:
+- jobName- the name of the job (in default group) to fire.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobKey()
+ 
+ - 
+forJobpublic TriggerBuilder<T> forJob(java.lang.String jobName, java.lang.String jobGroup) Set the identity of the Job which should be fired by the produced Trigger - aJobKeywill be produced with the given name and group.- Parameters:
+- jobName- the name of the job to fire.
+- jobGroup- the group of the job to fire.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobKey()
+ 
+ - 
+forJobpublic TriggerBuilder<T> forJob(JobDetail jobDetail) Set the identity of the Job which should be fired by the produced Trigger, by extracting the JobKey from the given job.- Parameters:
+- jobDetail- the Job to fire.
+- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobKey()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(java.lang.String dataKey, java.lang.String value) - Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(java.lang.String dataKey, java.lang.Integer value) - Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(java.lang.String dataKey, java.lang.Long value) - Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(java.lang.String dataKey, java.lang.Float value) - Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(java.lang.String dataKey, java.lang.Double value) - Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(java.lang.String dataKey, java.lang.Boolean value) - Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ - 
+usingJobDatapublic TriggerBuilder<T> usingJobData(JobDataMap newJobDataMap) Set the Trigger'sJobDataMap, adding any values to it that were already set on this TriggerBuilder using any of the other 'usingJobData' methods.- Returns:
+- the updated TriggerBuilder
+- See Also:
+- Trigger.getJobDataMap()
+ 
+ 
+- 
+ 
+-

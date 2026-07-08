@@ -1,0 +1,37 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/TriggerPersistenceDelegate.TriggerPropertyBundle.html
+TÍTULO: TriggerPersistenceDelegate.TriggerPropertyBundle (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.TriggerPersistenceDelegate.TriggerPropertyBundle
+ 
+- 
+- Enclosing interface:
+- TriggerPersistenceDelegate
+ 
+ public static class TriggerPersistenceDelegate.TriggerPropertyBundle extends java.lang.Object
+- 
+- 
+Constructor SummaryConstructors Constructor Description TriggerPropertyBundle(ScheduleBuilder<?> sb, java.lang.String[] statePropertyNames, java.lang.Object[] statePropertyValues)
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description ScheduleBuilder<?>getScheduleBuilder()java.lang.String[]getStatePropertyNames()java.lang.Object[]getStatePropertyValues()
+ 
+- 
+- 
+- 
+Constructor Detail- 
+TriggerPropertyBundlepublic TriggerPropertyBundle(ScheduleBuilder<?> sb, java.lang.String[] statePropertyNames, java.lang.Object[] statePropertyValues) 
+ 
+- 
+ - 
+Method Detail- 
+getScheduleBuilderpublic ScheduleBuilder<?> getScheduleBuilder() 
+ - 
+getStatePropertyNamespublic java.lang.String[] getStatePropertyNames() 
+ - 
+getStatePropertyValuespublic java.lang.Object[] getStatePropertyValues() 
+ 
+- 
+ 
+-

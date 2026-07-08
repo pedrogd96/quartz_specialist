@@ -1,0 +1,34 @@
+URL: https://www.quartz-scheduler.org/api/2.5.x/org/quartz/impl/jdbcjobstore/JobStoreSupport.VoidTransactionCallback.html
+TÍTULO: JobStoreSupport.VoidTransactionCallback (Quartz Enterprise Job Scheduler 2.5.1 API)
+================================================================================
+
+- java.lang.Object
+- 
+- org.quartz.impl.jdbcjobstore.JobStoreSupport.VoidTransactionCallback
+ 
+- 
+- All Implemented Interfaces:
+- JobStoreSupport.TransactionCallback<java.lang.Void>
+ - Enclosing class:
+- JobStoreSupport
+ 
+ protected abstract class JobStoreSupport.VoidTransactionCallback extends java.lang.Object implements JobStoreSupport.TransactionCallback<java.lang.Void> Implement this interface to provide the code to execute within the a transaction template that has no return value.
+- 
+- 
+Constructor SummaryConstructors Modifier Constructor Description protectedVoidTransactionCallback()
+ - 
+Method SummaryAll Methods Instance Methods Concrete Methods Modifier and Type Method Description java.lang.Voidexecute(java.sql.Connection conn)
+ 
+- 
+- 
+- 
+Method Detail- 
+executepublic final java.lang.Void execute(java.sql.Connection conn) throws JobPersistenceException- Specified by:
+- executein interface- JobStoreSupport.TransactionCallback<java.lang.Void>
+- Throws:
+- JobPersistenceException
+ 
+ 
+- 
+ 
+-
